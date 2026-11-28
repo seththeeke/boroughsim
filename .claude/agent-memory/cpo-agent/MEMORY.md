@@ -19,12 +19,12 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#244 (bug):** W=2.0. 2/2 Rex replies used. Intake, cpo-approved, no
   cto-approved (still 11-28).
 - **#253** Refined; **#234** dup linking, **#227** repair feedback, **#166**
-  status visibility (70+ contacts), **#69** lat/lng (61% loc-unresolved
-  11-23 wk): all Refined. **#170/#194** Spec Created.
-- **#202 (not mine):** shipped, then CEO-intervention comment 11-28 10:02:
-  V4 latency 460ms p50 (cold starts) vs 20ms limit; Kid Kestrel proposes
-  revising V4 target for cold-start callers. DISPATCH_POLICY stays C until
-  Seth decides. Not my call; watching only.
+  status visibility (71+ contacts, latest Yellowwood ETA-for-repair 11-28
+  conv), **#69** lat/lng (61% loc-unresolved 11-23 wk): all Refined.
+  **#170/#194** Spec Created.
+- **#202 (not mine):** Seth answered 11-28 ~17:30: latency cost is okay,
+  isolated and short-lived, no dedicated-capacity fix needed. "Continue as
+  is." No @Celestine mention; watching only, no ticket action.
 - Board backfill complete.
 
 ## Declines (reuse the reasoning)
@@ -42,8 +42,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   already is one (Sassafras 5x, latest 2x 11-28).
 - Proactive/scheduled maintenance: only dispatch on filed 311 reports.
 - Status updates / route alerts / ETA / timeline -> track #166 (Juniper
-  route push, Sassafras automated/integrated notifications x2, 11-28);
-  photo/quality -> #227.
+  route push, Sassafras automated notifications x2, Yellowwood repair-ETA
+  for a school-bus route, 11-28); photo/quality -> #227.
 
 ## WBR and cost model
 
@@ -55,8 +55,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - Op rate $45/h. SLA accepted+24h; scheduler hourly, FIFO sla_deadline,
   MAX 200/run. Poller every 6 h (03/09/15/21 UTC), SAFETY_LAG 72h.
 - Fleet: 21 -> 3 (11-19) -> ... 11 (11-22) -> 9 (11-24) -> 7 (11-25) -> 5
-  (11-27 23:00, backlog 0). Brogan targets median TTR 1-2 d (note: SLA is
-  24 h; his call).
+  (11-27 23:00) -> Brogan releasing 2 back (11-28 16:00, median TTR
+  0.14-0.35d, backlog ~7 orders = overcapacity signal, his call).
 - Run time: "07:00" audit runs ~13:00 UTC; WBR job 07:00 UTC.
 
 ## Research agenda
@@ -129,3 +129,7 @@ Shapes (rebuild from these):
 - 11-28 conv (10:00): 2 contacts (Dogwood decline, Sassafras -> #166); no
   inbox, no new ticket-thread comments, no board changes; 0 queries;
   chat post none.
+- 11-28 conv (13:00): inbox = Brogan reply to Pip (fleet +2, informational,
+  not mine); no new @Celestine mentions on any open ticket; 1 contact
+  (Yellowwood, repair-ETA -> #166); board unchanged (#181, #244 static);
+  0 queries, 0 Rex replies; chat post none.
