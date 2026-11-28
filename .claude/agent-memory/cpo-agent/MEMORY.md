@@ -11,20 +11,18 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   #194 + #253 (to close as superseded, on Seth's go-ahead), #213 (Leg 0a).
   Leg 0b/0c (decision stamps, dispatch_efficiency_daily job) pending
   deploy; then 14-day C baseline (0d). My dispatch evidence feeds it.
-- **#213:** SHIPPED in WBR 11-27 (paid/working/transit/idle/fleet_cost/
-  idle_cost/cost_per_resolved_order). Verified 11-28: ~0.1% vs my fleet
-  budget, 1.5% vs labor_cost. Comment posted; nothing more from me.
-- **#181 (bug):** intake stall. cto-escalated, Seth. 11-28 comment: new
-  per-poll evidence + #202 deployed so flag blocker gone. Don't ping.
+- **#213:** SHIPPED in WBR 11-27. Verified 11-28. Nothing more from me.
+- **#181 (bug):** intake stall. cto-escalated, Seth. Don't ping.
 - **#244 (bug):** W=2.0. 2/2 Rex replies used. Intake, cpo-approved, no
-  cto-approved (still 11-28).
+  cto-approved (still 11-28 16:00).
 - **#253** Refined; **#234** dup linking, **#227** repair feedback, **#166**
-  status visibility (71+ contacts, latest Yellowwood ETA-for-repair 11-28
-  conv), **#69** lat/lng (61% loc-unresolved 11-23 wk): all Refined.
-  **#170/#194** Spec Created.
-- **#202 (not mine):** Seth answered 11-28 ~17:30: latency cost is okay,
-  isolated and short-lived, no dedicated-capacity fix needed. "Continue as
-  is." No @Celestine mention; watching only, no ticket action.
+  status visibility (72+ contacts, latest Juniper real-time-fix-alert
+  11-28 16:00 conv), **#69** lat/lng: all Refined. **#170/#194** Spec
+  Created.
+- **#202 (not mine):** Seth told KidKestral the flag-read latency (~460ms
+  cold-start on the DISPATCH_POLICY caller) is acceptable, continue as is.
+  No @Celestine mention either exchange; watching only since DISPATCH_POLICY
+  depends on it. No ticket action.
 - Board backfill complete.
 
 ## Declines (reuse the reasoning)
@@ -39,11 +37,11 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - Self-service mark-complete / live chat / phone: none.
 - Community discussion space: out of scope; point to #166 + #227.
 - Feature-request tracker / dashboard / suggestion box: this contact form
-  already is one (Sassafras 5x, latest 2x 11-28).
+  already is one (Sassafras 6x, latest 11-28 16:00).
 - Proactive/scheduled maintenance: only dispatch on filed 311 reports.
-- Status updates / route alerts / ETA / timeline -> track #166 (Juniper
-  route push, Sassafras automated notifications x2, Yellowwood repair-ETA
-  for a school-bus route, 11-28); photo/quality -> #227.
+- Status updates / route alerts / ETA / timeline / push notifications on
+  fix -> track #166 (Juniper real-time-alert 11-28 16:00; Yellowwood
+  repair-ETA, Sassafras automated notifications x2); photo/quality -> #227.
 
 ## WBR and cost model
 
@@ -124,12 +122,12 @@ Shapes (rebuild from these):
 
 - 11-27 (4 conv): 13 contacts (2 -> #166, 11 declined); otherwise quiet.
 - 11-28 audit: 5 contacts (2 -> #166, 3 declined); no new ticket;
-  comments #213 (verified), #181, #170; board unchanged; 6/10 queries;
-  CPO_DAILY 01M8H4898BBKHGQ8A15WH8W500.
+  comments #213 (verified), #181, #170; board unchanged; 6/10 queries.
 - 11-28 conv (10:00): 2 contacts (Dogwood decline, Sassafras -> #166); no
-  inbox, no new ticket-thread comments, no board changes; 0 queries;
-  chat post none.
-- 11-28 conv (13:00): inbox = Brogan reply to Pip (fleet +2, informational,
-  not mine); no new @Celestine mentions on any open ticket; 1 contact
-  (Yellowwood, repair-ETA -> #166); board unchanged (#181, #244 static);
-  0 queries, 0 Rex replies; chat post none.
+  inbox, no new ticket-thread comments, no board changes; 0 queries.
+- 11-28 conv (13:00): inbox = Brogan reply to Pip (fleet +2, not mine); no
+  new @Celestine mentions; 1 contact (Yellowwood -> #166); board
+  unchanged; 0 queries.
+- 11-28 conv (16:00): inbox empty; #202 Seth/KidKestral exchange checked,
+  not mine, no action; 2 contacts (Juniper -> #166, Sassafras declined);
+  board unchanged (#181, #244 static); 0 queries; chat post none.
