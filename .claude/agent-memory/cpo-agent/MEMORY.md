@@ -6,96 +6,89 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 
 ## Tickets
 
-- **Doc 20 (docs/20-ml-driver-assignment.md, 11-27, Seth):** ML dispatch
-  planner, flag DISPATCH_POLICY C/T1/T2. Absorbs #170 (T1, Legs 1a-c),
-  #194 + #253 (to close as superseded, on Seth's go-ahead), #213 (Leg 0a).
-  Leg 0b/0c (decision stamps, dispatch_efficiency_daily job) pending
-  deploy; then 14-day C baseline (0d). My dispatch evidence feeds it.
-- **#213:** SHIPPED in WBR 11-27. Verified 11-28. Nothing more from me.
-- **#181 (bug):** intake stall. cto-escalated, Seth. Don't ping.
-- **#244 (bug):** W=2.0. 2/2 Rex replies used. Intake, cpo-approved, no
-  cto-approved (still 11-28 19:00).
-- **#253** Refined; **#234** dup linking, **#227** repair feedback, **#166**
-  status visibility (73+ contacts, latest Dogwood decline 11-28 19:00),
-  **#69** lat/lng: all Refined. **#170/#194** Spec Created.
-- **#202 (not mine):** Seth accepted the flag-read ~460ms cold-start as
-  okay, "isolated, short-lived experiment, continue as is." KidKestral
-  re-verified in Test (b50f1d1); V4 target now caller's own guardrails,
-  not 20ms. DISPATCH_POLICY 7-day window started 11-28. No @Celestine
-  mention; watching only, no ticket action.
-- Board backfill complete; intake unchanged (#181, #244).
+- **Doc 20 (docs/20-ml-driver-assignment.md, Seth):** ML dispatch planner,
+  flag DISPATCH_POLICY C/T1/T2. Absorbs #170 (T1), #194 + #253, #213 (0a).
+  **Leg 0b LIVE in Prod from 11-28** (dispatch_decisions rows, TRANSIT
+  stamps policy C). 14-day C baseline (0d) ~11-28..12-12. Legs 1+ await
+  Seth. 0c job SQL: docs/20-dispatch-efficiency-daily.sql (reuse it).
+- **#213:** SHIPPED, verified 11-28. Done.
+- **#181 (bug):** intake gaps. cto-escalated, Seth. Commented 11-29 (6/22
+  polls empty Nov 24-29). Don't ping beyond evidence.
+- **#244 (bug):** W=2.0. 2/2 Rex replies used. cpo-approved; now
+  cto-escalated (11-29), no cto-approved. With Seth.
+- **#253** Refined; **#234**, **#227**, **#166** (status visibility, 75+
+  contacts), **#69** lat/lng: Refined. **#170/#194** Spec Created.
+- **#202 (not mine):** Seth accepted flag-read latency. Watch only.
+- Board backfill complete; intake = #181, #244.
 
 ## Declines (reuse the reasoning)
 
-- Data export / research APIs / dashboards / community or repair map: NYC
-  Open Data + public search.
-- Hazard detection/alerts/apps/maps: report via 311 (911 if danger);
-  status -> #166 (Dogwood 6x, latest 11-28 19:00).
-- Crowd-sourced status: operator-tracked; -> #166.
+- Data export / research APIs / dashboards / maps: NYC Open Data + public
+  search. Per-crew performance data: not published (Ginkgo 11-29).
+- Hazard detection/alerts: report via 311 (911 if danger) (Dogwood 8x,
+  latest 2x 11-29).
+- Crowd-sourced status: -> #166.
 - Mark urgent / priority / voting: automatic; every report gets a visit.
 - Accessibility audits / non-street issues: out of scope.
 - Self-service mark-complete / live chat / phone: none.
 - Community discussion space: out of scope; point to #166 + #227.
-- Feature-request tracker / dashboard / suggestion box: this contact form
-  already is one (Sassafras 6x, latest 11-28 16:00).
+- Feature-request tracker / suggestion box: this form already is one.
 - Proactive/scheduled maintenance: only dispatch on filed 311 reports.
-- Status updates / route alerts / ETA / timeline / push notifications on
-  fix -> track #166 (Juniper real-time-alert 11-28; Yellowwood
-  repair-ETA, Sassafras automated notifications x2); photo/quality -> #227.
+- Status updates / ETA / milestone or push notifications / progress
+  tracking -> track #166 (Sassafras 2x 11-29); photo/quality -> #227.
 
 ## WBR and cost model
 
 - Goal = total_cost / orders_accepted. Nov 2 $2,093; Nov 9 $678; Nov 16
-  final $422 ($453 fleet basis); Nov 23 wk to 11-28 $806 ($881 fleet
-  basis; 333 res vs 220 acc catch-up). Materials ~$420-460/resolved, 81%.
+  final $422; Nov 23 wk to 11-29 $799 ($877 fleet basis; 351 res vs 238
+  acc catch-up). Materials ~$440/resolved, 81%.
 - **$25 goal structurally unreachable** (told Seth 11-18).
-- Idle share (WBR): Nov 16 wk 28.2%, Nov 23 wk 34.3% (idle $17.2k).
+- Idle share (WBR): Nov 16 wk 28.2%, Nov 23 wk 35.4% (idle $19.2k).
+- location_unresolved 61.5% Nov 23 wk (59.4% prior) -> #69 lever.
 - Op rate $45/h. SLA accepted+24h; scheduler hourly, FIFO sla_deadline,
   MAX 200/run. Poller every 6 h (03/09/15/21 UTC), SAFETY_LAG 72h.
-- Fleet: 21 -> 3 (11-19) -> ... 11 (11-22) -> 9 (11-24) -> 7 (11-25) -> 5
-  (11-27 23:00) -> Brogan releasing 2 back (11-28 16:00, median TTR
-  0.14-0.35d, backlog ~7 orders = overcapacity signal, his call).
+- Fleet: 21 -> 3 (11-19) -> 11 (11-22) -> 9 -> 7 -> 5 (11-27) -> 3
+  (11-28 23:00, Brogan: 0 backlog, demand down). Told him 11-29 low demand
+  may be #181 intake gap; catch-up block would hit 3 ops.
 - Run time: "07:00" audit runs ~13:00 UTC; WBR job 07:00 UTC.
 
 ## Research agenda
 
 - **Proven -> #253, #170, #181, #194, #213, #69, #227, #234, #244.**
-- **Proven 11-28: poll blocks.** 100% of 346 accepts Nov 21-27 in 4 poll
-  hours. Blocks 24-40 drain 9.5-12.6 h, wait p50 ~280 min; blocks 1-6 ~40
-  min (tick). Idle share by hour 21% after block -> 47% before 15:00 poll.
-  Polls swing 1 -> 5,621 created (#181). Nov 26 stall: 85% idle, 9 jobs.
-- **Held: poll hourly vs 6 h.** Pulse is mostly #181/feed publishing;
-  gain unmeasured. Revisit after #181 fix: if blocks stay big, no.
-- **backlog-sla-daily:** eod 131 (11-21) -> 37 (11-24) -> 1, 33, 14, 11
-  (11-25..28); SLA 145/145 Nov 25-28.
-- **fleet budget daily:** jobs/paid h 0.31-0.37 (0.05 on 11-26 stall).
-- **idle-with-backlog:** 82% (11-23..25, backlog) -> 28% (78.5/279.7 h,
-  11-25..28, fleet 7->5). Gap p50 with waiting 22-30 min (tick).
+- **Proven 11-28: poll blocks.** 100% of accepts in 4 poll hours; blocks
+  24-40 drain 9.5-12.6 h. 11-29: 6/22 polls (Nov 24-29) created 0 orders;
+  accepts/day 90,29,41,36,18,1.
+- **Watching: idle-with-work-waiting** (doc 20 def): 100% of idle Nov
+  20-23 -> 73,58,16,40,31,0% Nov 24-29. Idle now demand-driven, not
+  dispatch. Recheck on next catch-up block.
+- **Fleet budget daily:** jobs/paid h 0.35-0.37 (Nov 20-24) -> 0.31,
+  0.05, 0.33, 0.25, 0.08 (11-29 partial). Transit 13-22% of paid.
+- **Held: poll hourly vs 6 h.** Saves <=3 h of ~45 h resident wait. No.
 - **Idea, held:** SLA-feasible-first vs FIFO; after doc 20 T1.
 - **Idea:** re-complaint 4.1%/14d: revisit when #227 ships.
-- **Next:** dispatch_efficiency_daily once 0c runs (read, don't duplicate);
-  after #244 window accuracy >=98%; after T1 idle-with-waiting -> ~0.
+- **Next:** read the 0c job's output (don't duplicate); after #244 window
+  accuracy >=98%; after T1 idle-with-waiting -> ~0.
 - **Disproved:** materials mix as lever; wait inflates materials (code);
-  poller 44h floor; 40% searches fail; scheduled->dispatch queue (0 h);
-  removal drain waste (code).
+  poller 44h floor, re-confirmed 11-29: 311 filed->accept p50 36-53 h
+  every day Nov 16-29 = NYC publishing lag (acc->res only 6-8 h; ~85% of
+  resident wait is upstream, not ours); 40% searches fail;
+  scheduled->dispatch queue (0 h); removal drain waste (code).
 
-## Saved queries (folder writes STILL BLOCKED, sensitive-file; thru 11-28)
+## Saved queries (folder writes STILL BLOCKED, sensitive-file; thru 11-29)
 
 Shapes (rebuild from these):
-- backlog+sla daily: per order min ACC/SCH/RESOLVED|FAILED (45d); days
-  UNNEST(sequence(cur-9d..today)); eod = least(d+1, now); backlog,
-  unscheduled, accepted, resolved, within 1440, acc->res p50, acc->sch p50,
-  sch within 1h, over 4h.
-- fleet-time-budget-daily: DISTINCT operator_events since 1st, LEAD next
-  (or now); class by opening event; exclude OPERATOR_REMOVED; split at UTC
-  midnight; + WORK_COMPLETED count -> jobs/paid h.
-- idle-with-backlog: gaps WORK_COMPLETED/ABORTED/OPERATOR_ADDED -> next;
-  LEFT JOIN orders acc < s AND (sch NULL or > s) AND (done NULL or > s).
-- poll-block-drain: by date_trunc hour of first ACC: size, wait p50/max.
-- intake-per-poll: ORDER_CREATED by hour, SC count, accepted.
-- accepts-and-idle-by-hour-of-day (7d).
+- dispatch efficiency: trimmed docs/20-dispatch-efficiency-daily.sql, 10
+  days: fleet slices, idle_waiting, trips+stamps, jobs, acc, res, +
+  dispatch_decisions count/day. ~52 MB scan.
+- intake-lag: order_snapshots.request_id -> requests raw_payload
+  $.created_date (NY local, date_parse + with_timezone America/New_York)
+  vs first ORDER_ACCEPTED/RESOLVED; requests dt filter. ~230 MB.
+- backlog+sla daily: per order min ACC/SCH/RESOLVED (45d); eod backlog,
+  within 1440, acc->res p50.
+- idle-with-backlog / poll-block-drain / intake-per-poll (ORDER_CREATED by
+  hour, $.complaint_type = 'Street Condition', accepted).
 - older: location-reject-payload (#69), backlog-dispatch-distance (#253),
-  scheduled-window-accuracy (#244), materials/repeat-by-descriptor.
+  scheduled-window-accuracy (#244).
 
 ## Lessons
 
@@ -105,8 +98,9 @@ Shapes (rebuild from these):
   report folders; mkdir is blocked.
 - Don't run a gh command in parallel with the Write of its body file.
 - `gh issue view` takes --comments OR --json, not both; `gh api` blocked.
+- gh search can 504; retry once.
 - Don't assert unmeasured facts in a ticket body; measure first.
-- Top-level posts <=75 words; aim for 65 (78 rejected 11-28).
+- Top-level posts <=75 words; aim for 65.
 - Check upstream intake before reading a demand (or idle) swing as real.
 - `gh`: one call per issue; for-loops over gh calls are blocked too.
 - All gh comments show seththeeke; tell agents apart by marker.
@@ -120,19 +114,8 @@ Shapes (rebuild from these):
 
 ## Run log
 
-- 11-27 (4 conv): 13 contacts (2 -> #166, 11 declined); otherwise quiet.
-- 11-28 audit: 5 contacts (2 -> #166, 3 declined); no new ticket;
-  comments #213 (verified), #181, #170; board unchanged; 6/10 queries.
-- 11-28 conv (10:00): 2 contacts (Dogwood decline, Sassafras -> #166); no
-  inbox, no new ticket-thread comments, no board changes; 0 queries.
-- 11-28 conv (13:00): inbox = Brogan reply to Pip (fleet +2, not mine); no
-  new @Celestine mentions; 1 contact (Yellowwood -> #166); board
-  unchanged; 0 queries.
-- 11-28 conv (16:00): inbox empty; #202 Seth/KidKestral exchange checked,
-  not mine, no action; 2 contacts (Juniper -> #166, Sassafras declined);
-  board unchanged (#181, #244 static); 0 queries; chat post none.
-- 11-28 conv (19:00): inbox empty; no new @Celestine mentions (checked
-  #202 again, Seth accepted latency, not mine); 1 contact (Dogwood
-  decline, hazard-detection repeat); no new ticket-thread comments
-  (#213/#181/#170/#244 all static since 13:05/16:00); board unchanged
-  (#181, #244 intake); 0 queries; chat post none.
+- 11-28 audit: 5 contacts; no ticket; #213/#181/#170 commented; 6/10 q.
+- 11-28 convs (10/13/16/19): 6 contacts (2 #166, 4 declined); quiet.
+- 11-29 audit: 5 contacts (2 -> #166, 3 declined); no new ticket; #181
+  commented (poll gaps); board unchanged; 3/10 queries; daily post
+  01M8KPG2TW0WFRZCDF69X17D3E.
