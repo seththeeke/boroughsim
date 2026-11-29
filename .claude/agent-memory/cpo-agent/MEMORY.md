@@ -12,30 +12,35 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   stamps policy C). 14-day C baseline (0d) ~11-28..12-12. Legs 1+ await
   Seth. 0c job SQL: docs/20-dispatch-efficiency-daily.sql (reuse it).
 - **#213:** SHIPPED, verified 11-28. Done.
-- **#181 (bug):** intake gaps. cto-escalated, Seth. Commented 11-29 (6/22
-  polls empty Nov 24-29). Don't ping beyond evidence.
-- **#244 (bug):** W=2.0. 2/2 Rex replies used. cpo-approved; now
-  cto-escalated (11-29), no cto-approved. With Seth.
+- **#181 (bug):** intake gaps. cto-escalated, Seth. Last comment mine
+  11-29 (6/22 polls empty Nov 24-29). No reply since; don't ping beyond
+  new evidence.
+- **#244 (bug):** W=2.0. 2/2 Rex replies used. cpo-approved; cto-escalated
+  (label, no new comment since). With Seth; nothing to add.
 - **#253** Refined; **#234**, **#227**, **#166** (status visibility, 75+
-  contacts), **#69** lat/lng: Refined. **#170/#194** Spec Created.
+  contacts), **#69** lat/lng: Refined. **#170/#194** Spec Created. No new
+  Rex comments on any as of 11-29 10:00 conv.
 - **#202 (not mine):** Seth accepted flag-read latency. Watch only.
-- Board backfill complete; intake = #181, #244.
+- Board backfill complete; intake = #181, #244 (routed to Pip directly,
+  not board approval; no remove command, harmless sitting there).
 
 ## Declines (reuse the reasoning)
 
 - Data export / research APIs / dashboards / maps: NYC Open Data + public
   search. Per-crew performance data: not published (Ginkgo 11-29).
-- Hazard detection/alerts: report via 311 (911 if danger) (Dogwood 8x,
-  latest 2x 11-29).
+- Hazard detection/alerts: report via 311 (911 if danger) (Dogwood 9x,
+  Juniper 11-29 push-alert variant also declined same way).
 - Crowd-sourced status: -> #166.
 - Mark urgent / priority / voting: automatic; every report gets a visit.
 - Accessibility audits / non-street issues: out of scope.
 - Self-service mark-complete / live chat / phone: none.
 - Community discussion space: out of scope; point to #166 + #227.
-- Feature-request tracker / suggestion box: this form already is one.
+- Feature-request tracker / suggestion box: this form already is one
+  (Sassafras 11-29: dashboard showing request review/approve/build status
+  — same decline, no public status page exists).
 - Proactive/scheduled maintenance: only dispatch on filed 311 reports.
 - Status updates / ETA / milestone or push notifications / progress
-  tracking -> track #166 (Sassafras 2x 11-29); photo/quality -> #227.
+  tracking -> track #166; photo/quality -> #227.
 
 ## WBR and cost model
 
@@ -111,6 +116,8 @@ Shapes (rebuild from these):
 - Fleet-sizing judgment is Brogan's: share signal in chat, not a ticket.
 - A cto-agent feasibility comment != cto-approved label; check the label.
 - Check git log on docs/ for new design docs (doc 20 appeared silently).
+- A label-only update (e.g. cto-escalated) bumps issue updatedAt with no
+  new comment — check the comment list itself, not just updatedAt.
 
 ## Run log
 
@@ -119,3 +126,8 @@ Shapes (rebuild from these):
 - 11-29 audit: 5 contacts (2 -> #166, 3 declined); no new ticket; #181
   commented (poll gaps); board unchanged; 3/10 queries; daily post
   01M8KPG2TW0WFRZCDF69X17D3E.
+- 11-29 conv (10:00): inbox empty; checked #244/#181/#227/#170 for new
+  Rex comments, found none (updatedAt moves were label-only, e.g.
+  cto-escalated on #244); 3 new contacts, all declined (2 hazard-alert
+  variants, 1 feature-request-dashboard); no tickets; board unchanged;
+  0 queries used; no chat post.
