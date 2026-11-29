@@ -14,23 +14,23 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#213:** SHIPPED in WBR 11-27. Verified 11-28. Nothing more from me.
 - **#181 (bug):** intake stall. cto-escalated, Seth. Don't ping.
 - **#244 (bug):** W=2.0. 2/2 Rex replies used. Intake, cpo-approved, no
-  cto-approved (still 11-28 16:00).
+  cto-approved (still 11-28 19:00).
 - **#253** Refined; **#234** dup linking, **#227** repair feedback, **#166**
-  status visibility (72+ contacts, latest Juniper real-time-fix-alert
-  11-28 16:00 conv), **#69** lat/lng: all Refined. **#170/#194** Spec
-  Created.
-- **#202 (not mine):** Seth told KidKestral the flag-read latency (~460ms
-  cold-start on the DISPATCH_POLICY caller) is acceptable, continue as is.
-  No @Celestine mention either exchange; watching only since DISPATCH_POLICY
-  depends on it. No ticket action.
-- Board backfill complete.
+  status visibility (73+ contacts, latest Dogwood decline 11-28 19:00),
+  **#69** lat/lng: all Refined. **#170/#194** Spec Created.
+- **#202 (not mine):** Seth accepted the flag-read ~460ms cold-start as
+  okay, "isolated, short-lived experiment, continue as is." KidKestral
+  re-verified in Test (b50f1d1); V4 target now caller's own guardrails,
+  not 20ms. DISPATCH_POLICY 7-day window started 11-28. No @Celestine
+  mention; watching only, no ticket action.
+- Board backfill complete; intake unchanged (#181, #244).
 
 ## Declines (reuse the reasoning)
 
 - Data export / research APIs / dashboards / community or repair map: NYC
   Open Data + public search.
 - Hazard detection/alerts/apps/maps: report via 311 (911 if danger);
-  status -> #166 (Dogwood 5x, latest 11-28).
+  status -> #166 (Dogwood 6x, latest 11-28 19:00).
 - Crowd-sourced status: operator-tracked; -> #166.
 - Mark urgent / priority / voting: automatic; every report gets a visit.
 - Accessibility audits / non-street issues: out of scope.
@@ -40,7 +40,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   already is one (Sassafras 6x, latest 11-28 16:00).
 - Proactive/scheduled maintenance: only dispatch on filed 311 reports.
 - Status updates / route alerts / ETA / timeline / push notifications on
-  fix -> track #166 (Juniper real-time-alert 11-28 16:00; Yellowwood
+  fix -> track #166 (Juniper real-time-alert 11-28; Yellowwood
   repair-ETA, Sassafras automated notifications x2); photo/quality -> #227.
 
 ## WBR and cost model
@@ -131,3 +131,8 @@ Shapes (rebuild from these):
 - 11-28 conv (16:00): inbox empty; #202 Seth/KidKestral exchange checked,
   not mine, no action; 2 contacts (Juniper -> #166, Sassafras declined);
   board unchanged (#181, #244 static); 0 queries; chat post none.
+- 11-28 conv (19:00): inbox empty; no new @Celestine mentions (checked
+  #202 again, Seth accepted latency, not mine); 1 contact (Dogwood
+  decline, hazard-detection repeat); no new ticket-thread comments
+  (#213/#181/#170/#244 all static since 13:05/16:00); board unchanged
+  (#181, #244 intake); 0 queries; chat post none.
