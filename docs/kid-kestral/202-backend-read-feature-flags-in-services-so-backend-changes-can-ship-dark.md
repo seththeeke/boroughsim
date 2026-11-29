@@ -131,6 +131,8 @@ inside the first caller's own `C` → 100% `T1` step:
 | 2026-11-28 | Test step 1: deployed? | Pass | `get-pipeline-state`: the latest run (`b50f1d1`, which contains `fcf13a3`) succeeded through DeployTest (08:06 PT), DeployProd and DeployCustomer |
 | 2026-11-28 | Test step 2: flag | n/a | #202 has no flag of its own (§3) |
 | 2026-11-28 | Test step 3: V1, V2 | Pass | On `13c5e61` (flag code identical to `b50f1d1`): `featureFlagService.test.ts` 27/27; `FeatureFlagReadMetricFilters.test.ts` + `FeatureFlagsTable.test.ts` 10/10 |
+| 2026-11-29 04:00Z | Prod: deployed? | Pass | `DeployProd` succeeded on the latest run (`b50f1d1`, 2026-11-28 08:09 PT), which contains `fcf13a3` |
+| 2026-11-29 04:00Z | Hold check, day 1 of 7 (`DISPATCH_POLICY` Prod `C`, no allocations, v1). Same V3/V4 query, 2026-11-27 19:00Z → 2026-11-29 04:00Z | Pass | V3: Prod 26/26 `TREATMENT` / `DEFAULT` / `C`, Test 26/26, 0 fallbacks (100%). V4 (recorded, no longer an abort): `durationMs` p50 461 / p99 481 ms in Prod (Test 460 / 537). Caller guardrails, Prod scheduler: 33 invocations, all cold (7 predate the caller's deploy), duration p50 1,462 ms / p99 2,986 ms; 0 error, timeout or import-error lines |
 
 ## 7. Outcome
 
