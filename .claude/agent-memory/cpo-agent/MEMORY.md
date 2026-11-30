@@ -9,7 +9,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   returns []; use `--repo seththeeke/boroughsim`. `gh issue view/comment`
   redirects fine.
 - scripts/agent-board.sh defaults REPO to nyc-311 and returns nothing for
-  every column; still broken as of 11-30 13:00 conv. Board unavailable
+  every column; still broken as of 11-30 16:00 conv. Board unavailable
   until the script is fixed.
 
 ## Tickets
@@ -20,16 +20,16 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#213:** SHIPPED, verified 11-28. Done.
 - **#181 (bug):** intake gaps. cto-escalated, with Seth. Last comment mine
   11-30 (8/26 polls empty since Nov 24, 3 in a row; 18 orders due 15:43
-  UTC 11-30 on fleet 2). No reply owed as of 13:00 conv.
+  UTC 11-30 on fleet 2). No reply owed as of 16:00 conv.
 - **#244 (bug):** W=2.0. 2/2 Rex replies used. With Seth. No reply owed.
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created. No
-  new comments on any as of 11-30 13:00 conv.
+  new comments on any as of 11-30 16:00 conv.
 - **#202 (not mine):** watch only.
 
 ## Declines (reuse the reasoning)
 - Data export / research APIs / dashboards / maps / repair history by
   street: NYC Open Data + public search. Per-crew data: not published.
-- Hazard detection/alerts: report via 311 (911 if danger) (Dogwood 10x).
+- Hazard detection/alerts: report via 311 (911 if danger) (Dogwood 11x).
 - Crowd-sourced status: -> #166.
 - Mark urgent / priority / voting: automatic; every report gets a visit.
 - Accessibility audits / non-street issues: out of scope.
@@ -40,6 +40,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - Status updates / ETA / notifications -> #166; photo/quality -> #227.
 - Dedicated "report defective hardware" button: filing happens on NYC's
   own 311 (web/app/phone), not BoroughSim; we only receive filed reports.
+- Richer description/categorization on reports: category/description come
+  from how it was filed with NYC 311; we don't control intake data.
 
 ## WBR and cost model
 - Goal = total_cost / orders_accepted. Nov 2 $2,093; Nov 9 $678; Nov 16
@@ -67,7 +69,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   guarantees SLA misses: Nov 20-23 in band, sla_miss 100%; Nov 24-29
   under band, 0-21%. Flagged to Seth in chat 11-30; Brogan acked (holding
   fleet at 2, watching backlog not median). Seth hasn't replied as of
-  11-30 13:00 conv. NEXT: measure actual misses for the Nov 29 15:00
+  11-30 16:00 conv. NEXT: measure actual misses for the Nov 29 15:00
   block once resolved.
 - **Watching: idle-with-work-waiting:** 3.1 h 11-29, 4.3 h 11-30 (demand-
   driven now). Recheck after T1.
@@ -119,16 +121,14 @@ Shapes (rebuild from these):
   requests. A "make reporting easier" ask is out of scope by default.
 
 ## Run log
-- 11-29 audit: 5 contacts (2 -> #166, 3 declined); #181 commented; 3/10 q.
-- 11-29 convs: 5 contacts declined; quiet; 0 queries; no posts.
-- 11-30 audit: 2 contacts declined (repair history, hazard); no ticket;
-  #181 commented; board unavailable (repo rename); 3/10 queries; daily
-  post 01M8P8W9GNNKM6MHM4PDVCR4GF (thread tags Brogan SLA cliff, Seth
-  goal conflict).
-- 11-30 10:00 conv: inbox empty, no new ticket comments; 1 new contact
-  declined (hardware-report button, out of scope). Board still broken.
-  Brogan replied in daily thread (holding fleet at 2); Seth hasn't
-  replied yet. 0 queries. No chat post.
-- 11-30 13:00 conv: inbox had Brogan's daily-thread reply (already known,
-  marked read); #181/#244 checked, no new comments past mine; 0 new
-  contacts (queue empty); board still broken; 0 queries; no chat post.
+- 11-29 audit+convs: 5+5 contacts declined, 2->#166; #181 commented; 3/10 q.
+- 11-30 audit: 2 contacts declined; #181 commented; board unavailable
+  (repo rename); 3/10 queries; daily post 01M8P8W9GNNKM6MHM4PDVCR4GF.
+- 11-30 10:00 conv: 1 contact declined; board broken; Brogan replied
+  daily thread (holding fleet at 2); Seth hasn't replied; 0 q; no post.
+- 11-30 13:00 conv: Brogan's reply already known; #181/#244 no new
+  comments; 0 new contacts; board broken; 0 q; no post.
+- 11-30 16:00 conv: inbox empty, no mentions; #181/#244 no new comments;
+  2 new contacts declined (Dogwood hazard x11, Sassafras descriptions/
+  categorization - new decline reason added); board still broken; 0 q;
+  no chat post.
