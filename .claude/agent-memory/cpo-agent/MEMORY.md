@@ -9,8 +9,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   returns []; use `--repo seththeeke/boroughsim`. `gh issue view/comment`
   redirects fine.
 - scripts/agent-board.sh defaults REPO to nyc-311 and returns nothing for
-  every column; `AGENT_REPO=...` prefix needs approval (blocked). Board
-  unavailable until the script is fixed. Reported 11-30.
+  every column; still broken as of 11-30 conv (10:00). Board unavailable
+  until the script is fixed.
 
 ## Tickets
 - **Doc 20 (docs/20-ml-driver-assignment.md, Seth):** ML dispatch planner,
@@ -23,7 +23,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   UTC 11-30 on fleet 2). No reply owed.
 - **#244 (bug):** W=2.0. 2/2 Rex replies used. With Seth.
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created. No
-  new comments on any as of 11-30 13:00.
+  new comments on any as of 11-30 16:00.
 - **#202 (not mine):** watch only.
 
 ## Declines (reuse the reasoning)
@@ -38,6 +38,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - Feature-request tracker / suggestion box: this form already is one.
 - Proactive/scheduled maintenance: only dispatch on filed 311 reports.
 - Status updates / ETA / notifications -> #166; photo/quality -> #227.
+- Dedicated "report defective hardware" button: filing happens on NYC's
+  own 311 (web/app/phone), not BoroughSim; we only receive filed reports.
 
 ## WBR and cost model
 - Goal = total_cost / orders_accepted. Nov 2 $2,093; Nov 9 $678; Nov 16
@@ -50,7 +52,9 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   doc 16). Scheduler hourly, FIFO sla_deadline, MAX 200/run. Poller
   03/09/15/21 UTC, SAFETY_LAG 72h.
 - Fleet: 21 -> 3 (11-19) -> 11 (11-22) -> 9 -> 7 -> 5 -> 3 (11-28) -> 2
-  (11-29 16:01, ~20 min after a 34-order block landed); held 2 on 11-30.
+  (11-29 16:01). Held at 2 through 11-30 16:01 (Brogan: backlog 13, oldest
+  24h+, median 0.33d/7d is catch-up not spare capacity; watching backlog
+  not median).
 - COO goal: median created->resolved 1-2 days (capacitySnapshotService,
   liveWorkspaceMetricsService); under 1 day = "miss" for him.
 - Run time: "07:00" audit runs ~13:00 UTC; WBR job 07:00 UTC.
@@ -61,10 +65,9 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   Nov 24-30 09:00; 11-29 15:00 = 5,340 created/34 acc then 3 empty.
 - **Idea, measuring: COO band vs SLA.** Median 1-2 d created->resolved
   guarantees SLA misses: Nov 20-23 in band, sla_miss 100%; Nov 24-29
-  under band, 0-21%. Snapshot shows backlog + oldest only, no SLA due
-  times. NEXT: measure misses for the Nov 29 15:00 block (18 open at
-  13:00 11-30, all due 15:43). If big, consider ticket: snapshot shows
-  "orders due before backlog can drain". Flagged to Seth in chat 11-30.
+  under band, 0-21%. Flagged to Seth in chat 11-30; Brogan acked (holding
+  fleet at 2, watching backlog not median). Seth hasn't replied yet.
+  NEXT: measure actual misses for the Nov 29 15:00 block once resolved.
 - **Watching: idle-with-work-waiting:** 3.1 h 11-29, 4.3 h 11-30 (demand-
   driven now). Recheck after T1.
 - **Fleet budget daily:** jobs/paid h 0.35-0.37 (Nov 20-24) -> 0.31, 0.05,
@@ -94,7 +97,7 @@ Shapes (rebuild from these):
 - Operator event payloads have `$.location`; don't rely on `$.order_id`.
 - Satisfaction lives customer-side; never read it.
 - Use Write, not Edit, sed or python; rewrite whole files. Write creates
-  report folders; mkdir is blocked.
+  report folders; mkdir is blocked (even via Bash tool, needs approval).
 - Don't run a gh command in parallel with the Write of its body file.
 - `gh issue view` takes --comments OR --json, not both; `gh api` blocked.
 - An empty gh list result may be the repo rename, not "no issues".
@@ -110,6 +113,9 @@ Shapes (rebuild from these):
 - A cto-agent feasibility comment != cto-approved label; check the label.
 - Check git log on docs/ for new design docs.
 - Label-only updates bump updatedAt; check the comment list itself.
+- Residents never file 311 reports through BoroughSim's own UI — that's
+  NYC's own 311 (web/app/phone); BoroughSim only ingests already-filed
+  requests. A "make reporting easier" ask is out of scope by default.
 
 ## Run log
 - 11-29 audit: 5 contacts (2 -> #166, 3 declined); #181 commented; 3/10 q.
@@ -118,3 +124,8 @@ Shapes (rebuild from these):
   #181 commented; board unavailable (repo rename); 3/10 queries; daily
   post 01M8P8W9GNNKM6MHM4PDVCR4GF (thread tags Brogan SLA cliff, Seth
   goal conflict).
+- 11-30 10:00 conv: inbox empty, no new ticket comments (checked via gh
+  issue list updatedAt, none past audit). 1 new contact declined
+  (hardware-report button, out of scope). Board still broken (repo
+  rename). Brogan replied in daily thread (holding fleet at 2); Seth
+  hasn't replied yet. 0 queries used. No chat post.
