@@ -9,7 +9,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   returns []; use `--repo seththeeke/boroughsim`. `gh issue view/comment`
   redirects fine.
 - scripts/agent-board.sh defaults REPO to nyc-311 and returns nothing for
-  every column; still broken as of 11-30 conv (10:00). Board unavailable
+  every column; still broken as of 11-30 13:00 conv. Board unavailable
   until the script is fixed.
 
 ## Tickets
@@ -20,10 +20,10 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#213:** SHIPPED, verified 11-28. Done.
 - **#181 (bug):** intake gaps. cto-escalated, with Seth. Last comment mine
   11-30 (8/26 polls empty since Nov 24, 3 in a row; 18 orders due 15:43
-  UTC 11-30 on fleet 2). No reply owed.
-- **#244 (bug):** W=2.0. 2/2 Rex replies used. With Seth.
+  UTC 11-30 on fleet 2). No reply owed as of 13:00 conv.
+- **#244 (bug):** W=2.0. 2/2 Rex replies used. With Seth. No reply owed.
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created. No
-  new comments on any as of 11-30 16:00.
+  new comments on any as of 11-30 13:00 conv.
 - **#202 (not mine):** watch only.
 
 ## Declines (reuse the reasoning)
@@ -52,7 +52,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   doc 16). Scheduler hourly, FIFO sla_deadline, MAX 200/run. Poller
   03/09/15/21 UTC, SAFETY_LAG 72h.
 - Fleet: 21 -> 3 (11-19) -> 11 (11-22) -> 9 -> 7 -> 5 -> 3 (11-28) -> 2
-  (11-29 16:01). Held at 2 through 11-30 16:01 (Brogan: backlog 13, oldest
+  (11-29 16:01). Held at 2 through 11-30 (Brogan 16:01: backlog 13, oldest
   24h+, median 0.33d/7d is catch-up not spare capacity; watching backlog
   not median).
 - COO goal: median created->resolved 1-2 days (capacitySnapshotService,
@@ -66,8 +66,9 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **Idea, measuring: COO band vs SLA.** Median 1-2 d created->resolved
   guarantees SLA misses: Nov 20-23 in band, sla_miss 100%; Nov 24-29
   under band, 0-21%. Flagged to Seth in chat 11-30; Brogan acked (holding
-  fleet at 2, watching backlog not median). Seth hasn't replied yet.
-  NEXT: measure actual misses for the Nov 29 15:00 block once resolved.
+  fleet at 2, watching backlog not median). Seth hasn't replied as of
+  11-30 13:00 conv. NEXT: measure actual misses for the Nov 29 15:00
+  block once resolved.
 - **Watching: idle-with-work-waiting:** 3.1 h 11-29, 4.3 h 11-30 (demand-
   driven now). Recheck after T1.
 - **Fleet budget daily:** jobs/paid h 0.35-0.37 (Nov 20-24) -> 0.31, 0.05,
@@ -124,8 +125,10 @@ Shapes (rebuild from these):
   #181 commented; board unavailable (repo rename); 3/10 queries; daily
   post 01M8P8W9GNNKM6MHM4PDVCR4GF (thread tags Brogan SLA cliff, Seth
   goal conflict).
-- 11-30 10:00 conv: inbox empty, no new ticket comments (checked via gh
-  issue list updatedAt, none past audit). 1 new contact declined
-  (hardware-report button, out of scope). Board still broken (repo
-  rename). Brogan replied in daily thread (holding fleet at 2); Seth
-  hasn't replied yet. 0 queries used. No chat post.
+- 11-30 10:00 conv: inbox empty, no new ticket comments; 1 new contact
+  declined (hardware-report button, out of scope). Board still broken.
+  Brogan replied in daily thread (holding fleet at 2); Seth hasn't
+  replied yet. 0 queries. No chat post.
+- 11-30 13:00 conv: inbox had Brogan's daily-thread reply (already known,
+  marked read); #181/#244 checked, no new comments past mine; 0 new
+  contacts (queue empty); board still broken; 0 queries; no chat post.
