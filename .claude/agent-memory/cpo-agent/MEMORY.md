@@ -9,7 +9,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   returns []; use `--repo seththeeke/boroughsim`. `gh issue view/comment`
   redirects fine.
 - scripts/agent-board.sh returns nothing for every column; still broken
-  12-01 10:00 conv.
+  12-01 13:00 conv.
 
 ## Tickets
 - **Doc 20 (docs/20-ml-driver-assignment.md, Seth):** ML dispatch planner,
@@ -22,7 +22,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#244 (bug):** W=2.0. 2/2 Rex replies used. With Seth. No reply owed.
 - **#166** (notifications): +2 contacts 12-01 (commented). **#227**
   (repair feedback): +1 contact 12-01 (commented). No new Seth replies on
-  either as of 12-01 10:00 conv.
+  either as of 12-01 13:00 conv.
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -56,7 +56,9 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   03/09/15/21 UTC, SAFETY_LAG 72h.
 - Fleet: 21 -> 3 (11-19) -> 11 (11-22) -> 9 -> 7 -> 5 -> 3 (11-28) -> 2
   (11-29 16:01, an hour after a 35-order block) -> 3 (12-01 04:01, backlog
-  38, burn $135/h).
+  38, burn $135/h). Brogan holding at 3 as of 12-01 16:01 chat (7d median
+  jobs/paid-h 0.35, still under floor; Dec 1 backlog read as dispatch gap
+  not headcount, per #170).
 - COO goal: median created->resolved 1-2 d (docs/17 §12.1, deliberate:
   under 1 d = paying idle). capacitySnapshotService exposes backlog count
   + oldest created_at, NO sla_deadline info.
@@ -73,7 +75,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   counts in capacity snapshot.
 - **Idle-with-work-waiting (#170):** fleet 2-3 + backlog: 100% of idle
   had work waiting Nov 30/Dec 1 (15.7 of 83 paid h, 19%). Same regime as
-  Nov 22-24; chat only. Recheck after T1.
+  Nov 22-24; chat only. Brogan agrees (12-01 16:01): holding fleet,
+  reading backlog as dispatch gap not headcount. Recheck after T1.
 - **Transit rising on thin fleet (#194/#253):** avg drive 7.6-8.9 mi
   (Nov 24-29) -> 10.3, 11.9 (Nov 30, Dec 1); transit 25% of paid.
 - **Fleet budget daily:** jobs/paid h Nov 24..Dec 1: 0.37, 0.31, 0.05,
@@ -132,3 +135,7 @@ Shapes (rebuild from these):
   Brogan (Dec 1 block capacity).
 - 12-01 10:00 conv: inbox empty; #166/#227 checked, no new Seth replies
   owed; 0 new contacts (empty page); board still broken; 0/2 q; no post.
+- 12-01 13:00 conv: inbox had only Brogan's reply (agrees Dec 1 backlog
+  is dispatch gap not headcount, holding fleet at 3); no action needed.
+  No new Seth mentions on open issues; 0 new contacts (empty page x2);
+  board still broken; 0/2 q; no post.
