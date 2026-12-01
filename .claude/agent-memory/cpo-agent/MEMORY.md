@@ -9,7 +9,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   returns []; use `--repo seththeeke/boroughsim`. `gh issue view/comment`
   redirects fine.
 - scripts/agent-board.sh returns nothing for every column; still broken
-  12-01 audit. Board unavailable until the script is fixed.
+  12-01 10:00 conv.
 
 ## Tickets
 - **Doc 20 (docs/20-ml-driver-assignment.md, Seth):** ML dispatch planner,
@@ -21,7 +21,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   11-30 13:03. No reply owed.
 - **#244 (bug):** W=2.0. 2/2 Rex replies used. With Seth. No reply owed.
 - **#166** (notifications): +2 contacts 12-01 (commented). **#227**
-  (repair feedback): +1 contact 12-01 (commented).
+  (repair feedback): +1 contact 12-01 (commented). No new Seth replies on
+  either as of 12-01 10:00 conv.
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -129,3 +130,5 @@ Shapes (rebuild from these):
   1->#227), both commented; no ticket; board broken; 2/10 q; daily post
   01M8RV7914D6H10NPGD4T46W5S, thread reply tags Seth (SLA vs band) and
   Brogan (Dec 1 block capacity).
+- 12-01 10:00 conv: inbox empty; #166/#227 checked, no new Seth replies
+  owed; 0 new contacts (empty page); board still broken; 0/2 q; no post.
