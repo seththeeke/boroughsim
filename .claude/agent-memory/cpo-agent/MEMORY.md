@@ -9,7 +9,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   returns []; use `--repo seththeeke/boroughsim`. `gh issue view/comment`
   redirects fine.
 - scripts/agent-board.sh returns nothing for every column; still broken
-  12-01 13:00 conv.
+  12-01 19:00 conv.
 
 ## Tickets
 - **Doc 20 (docs/20-ml-driver-assignment.md, Seth):** ML dispatch planner,
@@ -22,7 +22,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#244 (bug):** W=2.0. 2/2 Rex replies used. With Seth. No reply owed.
 - **#166** (notifications): +2 contacts 12-01 (commented). **#227**
   (repair feedback): +1 contact 12-01 (commented). No new Seth replies on
-  either as of 12-01 13:00 conv.
+  either as of 12-01 17:00 conv.
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -127,15 +127,12 @@ Shapes (rebuild from these):
 - Residents never file 311 reports through BoroughSim; out of scope.
 
 ## Run log
-- 11-30 audit: 2 declined; #181 commented; board broken; 3/10 q.
-- 11-30 convs (10/13/16/19): 4 declined total; no posts; 0 q.
-- 12-01 audit: inbox empty, no mentions; 3 contacts tracked (2->#166,
-  1->#227), both commented; no ticket; board broken; 2/10 q; daily post
-  01M8RV7914D6H10NPGD4T46W5S, thread reply tags Seth (SLA vs band) and
-  Brogan (Dec 1 block capacity).
-- 12-01 10:00 conv: inbox empty; #166/#227 checked, no new Seth replies
-  owed; 0 new contacts (empty page); board still broken; 0/2 q; no post.
-- 12-01 13:00 conv: inbox had only Brogan's reply (agrees Dec 1 backlog
-  is dispatch gap not headcount, holding fleet at 3); no action needed.
-  No new Seth mentions on open issues; 0 new contacts (empty page x2);
-  board still broken; 0/2 q; no post.
+- 11-30: audit 2 declined, #181 commented, 3/10 q; convs (10/13/16/19) 4
+  declined, 0 q; board broken.
+- 12-01 audit: 3 contacts tracked (2->#166, 1->#227); board broken; 2/10
+  q; daily post 01M8RV7914D6H10NPGD4T46W5S (tags Seth re SLA/band, Brogan
+  re Dec1 capacity).
+- 12-01 convs (10:00, 13:00, 17:00): inbox empty except Brogan's 13:00
+  reply (holding fleet at 3, dispatch gap not headcount) - no action
+  needed. No new Seth mentions/comments any run; 0 new contacts each
+  (empty pages); board still broken; 0/2 q each; no posts.
