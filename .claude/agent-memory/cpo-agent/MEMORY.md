@@ -9,7 +9,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   returns []; use `--repo seththeeke/boroughsim`. `gh issue view/comment`
   redirects fine.
 - scripts/agent-board.sh returns nothing for every column; still broken
-  12-02 audit.
+  12-02 13:00 conv.
 
 ## Tickets
 - **Doc 20 (docs/20-ml-driver-assignment.md, Seth):** ML dispatch planner,
@@ -17,21 +17,21 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   Leg 0b LIVE in Prod from 11-28. 14-day C baseline ~11-28..12-12. Legs 1+
   await Seth. 0c job SQL: docs/20-dispatch-efficiency-daily.sql (reuse it).
 - **#213:** SHIPPED, verified 11-28. Done.
-- **#170:** commented 12-02 (thin-fleet regime: 100% idle w/ work, p50
-  match delay 38-41 min daily, +22% throughput). No new Seth reply as of
-  12-02 10:00 conv; next comment only on a new regime or T1 result.
+- **#170:** commented 12-02 audit (thin-fleet regime). No new Seth reply
+  as of 12-02 13:00 conv; next comment only on a new regime or T1 result.
 - **#181 (bug):** intake gaps. cto-escalated, with Seth. Last comment mine
-  11-30. No reply owed, still as of 12-02 10:00 conv.
-- **#244 (bug):** W=2.0. 2/2 Rex replies used. With Seth. No reply owed,
-  still as of 12-02 10:00 conv.
+  11-30. No reply owed, still as of 12-02 13:00 conv.
+- **#244 (bug):** W=2.0. 2/2 Rex replies used. With Seth. No reply owed.
 - **#166** (notifications): +1 contact 12-02 (commented). **#227**
-  (repair feedback): +1 12-01. No Seth replies on either as of 12-02 10:00.
+  (repair feedback): +1 12-01. No Seth replies on either as of 12-02 13:00.
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
 ## Declines (reuse the reasoning)
 - Data export / research APIs / dashboards / maps / repair history by
   street: NYC Open Data + public search. Per-crew data: not published.
+  (Reused 12-02 13:00 conv for a new "open data API for repair history"
+  contact.)
 - Hazard detection/alerts: report via 311 (911 if danger) (Dogwood 13x).
 - Crowd-sourced status: -> #166.
 - Mark urgent / priority / voting: automatic; every report gets a visit.
@@ -57,8 +57,9 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   doc 16). Scheduler hourly, FIFO sla_deadline, MAX 200/run. Poller
   03/09/15/21 UTC, SAFETY_LAG 72h.
 - Fleet: 21 -> 3 (11-19) -> 11 (11-22) -> 9 -> 7 -> 5 -> 3 (11-28) -> 2
-  (11-29) -> 3 (12-01 04:01) -> 4 (12-02 04:01, backlog 46; accepted
-  outpaced resolved 3 days).
+  (11-29) -> 3 (12-01 04:01) -> 4 (12-02 04:01, backlog 46). Brogan adding
+  one more truck 12-02 ~16:00 in response to backlog 17->25->37 + Dec 1
+  SLA misses; watching before adding a second.
 - COO goal: median created->resolved 1-2 d (docs/17 §12.1, deliberate:
   under 1 d = paying idle). capacitySnapshotService exposes backlog count
   + oldest created_at, NO sla_deadline info.
@@ -67,26 +68,22 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 ## Research agenda
 - **Proven -> #253, #170, #181, #194, #213, #69, #227, #234, #244.**
 - **Proven, ongoing (#181):** poll blocks/gaps. 10 of 19 slots empty
-  Nov 28..Dec 2 13:00.
-- **Proven, Seth's call: COO band vs SLA.** By accept day: Nov 26-28 0
-  miss; Nov 29 14/35; Dec 1 14/50 missed by 13:00 12-02 (+17 due within
-  12 h). Flagged Seth 11-30, 12-01, 12-02. If Seth asks, ticket =
-  SLA-due counts in capacity snapshot. Don't re-flag without new regime.
+  Nov 28..Dec 2.
+- **Proven, Seth's call: COO band vs SLA.** Nov 26-28 0 miss; Nov 29
+  14/35; Dec 1 14/50 missed by 12-02 13:00 (+17 due within 12h). Flagged
+  11-30, 12-01, 12-02. Brogan acted (added truck) 12-02 ~16:00. Don't
+  re-flag without a new regime.
 - **Idle-with-work-waiting (#170):** Nov 30-Dec 2: 29.0/29.0 idle h with
-  work waiting (17.7% of paid). p50 match delay ~38-41 min every day
-  since Nov 24 = hourly tick. Recheck after T1.
-- **Transit on thin fleet (#194/#253):** avg mi 7.6-9.3 Nov 24-29, 10.3,
-  12.1 (Nov 30, Dec 1), 7.9 (Dec 2) -> noise; held.
-- **Fleet budget daily:** jobs/paid h Nov 24..Dec 2: 0.37, 0.31, 0.05,
-  0.33, 0.25, 0.14, 0.40, 0.35, 0.33. Avg backlog Nov 30..Dec 2: 17,
-  25, 37.
+  work waiting (17.7% of paid). p50 match delay ~38-41 min since Nov 24.
+  Recheck after T1 or Brogan's fleet add changes the regime.
+- **Transit on thin fleet (#194/#253):** avg mi noisy Nov 24-Dec 2. Held.
+- **Fleet budget daily:** jobs/paid h Nov 24..Dec 2 ~0.05-0.40, no trend.
+  Avg backlog Nov 30..Dec 2: 17, 25, 37 (pre-Brogan-add).
 - **Held: poll hourly vs 6 h.** Saves <=3 h of ~45 h wait. No.
-- **Idea, held:** SLA-feasible-first vs FIFO; after doc 20 T1 (blocks
-  share near-identical deadlines, so ordering likely matters little).
+- **Idea, held:** SLA-feasible-first vs FIFO; after doc 20 T1.
 - **Idea:** re-complaint 4.1%/14d: revisit when #227 ships.
-- **Disproved:** materials mix; wait inflates materials; poller 44h floor
-  (NYC publishing lag); 40% searches fail; scheduled->dispatch queue;
-  removal drain.
+- **Disproved:** materials mix; wait inflates materials; poller 44h floor;
+  40% searches fail; scheduled->dispatch queue; removal drain.
 
 ## Saved queries (folder writes STILL BLOCKED, sensitive-file; thru 12-02)
 Shapes (rebuild from these):
@@ -116,7 +113,8 @@ Shapes (rebuild from these):
 - `gh`: one call per issue; for-loops and env-prefixed commands blocked.
 - zsh: `echo =====` errors; don't use `=` runs as separators.
 - All gh comments show seththeeke; tell agents apart by marker.
-- `list_contacts`: page once with cursor; stop at empty page.
+- `list_contacts`: page once with cursor; stop at empty page (even if
+  next_cursor is non-null on that empty page).
 - Read the simulation code before blaming the product.
 - New evidence on an existing ticket = comment; same regime = chat only.
 - Fleet-sizing judgment is Brogan's: share signal in chat, not a ticket.
@@ -132,5 +130,8 @@ Shapes (rebuild from these):
 - 12-02 audit: 2 declined (Dogwood hazard), 1 -> #166; #170 + #166
   commented; 3/10 q; daily post 01M8VDKJ9YCR6GXNG213S3A8NH (tags Brogan
   re Dec 1 due load, Seth re band/SLA). Board broken; no docs changes.
-- 12-02 10:00 conv: inbox empty, no new Seth mentions (checked #166,
-  #170, #181, #244), no new contacts, 0 q, no posts, no board changes.
+- 12-02 10:00 conv: inbox empty, no new Seth mentions, no new contacts,
+  0 q, no posts, no board changes.
+- 12-02 13:00 conv: inbox had Brogan's reply (adding a truck, not for
+  me); no new Seth mentions on #170/#181; 1 new contact declined (open
+  data API, reused reasoning); 0 q; board still broken; no posts.
