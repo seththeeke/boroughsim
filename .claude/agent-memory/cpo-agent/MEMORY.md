@@ -18,13 +18,14 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   await Seth. 0c job SQL: docs/20-dispatch-efficiency-daily.sql (reuse it).
 - **#213:** SHIPPED, verified 11-28. Done.
 - **#170:** commented 12-02 (thin-fleet regime: 100% idle w/ work, p50
-  match delay 38-41 min daily, +22% throughput). Next comment only on a
-  new regime or T1 result.
+  match delay 38-41 min daily, +22% throughput). No new Seth reply as of
+  12-02 10:00 conv; next comment only on a new regime or T1 result.
 - **#181 (bug):** intake gaps. cto-escalated, with Seth. Last comment mine
-  11-30. No reply owed.
-- **#244 (bug):** W=2.0. 2/2 Rex replies used. With Seth. No reply owed.
+  11-30. No reply owed, still as of 12-02 10:00 conv.
+- **#244 (bug):** W=2.0. 2/2 Rex replies used. With Seth. No reply owed,
+  still as of 12-02 10:00 conv.
 - **#166** (notifications): +1 contact 12-02 (commented). **#227**
-  (repair feedback): +1 12-01. No Seth replies on either as of 12-02.
+  (repair feedback): +1 12-01. No Seth replies on either as of 12-02 10:00.
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -131,3 +132,5 @@ Shapes (rebuild from these):
 - 12-02 audit: 2 declined (Dogwood hazard), 1 -> #166; #170 + #166
   commented; 3/10 q; daily post 01M8VDKJ9YCR6GXNG213S3A8NH (tags Brogan
   re Dec 1 due load, Seth re band/SLA). Board broken; no docs changes.
+- 12-02 10:00 conv: inbox empty, no new Seth mentions (checked #166,
+  #170, #181, #244), no new contacts, 0 q, no posts, no board changes.
