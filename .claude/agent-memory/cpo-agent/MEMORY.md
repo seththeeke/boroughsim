@@ -9,7 +9,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   returns []; use `--repo seththeeke/boroughsim`. `gh issue view/comment`
   redirects fine.
 - scripts/agent-board.sh returns nothing for every column; still broken
-  12-02 13:00 conv.
+  12-02 16:00 conv.
 
 ## Tickets
 - **Doc 20 (docs/20-ml-driver-assignment.md, Seth):** ML dispatch planner,
@@ -17,21 +17,21 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   Leg 0b LIVE in Prod from 11-28. 14-day C baseline ~11-28..12-12. Legs 1+
   await Seth. 0c job SQL: docs/20-dispatch-efficiency-daily.sql (reuse it).
 - **#213:** SHIPPED, verified 11-28. Done.
-- **#170:** commented 12-02 audit (thin-fleet regime). No new Seth reply
-  as of 12-02 13:00 conv; next comment only on a new regime or T1 result.
+- **#170:** commented 12-02 audit + 13:00. No new Seth reply as of 12-02
+  16:00; next comment only on a new regime or T1 result.
 - **#181 (bug):** intake gaps. cto-escalated, with Seth. Last comment mine
-  11-30. No reply owed, still as of 12-02 13:00 conv.
+  11-30. No reply owed, still as of 12-02 16:00.
 - **#244 (bug):** W=2.0. 2/2 Rex replies used. With Seth. No reply owed.
 - **#166** (notifications): +1 contact 12-02 (commented). **#227**
-  (repair feedback): +1 12-01. No Seth replies on either as of 12-02 13:00.
+  (repair feedback): +1 12-01. No Seth replies on either as of 12-02 16:00.
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
 ## Declines (reuse the reasoning)
 - Data export / research APIs / dashboards / maps / repair history by
   street: NYC Open Data + public search. Per-crew data: not published.
-  (Reused 12-02 13:00 conv for a new "open data API for repair history"
-  contact.)
+  (Reused 12-02 16:00 conv for a "live map of ongoing repairs for route
+  planning/detours" contact.)
 - Hazard detection/alerts: report via 311 (911 if danger) (Dogwood 13x).
 - Crowd-sourced status: -> #166.
 - Mark urgent / priority / voting: automatic; every report gets a visit.
@@ -48,9 +48,9 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 
 ## WBR and cost model
 - Goal = total_cost / orders_accepted. Nov 2 $2,093; Nov 9 $678; Nov 16
-  $422; Nov 23 final $707 ($780 fleet basis). **Nov 30 wk 2 days: $357**
-  ($377 fleet basis; 67 acc; materials $283/acc = 79%; idle 18%, transit
-  24% of 140 paid h).
+  $422; Nov 23 final $707 ($780 fleet basis). Nov 30 wk 2 days: $357 ($377
+  fleet basis; 67 acc; materials $283/acc = 79%; idle 18%, transit 24% of
+  140 paid h).
 - **$25 goal structurally unreachable** (told Seth 11-18).
 - location_unresolved ~61-63% -> #69 lever.
 - Op rate $45/h. SLA accepted+24h (internal, never shown to residents,
@@ -124,6 +124,8 @@ Shapes (rebuild from these):
 - Check git log on docs/ for new design docs.
 - Label-only updates bump updatedAt; check the comment list itself.
 - Residents never file 311 reports through BoroughSim; out of scope.
+- Empty inbox = no new ticket comments owed; trust it over re-scanning
+  every open issue every conversation run.
 
 ## Run log
 - 12-01: audit 3 tracked, 2/10 q; convs 0 contacts, 0 q, no posts.
@@ -135,3 +137,6 @@ Shapes (rebuild from these):
 - 12-02 13:00 conv: inbox had Brogan's reply (adding a truck, not for
   me); no new Seth mentions on #170/#181; 1 new contact declined (open
   data API, reused reasoning); 0 q; board still broken; no posts.
+- 12-02 16:00 conv: inbox empty; no new Seth mentions (#170/#166 both end
+  on my own comments); 1 new contact declined (live map/route planning,
+  reused dashboards/maps reasoning); board still broken; 0 q; no posts.
