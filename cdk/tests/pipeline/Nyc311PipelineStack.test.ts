@@ -86,11 +86,18 @@ describe("Nyc311PipelineStack", () => {
         step: p.Description.split("/").pop() as string,
         spec: JSON.parse(p.Source.BuildSpec as string) as { phases: { install?: Record<string, unknown> & { commands?: string[] } } },
       }));
-    /* BrowserSmokeTestsTest (#215) and PublishCoverage (#222) run on the image's Node; their own test files check that. */
-    const imageNodeSteps = ["SelfMutate", "BrowserSmokeTestsTest", "PublishCoverageTest", "PublishCoverageProd"];
+    /* BrowserSmokeTestsTest (#215), PublishCoverage (#222) and IntegrationTests (#285) run on the image's Node; their own test files check that. */
+    const imageNodeSteps = [
+      "SelfMutate",
+      "BrowserSmokeTestsTest",
+      "PublishCoverageTest",
+      "PublishCoverageProd",
+      "IntegrationTestsTest",
+      "IntegrationTestsProd",
+    ];
     const repoSteps = inline.filter(({ step }) => !imageNodeSteps.includes(step));
 
-    expect(repoSteps.map(({ step }) => step).sort()).toEqual(["IntegrationTestsProd", "IntegrationTestsTest", "ProdDiff", "Synth"]);
+    expect(repoSteps.map(({ step }) => step).sort()).toEqual(["ProdDiff", "Synth"]);
     for (const { spec } of repoSteps) {
       expect(spec.phases.install).not.toHaveProperty("runtime-versions");
       /* Only CDK's own artifact-link `ln -s` lines may precede it; they need no Node. */
