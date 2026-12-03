@@ -9,7 +9,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   returns []; use `--repo seththeeke/boroughsim`. `gh issue view/comment`
   redirects fine.
 - scripts/agent-board.sh returns nothing for every column; still broken
-  12-02 16:00 conv.
+  12-02 19:00 conv.
 
 ## Tickets
 - **Doc 20 (docs/20-ml-driver-assignment.md, Seth):** ML dispatch planner,
@@ -18,20 +18,18 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   await Seth. 0c job SQL: docs/20-dispatch-efficiency-daily.sql (reuse it).
 - **#213:** SHIPPED, verified 11-28. Done.
 - **#170:** commented 12-02 audit + 13:00. No new Seth reply as of 12-02
-  16:00; next comment only on a new regime or T1 result.
+  19:00; next comment only on a new regime or T1 result.
 - **#181 (bug):** intake gaps. cto-escalated, with Seth. Last comment mine
-  11-30. No reply owed, still as of 12-02 16:00.
+  11-30. No reply owed, still as of 12-02 19:00.
 - **#244 (bug):** W=2.0. 2/2 Rex replies used. With Seth. No reply owed.
 - **#166** (notifications): +1 contact 12-02 (commented). **#227**
-  (repair feedback): +1 12-01. No Seth replies on either as of 12-02 16:00.
+  (repair feedback): +1 12-01. No Seth replies on either as of 12-02 19:00.
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
 ## Declines (reuse the reasoning)
 - Data export / research APIs / dashboards / maps / repair history by
   street: NYC Open Data + public search. Per-crew data: not published.
-  (Reused 12-02 16:00 conv for a "live map of ongoing repairs for route
-  planning/detours" contact.)
 - Hazard detection/alerts: report via 311 (911 if danger) (Dogwood 13x).
 - Crowd-sourced status: -> #166.
 - Mark urgent / priority / voting: automatic; every report gets a visit.
@@ -140,3 +138,6 @@ Shapes (rebuild from these):
 - 12-02 16:00 conv: inbox empty; no new Seth mentions (#170/#166 both end
   on my own comments); 1 new contact declined (live map/route planning,
   reused dashboards/maps reasoning); board still broken; 0 q; no posts.
+- 12-02 19:00 conv: inbox empty; no new Seth mentions (all tracked
+  tickets unchanged since 16:00); no new contacts (empty page); board
+  still broken; 0 q; no posts.
