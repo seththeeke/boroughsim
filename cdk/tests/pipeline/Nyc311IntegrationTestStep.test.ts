@@ -2,6 +2,7 @@ import { App } from "aws-cdk-lib";
 import { Match, Template } from "aws-cdk-lib/assertions";
 import { beforeAll, describe, expect, it } from "vitest";
 import { Nyc311PipelineStack } from "../../pipeline/Nyc311PipelineStack";
+import { IMAGE_NODE_VITEST_FLOOR_CHECK } from "../../pipeline/node22InstallCommands";
 
 const TEST_ENV = { account: "178280182163", region: "us-east-1" };
 
@@ -28,6 +29,26 @@ describe("Nyc311IntegrationTestStep", () => {
         ),
       }),
     });
+  });
+
+  /* #285: the Node 22 download cost ~20s per step; these tests only call live URLs. */
+  it("runs both steps on the image's default Node with Vitest's >=24 floor check, never downloading Node 22", () => {
+    const projects = Object.values(template.findResources("AWS::CodeBuild::Project"))
+      .map((p) => p.Properties as { Source: { BuildSpec: string } })
+      .filter((p) => typeof p.Source.BuildSpec === "string" && p.Source.BuildSpec.includes("test:integration:"));
+    expect(projects).toHaveLength(2);
+    for (const project of projects) {
+      const install = (JSON.parse(project.Source.BuildSpec) as { phases: { install: Record<string, unknown> & { commands: string[] } } }).phases.install;
+      expect(install).not.toHaveProperty("runtime-versions");
+      expect(install.commands.filter((c) => !c.includes("ln -s --"))).toEqual([IMAGE_NODE_VITEST_FLOOR_CHECK]);
+      expect(project.Source.BuildSpec).not.toContain("NODE_22_VERSION");
+    }
+  });
+
+  it("floor check accepts Vitest 5's supported Node majors on the image and rejects older ones", () => {
+    const pattern = new RegExp(/grep -E '(.*)'$/.exec(IMAGE_NODE_VITEST_FLOOR_CHECK)?.[1] ?? "$^");
+    expect(["v24.11.1", "v26.10.0", "v30.0.0"].every((v) => pattern.test(v))).toBe(true);
+    expect(["v18.20.0", "v20.19.0", "v22.23.4", "v2.0.0"].some((v) => pattern.test(v))).toBe(false);
   });
 
   it("returns to the repo root before the s3 cp, since CodeBuild's commands share one shell and `cd backend` would otherwise leak into later commands (regression: a real pipeline run once failed exactly this way)", () => {

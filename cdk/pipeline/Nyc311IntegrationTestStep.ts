@@ -2,7 +2,7 @@ import * as codebuild from "aws-cdk-lib/aws-codebuild";
 import type { CfnOutput } from "aws-cdk-lib";
 import * as iam from "aws-cdk-lib/aws-iam";
 import * as pipelines from "aws-cdk-lib/pipelines";
-import { NODE_22_INSTALL_COMMANDS } from "./node22InstallCommands";
+import { IMAGE_NODE_VITEST_FLOOR_CHECK } from "./node22InstallCommands";
 import { NPM_CI } from "./npmCiCommand";
 import { WEBSITE_HOSTING_TARGETS } from "./websiteHostingTargets";
 
@@ -66,7 +66,12 @@ export function createIntegrationTestStep(props: IntegrationTestStepProps): pipe
 
   return new pipelines.CodeBuildStep(props.id, {
     input: props.source,
-    installCommands: NODE_22_INSTALL_COMMANDS,
+    /*
+     * #285: the image's Node 24, not a ~20s Node 22 download. These tests
+     * only call live URLs, so Lambda runtime parity doesn't matter; the
+     * check enforces Vitest's engine floor.
+     */
+    installCommands: [IMAGE_NODE_VITEST_FLOOR_CHECK],
     envFromCfnOutputs: {
       API_BASE_URL: props.apiUrlOutput,
       USER_POOL_CLIENT_ID: props.adminUserPoolClientIdOutput,
