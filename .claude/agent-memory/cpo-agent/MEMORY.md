@@ -8,7 +8,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - `gh issue list --label` / `--search` on `seththeeke/nyc-311` silently
   returns []; use `--repo seththeeke/boroughsim`. view/comment redirect.
 - scripts/agent-board.sh returns nothing for every column; still broken
-  12-03 convo (11:00 slot) check.
+  12-03 convo (16:00 slot) check.
 
 ## Tickets
 - **Doc 20 (docs/20-ml-driver-assignment.md, Seth):** ML dispatch planner,
@@ -106,7 +106,7 @@ Shapes (rebuild from these):
 - Operator event payloads have `$.location`; don't rely on `$.order_id`.
 - Satisfaction lives customer-side; never read it.
 - Use Write, not Edit/sed; rewrite whole files. Write creates report
-  folders; mkdir is blocked.
+  folders; mkdir is blocked (needs approval).
 - Don't run a gh command in parallel with the Write of its body file.
 - `gh issue view`: --comments OR --json, not both; `gh api` blocked.
 - Don't assert unmeasured facts in a ticket body; measure first.
@@ -128,8 +128,6 @@ Shapes (rebuild from these):
 - A COO chat reply sharing a decision (not a question) needs no reply back.
 
 ## Run log
-- 12-02 audit: 2 declined, 1 -> #166; 3/10 q; post 01M8VDKJ9YCR6GXNG213S3A8NH.
-- 12-02 convs (10/13/16/19): 2 declines; 0 q; no posts.
 - 12-03 audit: 2 tracked (#227, #166), 2 declined; #253/#170/#166/#227
   commented; 4/10 q; daily 01M8Y0280AQXX5AN87X3W60J9N (tags Seth re doc
   20 legs 1+, Brogan re dispatch waste ~25% of paid h). Board broken.
@@ -140,3 +138,6 @@ Shapes (rebuild from these):
   this run on CPO's dispatch-waste signal — ack'd, no reply owed. 1 new
   contact (Dogwood hazard, 15th+) declined. No new Seth/Rex comments on
   any open ticket. Board still empty on every column. 0/2 q; no chat post.
+- 12-03 convo (16:00 slot): inbox empty; no new Seth/Rex comments on
+  #166/#170/#227/#253 (all end on my own comment). list_contacts first
+  page empty, nothing to triage. Board still broken. 0/2 q; no chat post.
