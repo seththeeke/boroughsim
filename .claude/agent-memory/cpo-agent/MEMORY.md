@@ -8,7 +8,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - `gh issue list --label` / `--search` on `seththeeke/nyc-311` silently
   returns []; use `--repo seththeeke/boroughsim`. view/comment redirect.
 - scripts/agent-board.sh returns nothing for every column; still broken
-  12-03 audit.
+  12-03 convo check.
 
 ## Tickets
 - **Doc 20 (docs/20-ml-driver-assignment.md, Seth):** ML dispatch planner,
@@ -17,12 +17,13 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   Seth (asked again in 12-03 daily). No doc 20 commits since 11-27.
 - **#213:** SHIPPED, verified 11-28. Done.
 - **#253:** 12-03 evidence comment (deep backlog, 69% transit saveable).
+  Next only on new regime or Seth/Rex question.
 - **#170:** 12-03 new-regime comment. Next only on T1 result or new regime.
 - **#181 (bug):** intake gaps. cto-escalated, with Seth. Last comment
   mine 11-30. No reply owed.
 - **#244 (bug):** W=2.0. 2/2 Rex replies used. With Seth.
 - **#166** (notifications): +1 contact 12-03. **#227** (repair feedback):
-  +1 12-03. No Seth replies.
+  +2 12-03 (incl. Sassafras dup, tracked). No Seth replies.
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -38,7 +39,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - Feature-request tracker / suggestion box: this form already is one.
 - Proactive/scheduled maintenance: only dispatch on filed 311 reports.
 - Status / ETA / notifications / "dashboard of my repairs" -> #166
-  (area-wide not planned); rating/photo/quality -> #227.
+  (area-wide not planned); rating/photo/quality/self-service follow-up
+  confirmation -> #227.
 - Report hardware / photo upload at filing: filing is on NYC 311.
 
 ## WBR and cost model
@@ -122,3 +124,6 @@ Shapes (rebuild from these):
 - 12-03 audit: 2 tracked (#227, #166), 2 declined; #253/#170/#166/#227
   commented; 4/10 q; daily 01M8Y0280AQXX5AN87X3W60J9N (tags Seth re doc
   20 legs 1+, Brogan re dispatch waste ~25% of paid h). Board broken.
+- 12-03 convo (10:00 report slot): 1 new contact (Sassafras) tracked as
+  dup of #227; checked #170/#253/#166/#227/#181/#244, no new Seth/Rex
+  comments; board still broken; 0/2 q; no chat post.
