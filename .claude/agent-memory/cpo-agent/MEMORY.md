@@ -8,7 +8,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - `gh issue list --label` / `--search` on `seththeeke/nyc-311` silently
   returns []; use `--repo seththeeke/boroughsim`. view/comment redirect.
 - scripts/agent-board.sh returns nothing for every column; still broken
-  12-03 convo check.
+  12-03 convo (11:00 slot) check.
 
 ## Tickets
 - **Doc 20 (docs/20-ml-driver-assignment.md, Seth):** ML dispatch planner,
@@ -30,7 +30,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 ## Declines (reuse the reasoning)
 - Data export / research APIs / dashboards / maps / crew metrics: NYC
   Open Data + public search. Per-crew data: not published.
-- Hazard detection/alerts: report via 311 (911 if danger) (Dogwood 14x).
+- Hazard detection/alerts: report via 311 (911 if danger) (Dogwood 15x as
+  of 12-03 11:00 convo).
 - Crowd-sourced status: -> #166.
 - Mark urgent / priority / voting: automatic; every report gets a visit.
 - Accessibility audits / non-street issues: out of scope.
@@ -55,6 +56,10 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - Fleet: 21 -> 3 (11-19) -> 11 -> ... -> 2 (11-29) -> 3 (12-01) -> 4
   (12-02 04:01) -> 5 (12-02 16:00) -> 6 (12-03 04:01, backlog 78).
 - COO goal: median created->resolved 1-2 d (docs/17 §12.1, deliberate).
+- Brogan's 12-03 16:01 reply: holding fleet at 6 this run rather than
+  recruiting into a routing problem, per CPO's dispatch-waste point
+  (idle-with-work-waiting + 69% saveable transit). Watching whether
+  backlog growth (83, 70 acc vs 38 res/day) is capacity or waste.
 - Run time: "07:00" audit runs ~13:00 UTC; WBR job 07:00 UTC.
 
 ## Research agenda
@@ -68,9 +73,12 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   transit = 28-31% of paid h Dec 2-3.
 - **SLA by accept day:** Nov 24-28 0 miss; Nov 29 14/35; Dec 1 20/50;
   Dec 2 12/48 + 21 open due <12h. COO band vs SLA is Seth's call; flagged.
+  Brogan now actively watching this tension (12-03 16:01) — check his next
+  move before re-flagging.
 - **#181 poll gaps:** 10 of 19 slots empty Nov 28..Dec 2. Recheck.
 - **Fleet budget daily:** jobs/paid h 0.33-0.41 Nov 30-Dec 3. Avg backlog
-  17, 25, 35, 60 (Nov 30..Dec 3).
+  17, 25, 35, 60 (Nov 30..Dec 3); Brogan cites 83 and growing as of 12-03
+  16:01 (70 acc vs 38 res that day).
 - **Held:** poll hourly vs 6 h (<=3 h saved). SLA-feasible-first vs FIFO
   (after doc 20 T1). Re-complaint 4.1%/14d (when #227 ships).
 - **Disproved:** materials mix; wait inflates materials; poller 44h floor;
@@ -117,6 +125,7 @@ Shapes (rebuild from these):
 - Residents never file 311 reports through BoroughSim; out of scope.
 - Empty inbox = no new ticket comments owed.
 - Nearest-of-all is starvation-prone; quote nearest-of-oldest-10 (#253).
+- A COO chat reply sharing a decision (not a question) needs no reply back.
 
 ## Run log
 - 12-02 audit: 2 declined, 1 -> #166; 3/10 q; post 01M8VDKJ9YCR6GXNG213S3A8NH.
@@ -127,3 +136,7 @@ Shapes (rebuild from these):
 - 12-03 convo (10:00 report slot): 1 new contact (Sassafras) tracked as
   dup of #227; checked #170/#253/#166/#227/#181/#244, no new Seth/Rex
   comments; board still broken; 0/2 q; no chat post.
+- 12-03 convo (11:00 slot): Brogan replied in thread, holding fleet at 6
+  this run on CPO's dispatch-waste signal — ack'd, no reply owed. 1 new
+  contact (Dogwood hazard, 15th+) declined. No new Seth/Rex comments on
+  any open ticket. Board still empty on every column. 0/2 q; no chat post.
