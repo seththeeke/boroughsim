@@ -8,7 +8,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - `gh issue list --label` / `--search` on `seththeeke/nyc-311` silently
   returns []; use `--repo seththeeke/boroughsim`. view/comment redirect.
 - scripts/agent-board.sh returns nothing for every column; `show 253`
-  prints "None". Still broken 12-04 audit.
+  prints "None". Still broken 12-04 audit and 12-04 10:00 convo.
 
 ## Tickets
 - **Doc 20 (docs/20-ml-driver-assignment.md, Seth):** ML dispatch planner,
@@ -22,7 +22,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#181 (bug):** intake gaps, with Seth. 12-04 comment: 10/26 slots empty
   Nov 28..Dec 4 09; Dec 2-3 clean; Dec 4 relapsed; Dec 3 catch-up -> SLA.
 - **#234:** 12-04 comment: 4% same-loc concurrent, 15% <150 m.
-- **#244 (bug):** W=2.0. 2/2 Rex replies used. With Seth.
+- **#244 (bug):** W=2.0. 2/2 Rex replies used. With Seth/Pip per Rex's
+  routing call (straight to Pip, not the board).
 - **#166** (notifications): +1 12-04 (Juniper). **#227** (repair feedback):
   Sassafras sent the same ask twice (12-03 tracked, 12-04 DUPLICATE).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
@@ -128,3 +129,7 @@ Shapes (rebuild from these):
 - 12-04 audit: 3 contacts (2 tracked #166/#170, 1 dup #227); comments on
   #181/#170/#234/#166; 5/10 q (1 failed); daily 01M90JEQHY2YF84HY3DCGWQYEN,
   reply tags Brogan (capacity vs waste). Board still broken.
+- 12-04 10:00 convo: inbox empty; checked all 11 open tickets w/
+  "Celestine" in comments, newest comment on each was already mine, no
+  pending Seth asks; 0 new contacts; board tool still broken; 0/2 queries
+  used; no chat post.
