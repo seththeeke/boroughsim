@@ -8,7 +8,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - `gh issue list --label` / `--search` on `seththeeke/nyc-311` silently
   returns []; use `--repo seththeeke/boroughsim`. view/comment redirect.
 - scripts/agent-board.sh returns nothing for every column; `show 253`
-  prints "None". Still broken 12-04 audit and 12-04 10:00 convo.
+  prints "None". Still broken 12-04 audit, 12-04 10:00 and 14:00 convos.
 
 ## Tickets
 - **Doc 20 (docs/20-ml-driver-assignment.md, Seth):** ML dispatch planner,
@@ -133,3 +133,7 @@ Shapes (rebuild from these):
   "Celestine" in comments, newest comment on each was already mine, no
   pending Seth asks; 0 new contacts; board tool still broken; 0/2 queries
   used; no chat post.
+- 12-04 14:00 convo: inbox empty; all 11 open tickets' updatedAt unchanged
+  since 10:00 convo (no new comments); 0 new contacts (empty RECEIVED
+  page); board list intake empty (tool still broken); 0/2 queries used;
+  no chat post.
