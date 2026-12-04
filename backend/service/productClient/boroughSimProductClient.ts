@@ -1,12 +1,9 @@
-import { logInfo } from "../../logger";
 import { PRODUCT_QUERY_LIMIT_MAX, type ProductClientConfig } from "../../models/productClientConfig";
 import { IdTokenProvider, type IdTokenDeps } from "../agentAuth/idTokenProvider";
+import { agentApiCall, type AgentCallResult } from "../agentClient/agentApiCall";
 import { QueryBudget } from "../agentClient/queryBudget";
 
-export interface ProductCallResult {
-  status: number;
-  body: unknown;
-}
+export type ProductCallResult = AgentCallResult;
 
 export interface ListContactsArgs {
   status?: string;
@@ -49,15 +46,8 @@ export class BoroughSimProductClient {
     );
   }
 
-  private async call(method: "GET" | "POST" | "PATCH", path: string, body?: unknown): Promise<ProductCallResult> {
-    logInfo("BoroughSimProductClient.call", { method, path });
-    const response = await this.fetchFn(`${this.config.BOROUGH_SIM_API_URL}${path}`, {
-      method,
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${await this.tokens.token()}` },
-      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-    });
-    const text = await response.text();
-    return { status: response.status, body: text ? JSON.parse(text) : null };
+  private call(method: "GET" | "POST" | "PATCH", path: string, body?: unknown): Promise<ProductCallResult> {
+    return agentApiCall({ fetch: this.fetchFn, caller: "BoroughSimProductClient", baseUrl: this.config.BOROUGH_SIM_API_URL, method, path, body, tokens: this.tokens });
   }
 
   listContacts(args: ListContactsArgs): Promise<ProductCallResult> {

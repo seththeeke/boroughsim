@@ -2,12 +2,10 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import type { z, ZodRawShape } from "zod";
 import { logError, logInfo } from "../../logger";
+import type { AgentCallResult } from "../../service/agentClient/agentApiCall";
 
 /* What every agent MCP client call returns: the HTTP status and parsed body. */
-export interface McpCallResult {
-  status: number;
-  body: unknown;
-}
+export type McpCallResult = AgentCallResult;
 
 /**
  * One MCP tool (docs/17-executive-team.md §10.7): a controller in the

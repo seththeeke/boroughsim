@@ -1,7 +1,8 @@
 import { randomUUID } from "node:crypto";
-import { logInfo, logWarn } from "../../logger";
+import { logWarn } from "../../logger";
 import type { TeamChatClientConfig } from "../../models/teamChatClientConfig";
 import { IdTokenProvider } from "../agentAuth/idTokenProvider";
+import { agentApiCall, type AgentCallResult } from "../agentClient/agentApiCall";
 
 /* A write retries a network error or 5xx this many times, with the same client_token. */
 const WRITE_RETRIES = 2;
@@ -12,10 +13,7 @@ export interface TeamChatClientDeps {
   newToken?: () => string;
 }
 
-export interface TeamChatCallResult {
-  status: number;
-  body: unknown;
-}
+export type TeamChatCallResult = AgentCallResult;
 
 type Method = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 
@@ -54,29 +52,17 @@ export class TeamChatClient {
     );
   }
 
-  private async call(method: Method, path: string, options: { body?: unknown; auth?: boolean; retries?: number } = {}): Promise<TeamChatCallResult> {
-    const retries = options.retries ?? 0;
-    for (let attempt = 0; ; attempt++) {
-      try {
-        const headers: Record<string, string> = { "Content-Type": "application/json" };
-        if (options.auth) headers.Authorization = `Bearer ${await this.tokens.token()}`;
-        logInfo("TeamChatClient.call", { method, path, attempt });
-        const response = await this.fetchFn(`${this.config.TEAM_CHAT_API_URL}${path}`, {
-          method,
-          headers,
-          ...(options.body === undefined ? {} : { body: JSON.stringify(options.body) }),
-        });
-        if (response.status >= 500 && attempt < retries) {
-          logWarn("TeamChatClient.retry", { method, path, status: response.status, attempt });
-          continue;
-        }
-        const text = await response.text();
-        return { status: response.status, body: text ? JSON.parse(text) : null };
-      } catch (err) {
-        if (attempt >= retries) throw err;
-        logWarn("TeamChatClient.retry", { method, path, error: err instanceof Error ? err.message : String(err), attempt });
-      }
-    }
+  private call(method: Method, path: string, options: { body?: unknown; auth?: boolean; retries?: number } = {}): Promise<TeamChatCallResult> {
+    return agentApiCall({
+      fetch: this.fetchFn,
+      caller: "TeamChatClient",
+      baseUrl: this.config.TEAM_CHAT_API_URL,
+      method,
+      path,
+      body: options.body,
+      ...(options.auth ? { tokens: this.tokens } : {}),
+      retries: options.retries,
+    });
   }
 
   /*

@@ -1,11 +1,8 @@
-import { logInfo } from "../../logger";
 import type { OpsClientConfig } from "../../models/opsClientConfig";
 import { IdTokenProvider, type IdTokenDeps } from "../agentAuth/idTokenProvider";
+import { agentApiCall, type AgentCallResult } from "../agentClient/agentApiCall";
 
-export interface OpsCallResult {
-  status: number;
-  body: unknown;
-}
+export type OpsCallResult = AgentCallResult;
 
 /**
  * The COO's client for BoroughSim's capacity routes (docs/17-executive-team.md
@@ -27,15 +24,8 @@ export class BoroughSimOpsClient {
     );
   }
 
-  private async call(method: "GET" | "POST" | "DELETE", path: string, body?: unknown): Promise<OpsCallResult> {
-    logInfo("BoroughSimOpsClient.call", { method, path });
-    const response = await this.fetchFn(`${this.config.BOROUGH_SIM_API_URL}${path}`, {
-      method,
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${await this.tokens.token()}` },
-      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-    });
-    const text = await response.text();
-    return { status: response.status, body: text ? JSON.parse(text) : null };
+  private call(method: "GET" | "POST" | "DELETE", path: string, body?: unknown): Promise<OpsCallResult> {
+    return agentApiCall({ fetch: this.fetchFn, caller: "BoroughSimOpsClient", baseUrl: this.config.BOROUGH_SIM_API_URL, method, path, body, tokens: this.tokens });
   }
 
   getCapacitySnapshot(): Promise<OpsCallResult> {

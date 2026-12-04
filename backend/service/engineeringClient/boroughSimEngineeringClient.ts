@@ -8,12 +8,10 @@ import {
   type FeatureFlagInput,
 } from "../../models/featureFlag";
 import { IdTokenProvider, type IdTokenDeps } from "../agentAuth/idTokenProvider";
+import { agentApiCall, type AgentCallResult } from "../agentClient/agentApiCall";
 import { QueryBudget } from "../agentClient/queryBudget";
 
-export interface EngineeringCallResult {
-  status: number;
-  body: unknown;
-}
+export type EngineeringCallResult = AgentCallResult;
 
 /** A flag change: any subset of a flag's config, merged onto what it is now. */
 export type FlagChange = Partial<FeatureFlagInput>;
@@ -62,14 +60,7 @@ export class BoroughSimEngineeringClient {
       logWarn("BoroughSimEngineeringClient.noSignIn", { environment, method, path });
       return { status: 503, body: { message: `This run has no ${environment} sign-in` } };
     }
-    logInfo("BoroughSimEngineeringClient.call", { environment, method, path });
-    const response = await this.fetchFn(`${endpoint.url}${path}`, {
-      method,
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${await endpoint.tokens.token()}` },
-      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-    });
-    const text = await response.text();
-    return { status: response.status, body: text ? JSON.parse(text) : null };
+    return agentApiCall({ fetch: this.fetchFn, caller: "BoroughSimEngineeringClient", baseUrl: endpoint.url, method, path, body, tokens: endpoint.tokens, logContext: { environment } });
   }
 
   /** Runs one read-only SQL query against the warehouse, within the run's budget. */
