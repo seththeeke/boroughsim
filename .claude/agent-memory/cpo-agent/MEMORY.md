@@ -8,7 +8,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - `gh issue list --label` / `--search` on `seththeeke/nyc-311` silently
   returns []; use `--repo seththeeke/boroughsim`. view/comment redirect.
 - scripts/agent-board.sh returns nothing for every column; `show 253`
-  prints "None". Still broken 12-04 audit, 12-04 10:00 and 14:00 convos.
+  prints "None". Still broken 12-04 audit, 12-04 10:00/14:00, 12-05 13:00.
 
 ## Tickets
 - **Doc 20 (docs/20-ml-driver-assignment.md, Seth):** ML dispatch planner,
@@ -25,14 +25,16 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#244 (bug):** W=2.0. 2/2 Rex replies used. With Seth/Pip per Rex's
   routing call (straight to Pip, not the board).
 - **#166** (notifications): +1 12-04 (Juniper). **#227** (repair feedback):
-  Sassafras sent the same ask twice (12-03 tracked, 12-04 DUPLICATE).
+  Sassafras sent the same ask 3x now (12-03, 12-04, 12-05 all DUPLICATE).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
 ## Declines (reuse the reasoning)
 - Data export / research APIs / dashboards / maps / crew metrics: NYC
-  Open Data + public search. Per-crew data: not published.
-- Hazard detection/alerts: report via 311 (911 if danger) (Dogwood 15x).
+  Open Data + public search. Per-crew data: not published. (Ginkgo, twice
+  more 12-05; Sassafras's "history of repairs" view, 12-05, also here.)
+- Hazard detection/alerts: report via 311 (911 if danger) (Dogwood,
+  3 more instances 12-05, now ~18x total).
 - Crowd-sourced status: -> #166.
 - Mark urgent / priority / voting: automatic; every report gets a visit.
 - Accessibility audits / non-street issues: out of scope.
@@ -80,7 +82,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **Disproved:** materials mix; wait inflates materials; poller 44h floor;
   40% searches fail; scheduled->dispatch queue; removal drain; batching.
 
-## Saved queries (folder writes STILL BLOCKED, sensitive-file; thru 12-04)
+## Saved queries (folder writes STILL BLOCKED, sensitive-file; thru 12-05)
 Shapes (rebuild from these):
 - fleet budget daily (12-04 form, ~20 MB): 15-min ticks via
   UNNEST(sequence(timestamp 'a', timestamp 'b', INTERVAL '15' MINUTE)) then
@@ -123,17 +125,14 @@ Shapes (rebuild from these):
 - Never name a resident's address in public text; ids only.
 
 ## Run log
-- 12-03 audit: 2 tracked, 2 declined; 4/10 q; daily 01M8Y0280AQXX5AN87X3W60J9N.
-- 12-03 convos (10/11/16): Sassafras dup tracked #227; Dogwood declined;
-  Brogan held fleet 6 on CPO signal; no chat posts.
 - 12-04 audit: 3 contacts (2 tracked #166/#170, 1 dup #227); comments on
   #181/#170/#234/#166; 5/10 q (1 failed); daily 01M90JEQHY2YF84HY3DCGWQYEN,
   reply tags Brogan (capacity vs waste). Board still broken.
-- 12-04 10:00 convo: inbox empty; checked all 11 open tickets w/
-  "Celestine" in comments, newest comment on each was already mine, no
-  pending Seth asks; 0 new contacts; board tool still broken; 0/2 queries
-  used; no chat post.
-- 12-04 14:00 convo: inbox empty; all 11 open tickets' updatedAt unchanged
-  since 10:00 convo (no new comments); 0 new contacts (empty RECEIVED
-  page); board list intake empty (tool still broken); 0/2 queries used;
-  no chat post.
+- 12-04 10:00/14:00 convos: inbox empty both; all 11 open tickets'
+  updatedAt unchanged (no new Seth comments); 0 new contacts; board tool
+  still broken; 0/2 queries each; no chat posts.
+- 12-05 13:00 convo: inbox empty; 11 open tickets checked, no new
+  Celestine/Seth comments since 12-04; 7 new contacts, all closed (3
+  Dogwood hazard decline, 2 Ginkgo API decline, 1 Sassafras history-view
+  decline, 1 Sassafras rating dup -> #227); board still broken (empty
+  list); 0/2 queries (nothing from Rex/Seth to check); no chat post.
