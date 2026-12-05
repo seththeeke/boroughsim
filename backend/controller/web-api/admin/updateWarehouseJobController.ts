@@ -7,6 +7,7 @@ import { updateWarehouseJob } from "../../../service/analytics/warehouseJobDefin
 import { requireAdminUser } from "./requireAdminUser";
 import { jsonResponse } from "../shared/jsonResponse";
 import { errorResponse } from "../shared/errorResponse";
+import { parseJsonBody } from "../shared/parseJsonBody";
 
 /**
  * `PUT /admin/warehouse/jobs/{name}` (`7-data-warehousing.md` §12b's
@@ -30,20 +31,8 @@ export const updateWarehouseJobController = async (event: unknown): Promise<APIG
     return jsonResponse(400, { message: "Missing or malformed name path parameter" });
   }
 
-  let rawBody: unknown = {};
-  if (parsedEvent.data.body) {
-    try {
-      rawBody = JSON.parse(parsedEvent.data.body);
-    } catch {
-      logError("UpdateWarehouseJobControllerBodyParseFailed", {});
-      return jsonResponse(400, { message: "Malformed JSON body" });
-    }
-  }
-  const parsedBody = UpdateWarehouseJobRequestSchema.safeParse(rawBody);
-  if (!parsedBody.success) {
-    logError("UpdateWarehouseJobControllerBodyValidationFailed", { issues: parsedBody.error.issues });
-    return jsonResponse(400, { message: "Malformed request body" });
-  }
+  const parsedBody = parseJsonBody("UpdateWarehouseJobController", parsedEvent.data.body, UpdateWarehouseJobRequestSchema);
+  if (!parsedBody.ok) return parsedBody.response;
 
   const { name } = parsedParams.data;
   try {

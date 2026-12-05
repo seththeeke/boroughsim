@@ -7,6 +7,7 @@ import { createWarehouseJob } from "../../../service/analytics/warehouseJobDefin
 import { requireAdminUser } from "./requireAdminUser";
 import { jsonResponse } from "../shared/jsonResponse";
 import { errorResponse } from "../shared/errorResponse";
+import { parseJsonBody } from "../shared/parseJsonBody";
 
 /**
  * `POST /admin/warehouse/jobs` (`7-data-warehousing.md` §12b, Leg 8) —
@@ -24,20 +25,8 @@ export const createWarehouseJobController = async (event: unknown): Promise<APIG
     return jsonResponse(400, { message: "Malformed request" });
   }
 
-  let rawBody: unknown = {};
-  if (parsedEvent.data.body) {
-    try {
-      rawBody = JSON.parse(parsedEvent.data.body);
-    } catch {
-      logError("CreateWarehouseJobControllerBodyParseFailed", {});
-      return jsonResponse(400, { message: "Malformed JSON body" });
-    }
-  }
-  const parsedBody = CreateWarehouseJobRequestSchema.safeParse(rawBody);
-  if (!parsedBody.success) {
-    logError("CreateWarehouseJobControllerBodyValidationFailed", { issues: parsedBody.error.issues });
-    return jsonResponse(400, { message: "Malformed request body" });
-  }
+  const parsedBody = parseJsonBody("CreateWarehouseJobController", parsedEvent.data.body, CreateWarehouseJobRequestSchema);
+  if (!parsedBody.ok) return parsedBody.response;
 
   try {
     const admin = await requireAdminUser(parsedEvent.data);

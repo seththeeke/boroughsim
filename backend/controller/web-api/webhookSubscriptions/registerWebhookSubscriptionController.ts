@@ -6,6 +6,7 @@ import { RegisterWebhookSubscriptionRequestSchema } from "../../../models/webhoo
 import { registerWebhookSubscription } from "../../../service/webhook/webhookSubscriptionService";
 import { jsonResponse } from "../shared/jsonResponse";
 import { errorResponse } from "../shared/errorResponse";
+import { parseJsonBody } from "../shared/parseJsonBody";
 
 const API_KEY_HEADER = "x-api-key";
 const REDACTED = "[REDACTED]";
@@ -37,23 +38,11 @@ export const registerWebhookSubscriptionController = async (event: unknown): Pro
     return jsonResponse(400, { message: "Malformed request" });
   }
 
-  let rawBody: unknown = {};
-  if (parsedEvent.data.body) {
-    try {
-      rawBody = JSON.parse(parsedEvent.data.body);
-    } catch {
-      logError("RegisterWebhookSubscriptionControllerBodyParseFailed", {});
-      return jsonResponse(400, { message: "Malformed JSON body" });
-    }
-  }
-  logInfo("RegisterWebhookSubscriptionControllerInvoked", { event: redactedForLog(parsedEvent.data, rawBody) });
-
-  const parsedBody = RegisterWebhookSubscriptionRequestSchema.safeParse(rawBody);
-  if (!parsedBody.success) {
-    /* Issue paths and messages only — zod issues never echo the offending value. */
-    logError("RegisterWebhookSubscriptionControllerBodyValidationFailed", { issues: parsedBody.error.issues });
-    return jsonResponse(400, { message: "Malformed request body", issues: parsedBody.error.issues });
-  }
+  /* The redacted request is logged once the body parses; zod issues never echo the offending value. */
+  const parsedBody = parseJsonBody("RegisterWebhookSubscriptionController", parsedEvent.data.body, RegisterWebhookSubscriptionRequestSchema, {
+    onParsed: (rawBody) => logInfo("RegisterWebhookSubscriptionControllerInvoked", { event: redactedForLog(parsedEvent.data, rawBody) }),
+  });
+  if (!parsedBody.ok) return parsedBody.response;
 
   try {
     const result = await registerWebhookSubscription(parsedBody.data, parsedEvent.data.headers?.[API_KEY_HEADER]);

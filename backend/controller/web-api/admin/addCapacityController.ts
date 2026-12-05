@@ -6,6 +6,7 @@ import { addCapacity } from "../../../service/capacity/capacityService";
 import { capacityChangeOf } from "./capacityCaller";
 import { jsonResponse } from "../shared/jsonResponse";
 import { errorResponse } from "../shared/errorResponse";
+import { parseJsonBody } from "../shared/parseJsonBody";
 
 /**
  * `POST /capacity` (`10-capacity-modeling-and-integration.md` §2.1) —
@@ -22,20 +23,8 @@ export const addCapacityController = async (event: unknown): Promise<APIGatewayP
     return jsonResponse(400, { message: "Malformed request" });
   }
 
-  let rawBody: unknown = {};
-  if (parsedEvent.data.body) {
-    try {
-      rawBody = JSON.parse(parsedEvent.data.body);
-    } catch {
-      logError("AddCapacityControllerBodyParseFailed", {});
-      return jsonResponse(400, { message: "Malformed JSON body" });
-    }
-  }
-  const parsedBody = AddCapacityRequestSchema.safeParse(rawBody);
-  if (!parsedBody.success) {
-    logError("AddCapacityControllerBodyValidationFailed", { issues: parsedBody.error.issues });
-    return jsonResponse(400, { message: "Malformed request body" });
-  }
+  const parsedBody = parseJsonBody("AddCapacityController", parsedEvent.data.body, AddCapacityRequestSchema);
+  if (!parsedBody.ok) return parsedBody.response;
 
   try {
     const change = await capacityChangeOf(parsedEvent.data, parsedBody.data.reason);

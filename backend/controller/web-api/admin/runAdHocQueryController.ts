@@ -7,6 +7,7 @@ import { isAgentCaller } from "./isAgentCaller";
 import { requireAdminUser } from "./requireAdminUser";
 import { jsonResponse } from "../shared/jsonResponse";
 import { errorResponse } from "../shared/errorResponse";
+import { parseJsonBody } from "../shared/parseJsonBody";
 
 /**
  * `POST /admin/warehouse/query` (`7-data-warehousing.md` §12a, Leg 7) —
@@ -26,20 +27,8 @@ export const runAdHocQueryController = async (event: unknown): Promise<APIGatewa
     return jsonResponse(400, { message: "Malformed request" });
   }
 
-  let rawBody: unknown = {};
-  if (parsedEvent.data.body) {
-    try {
-      rawBody = JSON.parse(parsedEvent.data.body);
-    } catch {
-      logError("RunAdHocQueryControllerBodyParseFailed", {});
-      return jsonResponse(400, { message: "Malformed JSON body" });
-    }
-  }
-  const parsedBody = AdHocQueryRequestSchema.safeParse(rawBody);
-  if (!parsedBody.success) {
-    logError("RunAdHocQueryControllerBodyValidationFailed", { issues: parsedBody.error.issues });
-    return jsonResponse(400, { message: "Malformed request body" });
-  }
+  const parsedBody = parseJsonBody("RunAdHocQueryController", parsedEvent.data.body, AdHocQueryRequestSchema);
+  if (!parsedBody.ok) return parsedBody.response;
 
   try {
     if (!isAgentCaller(parsedEvent.data)) await requireAdminUser(parsedEvent.data);

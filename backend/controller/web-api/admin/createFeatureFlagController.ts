@@ -8,6 +8,7 @@ import { isAgentCaller } from "./isAgentCaller";
 import { requireAdminUser } from "./requireAdminUser";
 import { jsonResponse } from "../shared/jsonResponse";
 import { errorResponse } from "../shared/errorResponse";
+import { parseJsonBody } from "../shared/parseJsonBody";
 
 /**
  * `POST /admin/feature-flags` (`11-street-condition-implementation.md`
@@ -23,20 +24,8 @@ export const createFeatureFlagController = async (event: unknown): Promise<APIGa
     return jsonResponse(400, { message: "Malformed request" });
   }
 
-  let rawBody: unknown = {};
-  if (parsedEvent.data.body) {
-    try {
-      rawBody = JSON.parse(parsedEvent.data.body);
-    } catch {
-      logError("CreateFeatureFlagControllerBodyParseFailed", {});
-      return jsonResponse(400, { message: "Malformed JSON body" });
-    }
-  }
-  const parsedBody = CreateFeatureFlagRequestSchema.safeParse(rawBody);
-  if (!parsedBody.success) {
-    logError("CreateFeatureFlagControllerBodyValidationFailed", { issues: parsedBody.error.issues });
-    return jsonResponse(400, { message: "Malformed request body", issues: parsedBody.error.issues });
-  }
+  const parsedBody = parseJsonBody("CreateFeatureFlagController", parsedEvent.data.body, CreateFeatureFlagRequestSchema);
+  if (!parsedBody.ok) return parsedBody.response;
 
   const flagKey = parsedBody.data.flag_key;
   try {

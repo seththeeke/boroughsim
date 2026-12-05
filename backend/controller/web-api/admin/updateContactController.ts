@@ -5,6 +5,7 @@ import { UpdateContactInputSchema, UpdateContactParamsSchema } from "../../../mo
 import { toContactListItem, updateContact } from "../../../service/contact/contactService";
 import { jsonResponse } from "../shared/jsonResponse";
 import { errorResponse } from "../shared/errorResponse";
+import { parseJsonBody } from "../shared/parseJsonBody";
 
 /** `PATCH /admin/contacts/{contact_id}` (17-executive-team.md §17.3): ADMIN or BOROUGH_SIM_PRODUCT (the CPO). */
 export const updateContactController = async (event: unknown): Promise<APIGatewayProxyStructuredResultV2> => {
@@ -20,18 +21,8 @@ export const updateContactController = async (event: unknown): Promise<APIGatewa
     logError("UpdateContactControllerParamsInvalid", { issues: params.error.issues });
     return jsonResponse(400, { message: "Missing contact_id path parameter" });
   }
-  let rawBody: unknown;
-  try {
-    rawBody = JSON.parse(parsedEvent.data.body ?? "");
-  } catch {
-    logError("UpdateContactControllerBodyParseFailed", {});
-    return jsonResponse(400, { message: "Malformed JSON body" });
-  }
-  const body = UpdateContactInputSchema.safeParse(rawBody);
-  if (!body.success) {
-    logError("UpdateContactControllerBodyInvalid", { issues: body.error.issues });
-    return jsonResponse(400, { message: "Invalid contact update", issues: body.error.issues });
-  }
+  const body = parseJsonBody("UpdateContactController", parsedEvent.data.body, UpdateContactInputSchema, { invalidMessage: "Invalid contact update" });
+  if (!body.ok) return body.response;
   const by = parsedEvent.data.requestContext.authorizer?.jwt.claims.email ?? "unknown";
 
   try {
