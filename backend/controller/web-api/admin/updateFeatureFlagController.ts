@@ -8,6 +8,7 @@ import { isAgentCaller } from "./isAgentCaller";
 import { requireAdminUser } from "./requireAdminUser";
 import { jsonResponse } from "../shared/jsonResponse";
 import { errorResponse } from "../shared/errorResponse";
+import { parseJsonBody } from "../shared/parseJsonBody";
 
 /**
  * `PUT /admin/feature-flags/{flag_key}` (`11-street-condition-implementation.md`
@@ -30,20 +31,8 @@ export const updateFeatureFlagController = async (event: unknown): Promise<APIGa
     return jsonResponse(400, { message: "Missing or malformed flag_key path parameter" });
   }
 
-  let rawBody: unknown = {};
-  if (parsedEvent.data.body) {
-    try {
-      rawBody = JSON.parse(parsedEvent.data.body);
-    } catch {
-      logError("UpdateFeatureFlagControllerBodyParseFailed", {});
-      return jsonResponse(400, { message: "Malformed JSON body" });
-    }
-  }
-  const parsedBody = UpdateFeatureFlagRequestSchema.safeParse(rawBody);
-  if (!parsedBody.success) {
-    logError("UpdateFeatureFlagControllerBodyValidationFailed", { issues: parsedBody.error.issues });
-    return jsonResponse(400, { message: "Malformed request body", issues: parsedBody.error.issues });
-  }
+  const parsedBody = parseJsonBody("UpdateFeatureFlagController", parsedEvent.data.body, UpdateFeatureFlagRequestSchema);
+  if (!parsedBody.ok) return parsedBody.response;
 
   const { flag_key: flagKey } = parsedParams.data;
   try {

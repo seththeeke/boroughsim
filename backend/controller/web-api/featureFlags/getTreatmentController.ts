@@ -5,6 +5,7 @@ import { FlagKeyParamsSchema, TreatmentRequestSchema, type TreatmentResponse } f
 import { evaluateFeatureFlag } from "../../../service/featureFlag/featureFlagService";
 import { jsonResponse } from "../shared/jsonResponse";
 import { errorResponse } from "../shared/errorResponse";
+import { parseJsonBody } from "../shared/parseJsonBody";
 
 /**
  * `POST /feature-flags/{flag_key}/treatment` (`11-street-condition-implementation.md`
@@ -26,20 +27,8 @@ export const getTreatmentController = async (event: unknown): Promise<APIGateway
     return jsonResponse(400, { message: "Missing or malformed flag_key path parameter" });
   }
 
-  let rawBody: unknown = {};
-  if (parsedEvent.data.body) {
-    try {
-      rawBody = JSON.parse(parsedEvent.data.body);
-    } catch {
-      logError("GetTreatmentControllerBodyParseFailed", {});
-      return jsonResponse(400, { message: "Malformed JSON body" });
-    }
-  }
-  const parsedBody = TreatmentRequestSchema.safeParse(rawBody);
-  if (!parsedBody.success) {
-    logError("GetTreatmentControllerBodyValidationFailed", { issues: parsedBody.error.issues });
-    return jsonResponse(400, { message: "Malformed request body", issues: parsedBody.error.issues });
-  }
+  const parsedBody = parseJsonBody("GetTreatmentController", parsedEvent.data.body, TreatmentRequestSchema);
+  if (!parsedBody.ok) return parsedBody.response;
 
   const { flag_key: flagKey } = parsedParams.data;
   try {

@@ -6,6 +6,7 @@ import { removeCapacity } from "../../../service/capacity/capacityService";
 import { capacityChangeOf } from "./capacityCaller";
 import { jsonResponse } from "../shared/jsonResponse";
 import { errorResponse } from "../shared/errorResponse";
+import { parseJsonBody } from "../shared/parseJsonBody";
 
 /**
  * `DELETE /capacity/{operator_id}` (`10-capacity-modeling-and-integration.md`
@@ -26,18 +27,8 @@ export const removeCapacityController = async (event: unknown): Promise<APIGatew
     return jsonResponse(400, { message: "Missing or malformed operator_id path parameter" });
   }
 
-  let rawBody: unknown = {};
-  try {
-    rawBody = parsedEvent.data.body ? JSON.parse(parsedEvent.data.body) : {};
-  } catch {
-    logError("RemoveCapacityControllerBodyParseFailed", {});
-    return jsonResponse(400, { message: "Malformed JSON body" });
-  }
-  const parsedBody = RemoveCapacityBodySchema.safeParse(rawBody);
-  if (!parsedBody.success) {
-    logError("RemoveCapacityControllerBodyValidationFailed", { issues: parsedBody.error.issues });
-    return jsonResponse(400, { message: "Malformed request body" });
-  }
+  const parsedBody = parseJsonBody("RemoveCapacityController", parsedEvent.data.body, RemoveCapacityBodySchema);
+  if (!parsedBody.ok) return parsedBody.response;
 
   try {
     const change = await capacityChangeOf(parsedEvent.data, parsedBody.data.reason);

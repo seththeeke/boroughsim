@@ -7,6 +7,7 @@ import { isAgentCaller } from "./isAgentCaller";
 import { requireAdminUser } from "./requireAdminUser";
 import { jsonResponse } from "../shared/jsonResponse";
 import { errorResponse } from "../shared/errorResponse";
+import { parseJsonBody } from "../shared/parseJsonBody";
 
 /**
  * `POST /admin/warehouse/job-runs/results` (`7-data-warehousing.md` §12b's
@@ -25,20 +26,8 @@ export const postJobRunResultsController = async (event: unknown): Promise<APIGa
     return jsonResponse(400, { message: "Malformed request" });
   }
 
-  let rawBody: unknown = {};
-  if (parsedEvent.data.body) {
-    try {
-      rawBody = JSON.parse(parsedEvent.data.body);
-    } catch {
-      logError("PostJobRunResultsControllerBodyParseFailed", {});
-      return jsonResponse(400, { message: "Malformed JSON body" });
-    }
-  }
-  const parsedBody = JobRunResultsRequestSchema.safeParse(rawBody);
-  if (!parsedBody.success) {
-    logError("PostJobRunResultsControllerBodyValidationFailed", { issues: parsedBody.error.issues });
-    return jsonResponse(400, { message: "Malformed request body" });
-  }
+  const parsedBody = parseJsonBody("PostJobRunResultsController", parsedEvent.data.body, JobRunResultsRequestSchema);
+  if (!parsedBody.ok) return parsedBody.response;
 
   try {
     if (!isAgentCaller(parsedEvent.data)) await requireAdminUser(parsedEvent.data);
