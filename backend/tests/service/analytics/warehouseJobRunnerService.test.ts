@@ -222,6 +222,28 @@ describe("runWarehouseJob", () => {
     expect(get.Key).toBe(`job-definitions/${JOB_NAME}.sql`);
   });
 
+  it("pages through every GetQueryResults page so a result over one page keeps all its rows", async () => {
+    const jobRuns = fakeJobRunsDao();
+    mockAthenaSuccess();
+    athenaMock
+      .on(GetQueryResultsCommand)
+      .resolvesOnce({
+        ResultSet: {
+          ResultSetMetadata: { ColumnInfo: [{ Name: "stage", Type: "varchar" }] },
+          Rows: [{ Data: [{ VarCharValue: "stage" }] }, { Data: [{ VarCharValue: "SCHEDULE" }] }],
+        },
+        NextToken: "page-2",
+      })
+      .resolvesOnce({ ResultSet: { Rows: [{ Data: [{ VarCharValue: "INGEST" }] }] } });
+
+    const run = await runWarehouseJob(JOB_NAME, { ...baseDeps, jobRunsDao: jobRuns.dao });
+
+    expect(run).toMatchObject({ status: "SUCCEEDED", row_count: 2 });
+    expect(lastPutBody().rows).toEqual([{ stage: "SCHEDULE" }, { stage: "INGEST" }]);
+    const calls = athenaMock.commandCalls(GetQueryResultsCommand).map((c) => c.args[0].input.NextToken);
+    expect(calls).toEqual([undefined, "page-2"]);
+  });
+
   it("throws NotFoundError when the job's definition doesn't exist, without writing any run row", async () => {
     const jobRuns = fakeJobRunsDao(null, null);
 
