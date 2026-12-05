@@ -1,11 +1,6 @@
 import { setTimeout as delayMs } from "node:timers/promises";
 import { ulid } from "ulid";
-import {
-  AthenaClient,
-  StartQueryExecutionCommand,
-  GetQueryExecutionCommand,
-  GetQueryResultsCommand,
-} from "@aws-sdk/client-athena";
+import { AthenaClient } from "@aws-sdk/client-athena";
 import { S3Client, GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
 import { logError, logInfo } from "../../logger";
 import { requireEnv } from "../../env";
@@ -13,8 +8,9 @@ import type { WarehouseJobRunsDao } from "../../dao/analytics/warehouseJobRunsDa
 import { getWarehouseJobRunsDao } from "../../dao/analytics/getWarehouseJobRunsDao";
 import { NotFoundError } from "../../models/errors";
 import { MAX_JOB_RETRIES, type WarehouseJobRun, type WarehouseJobRunTrigger } from "../../models/warehouseJobRun";
-import type { JobResult, JobResultColumn } from "../../models/jobResult";
+import type { JobResult } from "../../models/jobResult";
 import type { WarehouseJob } from "../../models/warehouseJob";
+import { runAthenaQuery, type AthenaQueryResult } from "./runAthenaQuery";
 
 const QUERY_POLL_INTERVAL_MS = 2_000;
 const QUERY_MAX_WAIT_MS = 120_000;
@@ -92,58 +88,17 @@ function retryDecision(latest: WarehouseJobRun | null): {
   return { trigger: "SCHEDULED", retryCount: 0, retriedFrom: null };
 }
 
-interface AthenaResult {
-  queryExecutionId: string;
-  columns: JobResultColumn[];
-  rows: string[][];
-  stats: Pick<WarehouseJobRun, "data_scanned_bytes" | "engine_execution_time_ms" | "query_queue_time_ms">;
-}
-
-async function runAthenaQuery(d: ResolvedDeps, sql: string): Promise<AthenaResult> {
-  const start = await d.athenaClient.send(
-    new StartQueryExecutionCommand({
-      QueryString: sql,
-      WorkGroup: d.workgroup,
-      QueryExecutionContext: { Database: d.database },
-    })
-  );
-  const queryExecutionId = start.QueryExecutionId ?? "";
-  logInfo("WarehouseJobAthenaStarted", { queryExecutionId });
-
-  let waited = 0;
-  for (;;) {
-    const exec = await d.athenaClient.send(new GetQueryExecutionCommand({ QueryExecutionId: queryExecutionId }));
-    const state = exec.QueryExecution?.Status?.State;
-    if (state === "SUCCEEDED") {
-      const s = exec.QueryExecution?.Statistics;
-      /* Result sets here are aggregations (tens of rows) — no NextToken paging needed. */
-      const results = await d.athenaClient.send(new GetQueryResultsCommand({ QueryExecutionId: queryExecutionId }));
-      const columns = (results.ResultSet?.ResultSetMetadata?.ColumnInfo ?? []).map((c) => ({
-        name: c.Name ?? "",
-        type: c.Type ?? "",
-      }));
-      const rows = (results.ResultSet?.Rows ?? [])
-        .slice(1)
-        .map((r) => (r.Data ?? []).map((c) => c.VarCharValue ?? ""));
-      return {
-        queryExecutionId,
-        columns,
-        rows,
-        stats: {
-          data_scanned_bytes: s?.DataScannedInBytes ?? null,
-          engine_execution_time_ms: s?.EngineExecutionTimeInMillis ?? null,
-          query_queue_time_ms: s?.QueryQueueTimeInMillis ?? null,
-        },
-      };
-    }
-    if (state === "FAILED" || state === "CANCELLED") {
-      const reason = exec.QueryExecution?.Status?.StateChangeReason ?? "unknown";
-      throw new Error(`Athena query ${state}: ${reason}`);
-    }
-    if (waited >= QUERY_MAX_WAIT_MS) throw new Error(`Athena query timed out after ${QUERY_MAX_WAIT_MS}ms`);
-    await d.sleep(QUERY_POLL_INTERVAL_MS);
-    waited += QUERY_POLL_INTERVAL_MS;
-  }
+/* No `maxRows`: a job's resultset is written whole, so every result page is fetched. */
+function runJobQuery(d: ResolvedDeps, sql: string): Promise<AthenaQueryResult> {
+  return runAthenaQuery(d.athenaClient, {
+    sql,
+    workgroup: d.workgroup,
+    database: d.database,
+    pollIntervalMs: QUERY_POLL_INTERVAL_MS,
+    maxWaitMs: QUERY_MAX_WAIT_MS,
+    sleep: d.sleep,
+    startedLogEvent: "WarehouseJobAthenaStarted",
+  });
 }
 
 /** `job-results/job_name=<job>/run_date=<date>/result.json` — the S3 key for one run's resultset (§11). */
@@ -156,7 +111,7 @@ function buildEnvelope(
   jobRunId: string,
   runDate: string,
   computedAt: string,
-  athena: AthenaResult
+  athena: AthenaQueryResult
 ): JobResult {
   const names = athena.columns.map((c) => c.name);
   return {
@@ -198,7 +153,7 @@ async function runOneJob(d: ResolvedDeps, job: WarehouseJob): Promise<WarehouseJ
   await d.jobRunsDao.putJobRun(run);
 
   try {
-    const athena = await runAthenaQuery(d, job.sql);
+    const athena = await runJobQuery(d, job.sql);
     const computedAt = d.now().toISOString();
 
     const key = resultKey(job.name, runDate);

@@ -1,11 +1,7 @@
 import { setTimeout as delayMs } from "node:timers/promises";
-import {
-  AthenaClient,
-  StartQueryExecutionCommand,
-  GetQueryExecutionCommand,
-  GetQueryResultsCommand,
-} from "@aws-sdk/client-athena";
+import { AthenaClient } from "@aws-sdk/client-athena";
 import { logInfo } from "../../logger";
+import { runAthenaQuery } from "./runAthenaQuery";
 import { requireEnv } from "../../env";
 import { ValidationError } from "../../models/errors";
 import type { AdHocQueryResult } from "../../models/adHocQueryResult";
@@ -68,12 +64,11 @@ function resolve(deps: AdHocQueryDeps): ResolvedDeps {
 /**
  * Runs one admin-supplied ad-hoc SQL query against the warehouse
  * (`7-data-warehousing.md` §12a, Leg 7): rejects anything that isn't
- * `SELECT`/`WITH`/`SHOW`/`DESCRIBE`/`EXPLAIN`, then `StartQueryExecution`
- * → poll `GetQueryExecution` → `GetQueryResults` on the dedicated
- * `Nyc311AdHocQueries` workgroup — the same shape as
- * `warehouseJobRunnerService.ts`'s poll loop, at a shorter timeout since a
- * human is waiting synchronously. Rows capped at 500; `truncated` reflects
- * whether Athena had more.
+ * `SELECT`/`WITH`/`SHOW`/`DESCRIBE`/`EXPLAIN`, then runs it through the
+ * shared `runAthenaQuery` loop on the dedicated `Nyc311AdHocQueries`
+ * workgroup, at a shorter timeout than the job runner's since a human is
+ * waiting synchronously. Rows capped at 500; `truncated` reflects whether
+ * Athena had more.
  */
 export async function runAdHocQuery(sql: string, deps: AdHocQueryDeps = {}): Promise<AdHocQueryResult> {
   if (!isReadOnlyStatement(sql)) {
@@ -81,58 +76,32 @@ export async function runAdHocQuery(sql: string, deps: AdHocQueryDeps = {}): Pro
   }
 
   const d = resolve(deps);
-  const start = await d.athenaClient.send(
-    new StartQueryExecutionCommand({
-      QueryString: sql,
-      WorkGroup: d.workgroup,
-      QueryExecutionContext: { Database: d.database },
-    })
-  );
-  const queryExecutionId = start.QueryExecutionId ?? "";
-  logInfo("AdHocQueryStarted", { queryExecutionId });
+  const athena = await runAthenaQuery(d.athenaClient, {
+    sql,
+    workgroup: d.workgroup,
+    database: d.database,
+    pollIntervalMs: QUERY_POLL_INTERVAL_MS,
+    maxWaitMs: QUERY_MAX_WAIT_MS,
+    sleep: d.sleep,
+    maxRows: MAX_ROWS,
+    startedLogEvent: "AdHocQueryStarted",
+    timeoutMessage: `Ad-hoc query timed out after ${QUERY_MAX_WAIT_MS}ms — narrow the query and try again`,
+  });
 
-  let waited = 0;
-  for (;;) {
-    const exec = await d.athenaClient.send(new GetQueryExecutionCommand({ QueryExecutionId: queryExecutionId }));
-    const state = exec.QueryExecution?.Status?.State;
-
-    if (state === "SUCCEEDED") {
-      const s = exec.QueryExecution?.Statistics;
-      const results = await d.athenaClient.send(
-        new GetQueryResultsCommand({ QueryExecutionId: queryExecutionId, MaxResults: MAX_ROWS + 1 })
-      );
-      const columns = (results.ResultSet?.ResultSetMetadata?.ColumnInfo ?? []).map((c) => ({
-        name: c.Name ?? "",
-        type: c.Type ?? "",
-      }));
-      const names = columns.map((c) => c.name);
-      const dataRows = (results.ResultSet?.Rows ?? []).slice(1);
-      const rows = dataRows.map((r) => {
-        const values = (r.Data ?? []).map((c) => c.VarCharValue ?? "");
-        return Object.fromEntries(names.map((name, i) => [name, values[i] ?? ""]));
-      });
-
-      const result: AdHocQueryResult = {
-        columns,
-        rows,
-        row_count: rows.length,
-        truncated: Boolean(results.NextToken),
-        data_scanned_bytes: s?.DataScannedInBytes ?? null,
-        engine_execution_time_ms: s?.EngineExecutionTimeInMillis ?? null,
-      };
-      logInfo("AdHocQuerySucceeded", { queryExecutionId, rowCount: result.row_count, truncated: result.truncated });
-      return result;
-    }
-
-    if (state === "FAILED" || state === "CANCELLED") {
-      const reason = exec.QueryExecution?.Status?.StateChangeReason ?? "unknown";
-      throw new Error(`Athena query ${state}: ${reason}`);
-    }
-
-    if (waited >= QUERY_MAX_WAIT_MS) {
-      throw new Error(`Ad-hoc query timed out after ${QUERY_MAX_WAIT_MS}ms — narrow the query and try again`);
-    }
-    await d.sleep(QUERY_POLL_INTERVAL_MS);
-    waited += QUERY_POLL_INTERVAL_MS;
-  }
+  const names = athena.columns.map((c) => c.name);
+  const rows = athena.rows.map((values) => Object.fromEntries(names.map((name, i) => [name, values[i] ?? ""])));
+  const result: AdHocQueryResult = {
+    columns: athena.columns,
+    rows,
+    row_count: rows.length,
+    truncated: athena.truncated,
+    data_scanned_bytes: athena.stats.data_scanned_bytes,
+    engine_execution_time_ms: athena.stats.engine_execution_time_ms,
+  };
+  logInfo("AdHocQuerySucceeded", {
+    queryExecutionId: athena.queryExecutionId,
+    rowCount: result.row_count,
+    truncated: result.truncated,
+  });
+  return result;
 }
