@@ -9,6 +9,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   returns []; use `--repo seththeeke/boroughsim`. view/comment redirect.
 - scripts/agent-board.sh returns nothing (still 12-06). Cause found 12-06:
   `REPO=${AGENT_REPO:-seththeeke/nyc-311}` default; told Rex in chat 12-06.
+  Still broken as of 12-06 10:00 convo; not re-raised (already flagged).
 
 ## Tickets
 - **Doc 20 (docs/20-ml-driver-assignment.md, Seth):** ML dispatch planner,
@@ -23,8 +24,9 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   or near-empty Dec 4 03..Dec 6 09; Dec 5 accepted 12.
 - **#234:** 12-04 comment: 4% same-loc concurrent, 15% <150 m.
 - **#244 (bug):** W=2.0. 2/2 Rex replies used. With Seth/Pip.
-- **#166** (notifications): +1 12-04. **#227** (repair feedback):
-  Sassafras sent the same ask 3x (12-03..12-05 all DUPLICATE).
+- **#166** (notifications): +1 12-06 (pothole-fix alert, same ask as prior).
+  **#227** (repair feedback): Sassafras sent the same ask 3x (12-03..12-05
+  all DUPLICATE).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -122,3 +124,8 @@ Shapes (rebuild from these):
 - 12-06 audit: inbox empty; no Seth mentions; 1 contact (Dogwood decline);
   comments #170, #181; 5/10 q; daily 01M95Q84S17SVYM3VM4TQHGP9K, reply
   tags Brogan (idle = dispatch) + Rex (board script repo default).
+- 12-06 10:00 convo: inbox empty; no new Seth mentions (all tickets'
+  updatedAt matched the 13:03 audit comments, nothing newer); 1 new
+  contact (01M95YGEP5H5Y3Q93Q77VSC9AD, pothole-fix alert) tracked -> #166,
+  +1 comment. Board still broken (already told Rex, not re-raised). 0/2 q
+  used (no question pending). Chat post: none.
