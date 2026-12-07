@@ -1,6 +1,6 @@
 import { App, Stack } from "aws-cdk-lib";
 import { Match, Template } from "aws-cdk-lib/assertions";
-import { describe, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { Nyc311WarehouseBucket } from "../../warehouse/Nyc311WarehouseBucket";
 
 function synth(envName: "TEST" | "PROD"): Template {
@@ -49,5 +49,18 @@ describe("Nyc311WarehouseBucket", () => {
         ]),
       },
     });
+  });
+
+  it("PROD gets CloudWatch request-metrics filters on data/ and athena-results/; TEST gets none", () => {
+    synth("PROD").hasResourceProperties("AWS::S3::Bucket", {
+      MetricsConfigurations: Match.arrayWith([
+        Match.objectLike({ Id: "Data", Prefix: "data/" }),
+        Match.objectLike({ Id: "AthenaResults", Prefix: "athena-results/" }),
+      ]),
+    });
+    const testTemplate = synth("TEST");
+    const testBuckets = testTemplate.findResources("AWS::S3::Bucket");
+    const [, testBucket] = Object.entries(testBuckets)[0];
+    expect((testBucket as { Properties: Record<string, unknown> }).Properties.MetricsConfigurations).toBeUndefined();
   });
 });
