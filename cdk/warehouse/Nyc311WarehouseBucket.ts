@@ -12,7 +12,9 @@ export interface Nyc311WarehouseBucketProps {
  * §5) — one bucket per environment. Firehose writes Parquet under
  * `data/<table>/dt=<date>/`, its error output under `errors/`, and Athena
  * query results under `athena-results/`. `RETAIN` in every environment,
- * SSE-S3, block-all-public, SSL-only.
+ * SSE-S3, block-all-public, SSL-only. Prod also gets two CloudWatch
+ * request-metrics filters (`Data`, `AthenaResults`) — diagnostics for
+ * issue #293's S3 request-volume spike, Prod-only to limit their own cost.
  */
 export class Nyc311WarehouseBucket extends Construct {
   public readonly bucket: s3.Bucket;
@@ -43,6 +45,13 @@ export class Nyc311WarehouseBucket extends Construct {
           expiration: Duration.days(30),
         },
       ],
+      metrics:
+        props.envName === "PROD"
+          ? [
+              { id: "Data", prefix: "data/" },
+              { id: "AthenaResults", prefix: "athena-results/" },
+            ]
+          : undefined,
     });
   }
 }
