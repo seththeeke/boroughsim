@@ -9,26 +9,31 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   `list`/`search --label` against the old name return empty. Use
   `--repo seththeeke/boroughsim` for my `gh issue` calls.
 - `agent-board.sh` `cards()` URL-matches `.../nyc-311/issues/` -> empty
-  board. Fix is Pip/Seth's. Board work blocked until fixed.
+  board. Fix is Pip/Seth's. Board work blocked until fixed (still empty
+  12-07 13:00).
 
 ## Tickets
 - **Doc 20 (docs/20-ml-driver-assignment.md, Seth):** ML dispatch, flag
   DISPATCH_POLICY C/T1/T2. Absorbs #170 (T1), #194 + #253, #213 (0a). Leg
   0b LIVE in Prod from 11-28. C baseline ~11-28..12-12. Legs 1+ await Seth.
 - **#213:** SHIPPED, verified 11-28. Done.
-- **#181 (bug):** intake gaps, with Seth. 12-07 comment: Dec 6 15 -> Dec 7
-  09 ~3 orders in 4 slots; 11/18 slots since Dec 3 empty; queue ran dry.
+- **#181 (bug):** intake gaps, with Seth. 12-07 13:00 comment: ~3 orders in
+  30h; 11/18 slots empty since Dec 3; queue hit 0, fleet of 8 idle w/
+  nothing waiting since 12:00.
 - **#170:** 12-06 comment; COO added a truck citing it. Next only on T1.
 - **#253:** 12-03 evidence. **#234:** 12-04 (4% same-loc, 15% <150 m).
 - **#244 (bug):** 2/2 Rex replies used. With Seth/Pip.
-- **#166** (notifications) +1 12-06. **#227** (repair feedback).
+- **#166** (notifications) +1 12-06. **#227** (repair feedback) +1 12-03.
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
-- **#202 (not mine):** watch only.
+- **#202 (not mine):** watch only; last comment is gen-purpose-dev:verified.
+- 12-07 13:00 check: all open cpo-agent tickets' newest comment is mine
+  (no new Seth/Rex asks pending anywhere).
 
 ## Declines (reuse the reasoning)
 - Data export / research APIs / dashboards / maps / crew metrics / repair
   history views: NYC Open Data + public search. Per-crew data unpublished.
-- Hazard detection/alerts: report via 311 (911 if danger) (Dogwood ~19x).
+- Hazard detection/alerts: report via 311 (911 if danger) (Dogwood ~20x,
+  latest 12-07).
 - Crowd-sourced status -> #166. Mark urgent/priority/voting: automatic,
   every report visited. Accessibility/non-street issues: out of scope.
 - Self-service mark-complete / live chat / phone: none. Community
@@ -50,7 +55,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   fires :22; FIFO sla_deadline, MAX 200/run. Poller 03/09/15/21 UTC,
   SAFETY_LAG 72h.
 - Fleet: 21 -> 3 (11-19) -> 2 (11-29) -> 3..6 (12-01..03) -> 7 (12-04) ->
-  8 (12-06 16:01, backlog 65). Held 8 12-07 04:00 (backlog 24).
+  8 (12-06 16:01, backlog 65). Held 8 thru 12-07 16:00 (backlog 65->24->0;
+  COO: deliberate, won't shed crews into a drought he expects to reverse).
 - COO goal: median created->resolved 1-2 d (docs/17 §12.1, deliberate).
 - Run time: "07:00" audit runs ~13:00 UTC; WBR job 07:00 UTC.
 
@@ -59,11 +65,11 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **Proven, ongoing: idle with work waiting (#170).** Dec 5/6 idle 15/19%
   of paid h, all with orders waiting. Paused when queue empty (12-07).
 - **Proven, ongoing: transit on deep backlog (#253/#194).** Transit ~21%.
-- **#181 drought:** Dec 6 15 -> Dec 7 09 ~3 orders; 11/18 slots empty
-  since Dec 3. Queue 0 at Dec 7 12:00; 8 ops idle, nothing waiting.
-- **Measuring (new 12-07): idle with nothing waiting** (true slack, a
-  fleet/intake signal for Brogan, not dispatch). 0 h thru Dec 7 06:00;
-  6 of 15 idle h 06-12; all idle after 12:00.
+- **#181 drought, still live 12-07 13:00:** ~3 orders in 30h; 11/18 slots
+  empty since Dec 3; queue 0 since 12:00, 8 ops idle, nothing waiting.
+- **Measuring: idle with nothing waiting** (true slack, fleet/intake
+  signal for Brogan). 0h thru Dec 7 06:00; 6/15 idle h 06-12; all idle
+  after 12:00; fleet held at 8 through the drought (COO's call).
 - **SLA by accept day:** missed Dec 1 20/50, Dec 2 12/48, Dec 3 78/99,
   Dec 4 60/67, Dec 5 12/12, Dec 6 9/49 (steady intake -> 18%).
 - **Held:** SLA-feasible-first vs FIFO (after doc 20 T1). Poll hourly vs
@@ -94,7 +100,9 @@ Rebuild from these shapes:
 - Operator event payloads have `$.location`; don't rely on `$.order_id`.
 - Satisfaction lives customer-side; never read it.
 - Use Write, not Edit/sed; rewrite whole files. mkdir under .claude is
-  denied; agent-reports dir is created by Write directly.
+  denied; agent-reports dir needs Bash with dangerouslyDisableSandbox or
+  gets approval-blocked — just try Write directly to the path, it creates
+  parent dirs.
 - Don't run a gh command in parallel with the Write of its body file.
 - `gh issue view`: --comments OR --json, not both; `gh api` blocked.
 - Don't assert unmeasured facts in a ticket body; measure first.
@@ -122,3 +130,7 @@ Rebuild from these shapes:
 - 12-07 10:00 convo: inbox empty; no new Seth mentions (#181/#166 newest
   comments are mine); 0 new contacts; board still broken; 0 queries;
   nothing to post.
+- 12-07 13:00 convo: inbox 1 (COO reply to Pip, no action); all open
+  tickets' newest comment is mine, no Seth/Rex asks pending; 1 new
+  contact (Dogwood hazard-alert repeat) declined; board still broken;
+  0 queries; nothing to post.
