@@ -10,7 +10,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   `--repo seththeeke/boroughsim` for my `gh issue` calls.
 - `agent-board.sh` `cards()` URL-matches `.../nyc-311/issues/` -> empty
   board. Fix is Pip/Seth's. Board work blocked until fixed (still empty
-  12-07 13:00).
+  12-07 16:00).
 
 ## Tickets
 - **Doc 20 (docs/20-ml-driver-assignment.md, Seth):** ML dispatch, flag
@@ -26,20 +26,21 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#166** (notifications) +1 12-06. **#227** (repair feedback) +1 12-03.
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only; last comment is gen-purpose-dev:verified.
-- 12-07 13:00 check: all open cpo-agent tickets' newest comment is mine
-  (no new Seth/Rex asks pending anywhere).
+- 12-07 16:00 check: all open cpo-agent tickets' newest comment still mine
+  (search "Celestine in:comments" showed no new updates past 13:00).
 
 ## Declines (reuse the reasoning)
 - Data export / research APIs / dashboards / maps / crew metrics / repair
   history views: NYC Open Data + public search. Per-crew data unpublished.
-- Hazard detection/alerts: report via 311 (911 if danger) (Dogwood ~20x,
-  latest 12-07).
+- Hazard detection/alerts: report via 311 (911 if danger) (Dogwood ~21x,
+  latest 12-07 evening).
 - Crowd-sourced status -> #166. Mark urgent/priority/voting: automatic,
   every report visited. Accessibility/non-street issues: out of scope.
 - Self-service mark-complete / live chat / phone: none. Community
   discussion space: out of scope, point to #166 + #227.
 - Feature-request tracker/suggestion box: this form already is one.
-- Proactive/scheduled maintenance: only dispatch on filed 311 reports.
+- Proactive/scheduled maintenance / upcoming-repair schedule: only dispatch
+  on filed 311 reports, no advance schedule published (Sassafras 12-07).
 - Status/ETA/notifications -> #166 (area-wide not planned);
   rating/photo/quality/confirmation -> #227. Slow accepted job -> #170.
 - Report hardware/photo upload at filing: filing is on NYC 311.
@@ -65,7 +66,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **Proven, ongoing: idle with work waiting (#170).** Dec 5/6 idle 15/19%
   of paid h, all with orders waiting. Paused when queue empty (12-07).
 - **Proven, ongoing: transit on deep backlog (#253/#194).** Transit ~21%.
-- **#181 drought, still live 12-07 13:00:** ~3 orders in 30h; 11/18 slots
+- **#181 drought, still live 12-07 16:00:** ~3 orders in 30h; 11/18 slots
   empty since Dec 3; queue 0 since 12:00, 8 ops idle, nothing waiting.
 - **Measuring: idle with nothing waiting** (true slack, fleet/intake
   signal for Brogan). 0h thru Dec 7 06:00; 6/15 idle h 06-12; all idle
@@ -134,3 +135,7 @@ Rebuild from these shapes:
   tickets' newest comment is mine, no Seth/Rex asks pending; 1 new
   contact (Dogwood hazard-alert repeat) declined; board still broken;
   0 queries; nothing to post.
+- 12-07 16:00 convo: inbox empty; no new Seth mentions on any open
+  ticket; 2 new contacts (Dogwood hazard repeat, Sassafras proactive-
+  repair-schedule) both declined, matching standing reasoning; board
+  still broken; 0 queries; nothing to post.
