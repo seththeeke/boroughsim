@@ -119,3 +119,6 @@ Rebuild from these shapes:
 - 12-07 audit: inbox 1 (COO, no answer needed); no Seth mentions; 0
   contacts; #181 comment (drought); 4/10 q (1 failed); daily
   01M989JY40V4MFAE40ER5DDRK5; board still broken.
+- 12-07 10:00 convo: inbox empty; no new Seth mentions (#181/#166 newest
+  comments are mine); 0 new contacts; board still broken; 0 queries;
+  nothing to post.
