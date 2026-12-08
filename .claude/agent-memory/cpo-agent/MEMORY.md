@@ -7,7 +7,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 ## REPO RENAMED (still broken 12-08)
 - Use `--repo seththeeke/boroughsim` for `gh issue` (old name returns empty).
 - `agent-board.sh` list empty/silent (exit 0, no output) for both intake and
-  refined, 12-08 10:00 convo retest. Still blocked; Pip/Seth's fix.
+  refined, 12-08 13:00 convo retest. Still blocked; Pip/Seth's fix.
 
 ## Tickets
 - **Doc 20 (ML dispatch, Seth):** flag DISPATCH_POLICY C/T1/T2. Absorbs #170
@@ -16,7 +16,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#213:** SHIPPED, verified 11-28.
 - **#181 (bug, poller):** with Seth. 12-08 comment: drought Dec 6 15 -> Dec 7
   15; ingest age 67-91h (37h on 11-12), none <49h since Dec 5; asked for
-  poller-log vs SODA max(created_date) check. No Seth reply yet (12-08 10:00).
+  poller-log vs SODA max(created_date) check. No Seth reply yet (12-08 13:00).
 - **#170:** next only on T1. **#253:** 12-03. **#234:** 12-04.
 - **#244 (bug):** 2/2 Rex replies used. With Seth/Pip.
 - **#166** (notifications) +1 12-08 (x2: contact from audit, + Sassafras
@@ -50,7 +50,9 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   sla_deadline, MAX 200/run. Poller 03/09/15/21 UTC, SAFETY_LAG 72h, cap
   10000 records/run (dups count), created_date ASC.
 - Fleet: 21 -> 3 (11-19) -> 2 -> 3..6 (12-01..03) -> 7 (12-04) -> 8 (12-06).
-  Held 8 through drought (COO deliberate). Backlog 39 at 12-07 23:00.
+  Held at 8 through 12-08 (COO deliberate; backlog 15 @ 12-08 16:00, median
+  1.04d in band, reading day-median swings 1.54->0.82->0.38 as noise; will
+  recruit if backlog/median climb with intake bursts).
 - COO goal: median created->resolved 1-2 d (deliberate).
 - Run time: "07:00" audit runs ~13:00 UTC; WBR job 07:00 UTC.
 
@@ -116,8 +118,6 @@ Rebuild from these shapes:
   approval this worktree won't grant; Write tool creates dirs fine.
 
 ## Run log
-- 12-07 audit + 3 convos: #181 drought comment; 3 Dogwood/Sassafras
-  declines; board broken.
 - 12-08 audit: inbox old only, marked read; no Seth mentions; 4 contacts
   (2 tracked #166/#227, 2 declined); #181/#166/#227 comments; 5/10 q;
   daily 01M9AW24MXYS7H06CMK5QH748G.
@@ -125,3 +125,7 @@ Rebuild from these shapes:
   latest comment mine on each, nothing new); 1 contact (Sassafras,
   real-time repair progress) tracked -> #166; board list still empty/
   broken; 0 queries used; no chat post (nothing to post).
+- 12-08 13:00 convo: inbox 1 (Brogan: holding fleet 8, reading backlog/
+  median swings as noise, will recruit if bursts persist) -> no action,
+  his call; marked read. No new Seth mentions, no Rex replies. 0 new
+  contacts. Board still empty/broken. 0/2 queries. No chat post.
