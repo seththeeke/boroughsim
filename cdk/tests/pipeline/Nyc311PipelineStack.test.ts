@@ -41,7 +41,7 @@ describe("Nyc311PipelineStack", () => {
               Configuration: Match.objectLike({
                 ConnectionArn:
                   "arn:aws:codeconnections:us-east-1:178280182163:connection/48eddf51-8724-497c-8ff1-c4507a78e793",
-                FullRepositoryId: "seththeeke/nyc-311",
+                FullRepositoryId: "seththeeke/boroughsim",
                 BranchName: "main",
               }),
             }),
