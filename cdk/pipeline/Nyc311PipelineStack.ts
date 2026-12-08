@@ -26,9 +26,14 @@ import { WEBSITE_HOSTING_TARGETS } from "./websiteHostingTargets";
  */
 const PIPELINE_NAME = "Nyc311Pipeline";
 
-/* aws-code-pipeline-plan.md §3 — GitHub is the permanent source host. */
+/*
+ * aws-code-pipeline-plan.md §3 — GitHub is the permanent source host.
+ * #296 — must match GitHub's current repo name exactly: after the rename
+ * from nyc-311, push events carry the new name and the trigger matched
+ * nothing, so no run started from Nov 28 to Dec 8.
+ */
 const GITHUB_OWNER = "seththeeke";
-const GITHUB_REPO = "nyc-311";
+const GITHUB_REPO = "boroughsim";
 const GITHUB_BRANCH = "main";
 
 /*
