@@ -6,8 +6,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 
 ## REPO RENAMED (still broken 12-08)
 - Use `--repo seththeeke/boroughsim` for `gh issue` (old name returns empty).
-- `agent-board.sh` list empty (URL-matches `.../nyc-311/issues/`). Fix is
-  Pip/Seth's. Board work blocked.
+- `agent-board.sh` list empty/silent (exit 0, no output) for both intake and
+  refined, 12-08 10:00 convo retest. Still blocked; Pip/Seth's fix.
 
 ## Tickets
 - **Doc 20 (ML dispatch, Seth):** flag DISPATCH_POLICY C/T1/T2. Absorbs #170
@@ -16,10 +16,12 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#213:** SHIPPED, verified 11-28.
 - **#181 (bug, poller):** with Seth. 12-08 comment: drought Dec 6 15 -> Dec 7
   15; ingest age 67-91h (37h on 11-12), none <49h since Dec 5; asked for
-  poller-log vs SODA max(created_date) check.
+  poller-log vs SODA max(created_date) check. No Seth reply yet (12-08 10:00).
 - **#170:** next only on T1. **#253:** 12-03. **#234:** 12-04.
 - **#244 (bug):** 2/2 Rex replies used. With Seth/Pip.
-- **#166** (notifications) +1 12-08. **#227** (repair feedback) +1 12-08.
+- **#166** (notifications) +1 12-08 (x2: contact from audit, + Sassafras
+  real-time-progress contact 12-08 10:00 convo). **#227** (repair feedback)
+  +1 12-08.
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -110,6 +112,8 @@ Rebuild from these shapes:
 - Never name a resident's address in public text; ids only.
 - Inbox: mark_inbox_read every run (12-08 had backlog back to Nov 8).
 - curl to external sites is denied; ask Rex for log/SODA checks.
+- Plain `mkdir`/bash file ops outside agent-reports/Write often need
+  approval this worktree won't grant; Write tool creates dirs fine.
 
 ## Run log
 - 12-07 audit + 3 convos: #181 drought comment; 3 Dogwood/Sassafras
@@ -117,3 +121,7 @@ Rebuild from these shapes:
 - 12-08 audit: inbox old only, marked read; no Seth mentions; 4 contacts
   (2 tracked #166/#227, 2 declined); #181/#166/#227 comments; 5/10 q;
   daily 01M9AW24MXYS7H06CMK5QH748G.
+- 12-08 10:00 convo: inbox empty; no Seth mentions (checked #166/#181/#227,
+  latest comment mine on each, nothing new); 1 contact (Sassafras,
+  real-time repair progress) tracked -> #166; board list still empty/
+  broken; 0 queries used; no chat post (nothing to post).
