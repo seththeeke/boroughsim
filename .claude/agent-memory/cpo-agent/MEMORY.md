@@ -7,7 +7,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 ## REPO RENAMED (still broken 12-08)
 - Use `--repo seththeeke/boroughsim` for `gh issue` (old name returns empty).
 - `agent-board.sh` list empty/silent (exit 0, no output) for both intake and
-  refined, 12-08 13:00 convo retest. Still blocked; Pip/Seth's fix.
+  refined, 12-08 16:00 convo retest again. Still blocked; Pip/Seth's fix.
 
 ## Tickets
 - **Doc 20 (ML dispatch, Seth):** flag DISPATCH_POLICY C/T1/T2. Absorbs #170
@@ -16,12 +16,11 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#213:** SHIPPED, verified 11-28.
 - **#181 (bug, poller):** with Seth. 12-08 comment: drought Dec 6 15 -> Dec 7
   15; ingest age 67-91h (37h on 11-12), none <49h since Dec 5; asked for
-  poller-log vs SODA max(created_date) check. No Seth reply yet (12-08 13:00).
+  poller-log vs SODA max(created_date) check. No Seth reply yet (12-08 16:00).
 - **#170:** next only on T1. **#253:** 12-03. **#234:** 12-04.
 - **#244 (bug):** 2/2 Rex replies used. With Seth/Pip.
 - **#166** (notifications) +1 12-08 (x2: contact from audit, + Sassafras
-  real-time-progress contact 12-08 10:00 convo). **#227** (repair feedback)
-  +1 12-08.
+  real-time-progress contact 12-08 convo). **#227** (repair feedback) +1 12-08.
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -129,3 +128,8 @@ Rebuild from these shapes:
   median swings as noise, will recruit if bursts persist) -> no action,
   his call; marked read. No new Seth mentions, no Rex replies. 0 new
   contacts. Board still empty/broken. 0/2 queries. No chat post.
+- 12-08 16:00 convo: inbox empty. Checked all `Celestine in:comments`
+  issues (11 open); only #166 updated (16:01) and that was my own prior
+  comment -- no new Rex/Seth text anywhere. 0 new contacts (list empty).
+  Board list still empty/broken (retest). 0/2 queries (nothing asked).
+  No chat post (nothing to post).
