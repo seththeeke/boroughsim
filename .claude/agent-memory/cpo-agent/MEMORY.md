@@ -111,6 +111,8 @@ Rebuild from these shapes:
 - Inbox: mark_inbox_read every run.
 - curl to external sites is denied; ask Rex for log/SODA checks.
 - Write tool creates dirs fine (except the queries/ folder).
+- Bash mkdir can hit a sandbox approval wall; Write creates dirs itself.
+  No Edit tool provided this session; rewrite memory whole via Write.
 
 ## Run log
 - 12-08 audit: 4 contacts; #181/#166/#227 comments; 5/10 q; daily
@@ -119,3 +121,7 @@ Rebuild from these shapes:
 - 12-09 audit: inbox empty; no Seth mentions; 5 contacts (1 tracked #166,
   4 declined); #166 comment; no new ticket; board broken; 3/10 q; daily
   01M9DEBTZJZ28J52DSMM15ENMC (thread: signal to Brogan on idle after cut).
+- 12-09 10:00 convo: inbox empty, no new Seth/Rex activity on any of the
+  11 tracked issues; 2 contacts (1 -> #166 Sassafras repair-complete
+  notice, 1 declined Dogwood hazard-alert repeat); board still broken;
+  0/2 q; no chat posts.
