@@ -1,4 +1,4 @@
-import { AdditiveBlending, Color, DoubleSide, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial } from "three";
+import { AdditiveBlending, Color, DoubleSide, FrontSide, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial } from "three";
 
 /*
  * Materials for the executive figures (#146). Unlike the residents'
@@ -26,7 +26,8 @@ export function satin(color: string, options: SurfaceOptions = {}): MeshStandard
     emissiveIntensity: options.emissiveIntensity ?? 1,
     transparent: opacity < 1,
     opacity,
-    side: options.doubleSided ? DoubleSide : undefined,
+    /* FrontSide is three's default; an explicit undefined makes three warn once per material (#298). */
+    side: options.doubleSided ? DoubleSide : FrontSide,
   });
 }
 
