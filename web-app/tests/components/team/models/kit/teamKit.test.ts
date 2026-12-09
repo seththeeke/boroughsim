@@ -1,4 +1,4 @@
-import { Group, MeshBasicMaterial, MeshPhysicalMaterial, Shape } from "three";
+import { DoubleSide, FrontSide, Group, MeshBasicMaterial, MeshPhysicalMaterial, Shape } from "three";
 import { describe, expect, it } from "vitest";
 import { DETAIL, FACE, SKIN } from "../../../../../src/components/residents/models/residentPalette";
 import { buildTeamBody, heightAboveFloor, placeUpright } from "../../../../../src/components/team/models/kit/teamBody";
@@ -15,6 +15,11 @@ describe("team materials", () => {
     expect(glass(DETAIL.LENS).opacity).toBeLessThan(1);
     expect(lamp(DETAIL.LENS).emissiveIntensity).toBeGreaterThan(1);
     expect(halo(DETAIL.LENS, 0.4)).toBeInstanceOf(MeshBasicMaterial);
+  });
+
+  it("gives satin an explicit side, so three never warns about an undefined one (#298)", () => {
+    expect(satin(SKIN.LIGHT).side).toBe(FrontSide);
+    expect(satin(SKIN.LIGHT, { doubleSided: true }).side).toBe(DoubleSide);
   });
 });
 
