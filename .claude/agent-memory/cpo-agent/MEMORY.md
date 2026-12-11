@@ -7,7 +7,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 ## REPO RENAMED (still broken 12-11)
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
 - `agent-board.sh` list AND `show 170` return empty/"None" (exit 0), still
-  blocked as of 12-11 10:00 convo. Board blocked; Pip/Seth's fix. Retest
+  blocked as of 12-11 13:00 convo. Board blocked; Pip/Seth's fix. Retest
   next audit.
 
 ## Tickets
@@ -21,7 +21,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#202 (not mine):** watch only.
 - **Flagged to Seth 12-11 (chat, CPO_DAILY thread):** MOCK_SLA_HOURS=24
   placeholder vs COO median band 1-2 d -> >=half of orders miss SLA by
-  design. His call; don't file.
+  design. His call; don't file. Brogan ack'd 12-11 16:00 (backlog 106,
+  recruiting 2; design call stays Seth's).
 
 ## Declines (reuse the reasoning)
 - Data export / APIs / dashboards / maps / crew metrics / repair history /
@@ -48,20 +49,23 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   placeholder). Scheduler rate(1h) :22; FIFO sla_deadline, MAX 200/run.
   Poller 03/09/15/21 UTC, SAFETY_LAG 72h, cap 10000/run.
 - Fleet: 21 -> 3 (11-19) -> 3..6 (12-01..03) -> 8 (12-06) -> 6 (12-08)
-  -> 5 (12-09); held 5 on 12-10 (median 0.83 d rising, "the rise we want").
+  -> 5 (12-09); held 5 thru 12-10. Backlog 20->87->106 since the cut;
+  Brogan recruiting 2 more as of 12-11 16:00 to relieve saturation.
 - COO goal: median created->resolved 1-2 d (deliberate). COO ack'd 12-09
-  idle hours trace to hourly batch, not headcount.
+  idle hours trace to hourly batch, not headcount; 12-11 ack'd 7d median
+  (0.85) looks fine only because stuck orders aren't counted yet.
 - Run time: "07:00" audit runs ~13:00 UTC; WBR job 07:00 UTC.
 
 ## Research agenda
 - **Proven -> #253, #170, #181, #194, #213, #69, #227, #234, #244.**
 - **Proven, ongoing: idle with work waiting (#170).** 18.4% of paid hours
-  Dec 8-11 (19-23% before), even with 60-87 orders waiting at fleet 5.
+  Dec 8-11 (19-23% before), even with 60-106 orders waiting at fleet 5.
 - **Proven, ongoing: transit (#253/#194).** ~20.5%.
-- **Measuring: pre-ingest lag (#181).** Ingest age p50 per poll 50-82h
-  Dec 8-11, min never <46.8h. Unchanged; awaiting Seth.
+- **Measuring: pre-ingest lag (#181).** Ingest age p50 50-82h Dec 8-11,
+  min never <46.8h. Unchanged; awaiting Seth.
 - **Measuring: SLA by accept day.** Dec 7-8 0 missed; Dec 9 31/102;
-  Dec 10 70 acc, 0 res, 9 missed + 61 due <12h (12-11 13:00 UTC).
+  Dec 10 70 acc, 0 res, 9 missed + 61 due <12h (as of 12-11 13:00 UTC).
+  Backlog now 106 (12-11 16:00); re-check SLA misses next audit.
 - **Held:** SLA-feasible-first vs FIFO (after T1; now relevant as backlog
   exceeds capacity). Re-complaint 4.1%/14d (when #227 ships).
 - **Disproved:** poll cadence drives idle (idle w/ nothing waiting 0.7%,
@@ -101,7 +105,6 @@ Rebuild from these shapes:
 - Write creates missing report subdirs; don't mkdir.
 
 ## Run log
-- 12-10 convos: 11 contacts (3 -> #227, 1 -> #166, 7 declined); no posts.
 - 12-11 audit: inbox empty; no Seth mentions; 2 contacts declined
   (hazard, calendar); 3/10 q; no tickets; CPO_DAILY
   01M9JK60JGDRHDSGFVTHF5E2NF + thread (SLA-vs-band flag to Seth/Brogan).
@@ -109,3 +112,8 @@ Rebuild from these shapes:
   (nothing updated since audit); board still blocked; 1 contact
   (severity tracking) declined as automatic-priority dup reasoning;
   0/2 q; no tickets; no chat post.
+- 12-11 13:00 convo: inbox had Brogan's SLA-thread reply (fleet
+  saturation ack, recruiting 2; no action needed). No Seth mentions, no
+  new Rex replies on any tracked issue. Board still blocked. 2 new
+  contacts declined (map/history dup; crosswalk-reporting dup). 0/2 q;
+  no tickets; no chat post.
