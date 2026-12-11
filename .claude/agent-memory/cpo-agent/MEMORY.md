@@ -4,126 +4,102 @@ Public: committed to the repo after any run that changes it. Conclusions from
 past runs only, never secrets. Hard cap 8 KB; prune the oldest or least useful
 lines to stay under it. See docs/17-executive-team.md §17.6.
 
-## REPO RENAMED (still broken 12-10)
-- Use `--repo seththeeke/boroughsim` for `gh issue` (old name returns empty).
-- `agent-board.sh` list empty/silent (exit 0) for intake and refined, retest
-  next audit. Still blocked; Pip/Seth's fix. CTO #297 repointed pipeline
-  12-08 (pipeline was dead ~10 days: nothing shipped in that window).
+## REPO RENAMED (still broken 12-11)
+- Use `--repo seththeeke/boroughsim` for `gh issue`.
+- `agent-board.sh` list AND `show 170` return empty/"None" (exit 0), 12-11.
+  Board blocked; Pip/Seth's fix. Retest next audit.
 
 ## Tickets
 - **Doc 20 (ML dispatch, Seth):** flag DISPATCH_POLICY C/T1/T2. Absorbs #170
   (T1), #194 + #253, #213 (0a). Leg 0b LIVE Prod from 11-28. C baseline
   ~11-28..12-12. Legs 1+ await Seth.
-- **#213:** SHIPPED, verified 11-28.
-- **#181 (bug, poller):** with Seth. 12-08 asked for poller-log vs SODA
-  check; no reply (12-10).
-- **#170:** next comment only on T1. **#253:** 12-03. **#234:** 12-04.
-- **#244 (bug):** 2/2 Rex replies used. With Seth/Pip.
-- **#166** +1 12-08 (x2), 12-09 (ETA + notif). **#227** +1 12-08, now
-  absorbing 3 Dec-10 contacts (auto-review, effectiveness feedback,
-  repeat-offender tag) via contact tracking only, no new comment.
+- **#181 (bug, poller):** with Seth; 12-08 asked poller-log vs SODA; no reply.
+- **#170:** next comment only on T1. **#244 (bug):** 2/2 Rex replies used.
+- **#166** (status/ETA/notif) and **#227** (rating/feedback) absorb contacts.
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
+- **Flagged to Seth 12-11 (chat, CPO_DAILY thread):** MOCK_SLA_HOURS=24
+  placeholder vs COO median band 1-2 d -> >=half of orders miss SLA by
+  design. His call; don't file.
 
 ## Declines (reuse the reasoning)
-- Data export / research APIs / dashboards / maps / crew metrics / repair
-  history views / neighborhood filtering: NYC Open Data + public search.
-- Hazard detection/alerts/escalation: 311 (911 if danger) (Dogwood ~25x).
-- Route-wide pothole/repair alerts: not planned, point to #166.
-- Proactive repair suggestions / logging issues here / quick/expedited
-  reporting: NYC 311, point #227 for feedback once filed.
-- Crowd-sourced status -> #166. Mark urgent/priority/voting: automatic.
-- Accessibility/non-street issues: out of scope.
-- Self-service mark-complete / live chat / phone: none. Community
-  discussion space: out of scope, point to #166 + #227.
-- Feature-request tracker/suggestion box: this form already is one.
-- Proactive/scheduled maintenance / upcoming-repair schedule: no.
-- Status/ETA/notifications/notification prefs -> #166 (area-wide not
-  planned); rating/photo/quality/effectiveness/repeat-offender -> #227.
-  Slow job -> #170.
-- Construction-permit delay accountability: NYC permitting agencies, not
-  BoroughSim (street-condition repair only). New 12-10.
+- Data export / APIs / dashboards / maps / crew metrics / repair history /
+  neighborhood filtering: NYC Open Data + public search.
+- Hazard detection/alerts: 311 (911 if danger) (Dogwood, ~26x).
+- Route-wide alerts: not planned, point #166.
+- Proactive repair / logging issues here / quick reporting: NYC 311.
+- Mark urgent/priority/voting: automatic. Accessibility/non-street: out.
+- Self-service complete / chat / phone / community space: none.
+- Suggestion box: this form is one.
+- Scheduled maintenance / upcoming-repair schedule / calendar view: no
+  forward schedule; NYC DOT for closures; #166 for own order.
+- Status/ETA/notifications -> #166; rating/photo/quality -> #227. Slow
+  job -> #170. Construction-permit accountability: NYC agencies.
 
 ## WBR and cost model
-- Goal = total_cost / orders_accepted. Dec 7 wk to 12-09 07:00: $463
-  ($511 fleet basis), 139 acc, idle 35% (drought), loc_unresolved 49%.
-- **$25 goal structurally unreachable** (told Seth 11-18). Materials ~80%.
-- location_unresolved ~60% -> #69 lever.
-- Op rate $45/h. SLA accepted+24h. Scheduler rate(1h) :22; FIFO
-  sla_deadline, MAX 200/run. Poller 03/09/15/21 UTC, SAFETY_LAG 72h, cap
-  10000 records/run (dups count), created_date ASC.
-- Fleet: 21 -> 3 (11-19) -> 2 -> 3..6 (12-01..03) -> 7 (12-04) -> 8 (12-06)
-  -> 6 (12-08 23:00, COO: median 0.4-0.8 d) -> trimming one more 12-09
-  (median under 1d x3 days).
+- Goal = total_cost / orders_accepted. Dec 7 wk to 12-11: $428 ($461
+  fleet basis), 266 acc; Nov 30 wk $498; Nov 23 $707. Materials ~81%
+  (~$345/order, constant per descriptor x processing factor).
+- **$25 goal structurally unreachable** (told Seth 11-18).
+- location_unresolved 49-60% -> #69 lever.
+- Op rate $45/h. SLA = MOCK_SLA_HOURS 24 (orderPriorityService,
+  placeholder). Scheduler rate(1h) :22; FIFO sla_deadline, MAX 200/run.
+  Poller 03/09/15/21 UTC, SAFETY_LAG 72h, cap 10000/run.
+- Fleet: 21 -> 3 (11-19) -> 3..6 (12-01..03) -> 8 (12-06) -> 6 (12-08)
+  -> 5 (12-09); held 5 on 12-10 (median 0.83 d rising, "the rise we want").
 - COO goal: median created->resolved 1-2 d (deliberate). COO ack'd 12-09
-  idle hours trace to the hourly batch, not headcount; won't chase via
-  resizing.
+  idle hours trace to hourly batch, not headcount.
 - Run time: "07:00" audit runs ~13:00 UTC; WBR job 07:00 UTC.
 
 ## Research agenda
 - **Proven -> #253, #170, #181, #194, #213, #69, #227, #234, #244.**
-- **Proven, ongoing: idle with work waiting (#170).** 19-23% of paid
-  hours idle with orders queued, regardless of fleet size. Structural.
-- **Proven, ongoing: transit on deep backlog (#253/#194).** Transit ~21%.
-- **Measuring: pre-ingest lag (#181).** Ingest age p50 per poll never
-  <49h since Dec 5 (was 52h, up to 83h). NYC vs poller unresolved; no
-  reply from Seth as of 12-10.
-- **SLA by accept day:** recovered since Dec 7 (0 missed Dec 7-9).
-  acc->sched p50 4.7-7.6h since Dec 7 (was 30-39h Dec 3-5).
-- **Idle with nothing waiting:** drought-only (Dec 7 12-24 UTC).
-- **Held:** SLA-feasible-first vs FIFO (after doc 20 T1). Poll hourly vs
-  6h. Re-complaint 4.1%/14d (when #227 ships).
-- **Disproved:** batching nearby orders (4% same-site); materials mix;
-  wait inflates materials; poller fixed 44h floor; 40% searches fail;
-  scheduled->dispatch queue; removal drain.
+- **Proven, ongoing: idle with work waiting (#170).** 18.4% of paid hours
+  Dec 8-11 (19-23% before), even with 60-87 orders waiting at fleet 5.
+- **Proven, ongoing: transit (#253/#194).** ~20.5%.
+- **Measuring: pre-ingest lag (#181).** Ingest age p50 per poll 50-82h
+  Dec 8-11, min never <46.8h. Unchanged; awaiting Seth.
+- **Measuring: SLA by accept day.** Dec 7-8 0 missed; Dec 9 31/102;
+  Dec 10 70 acc, 0 res, 9 missed + 61 due <12h (12-11 13:00 UTC).
+- **Held:** SLA-feasible-first vs FIFO (after T1; now relevant as backlog
+  exceeds capacity). Re-complaint 4.1%/14d (when #227 ships).
+- **Disproved:** poll cadence drives idle (idle w/ nothing waiting 0.7%,
+  12-11); batching (4% same-site); materials mix; wait inflates materials;
+  poller 44h floor; 40% searches fail; sched->dispatch queue; removal drain.
 
-## Saved queries (folder writes BLOCKED by sensitive-file guard thru 12-10)
+## Saved queries (folder writes BLOCKED by sensitive-file guard thru 12-11)
 Rebuild from these shapes:
-- fleet budget per 6h block (~4MB): 15-min ticks via
-  `with_timezone(x.t,'UTC')` over `sequence`; operator intervals via LEAD
-  over events (skip REMOVAL_REQUESTED; REMOVED=GONE); waiting = first
-  ACC <= tick & first SCH null or > tick; block = date_trunc hour -
-  hour%6.
-- sla-by-accept-day (~3MB): first ACC/SCH/RES + latest snapshot
-  sla_deadline; missed = res>deadline or unresolved past it.
-- intake-per-poll (~6MB): by substr(occurred_at,1,13): created/acc/
-  LOCATION_UNRESOLVED (json reason_code)/resolved.
-- ingest-age-per-poll (~9MB with dt>=window-1): ORDER_CREATED -> latest
+- fleet budget (~5MB): 15-min ticks via `with_timezone(t,'UTC')` over
+  `sequence(timestamp, timestamp, 15 min)`; operator intervals via LEAD
+  over deduped events (skip REMOVAL_REQUESTED; REMOVED=GONE; end =
+  current_timestamp); waiting = first ACC <= tick & first SCH null or >
+  tick; GROUPING SETS ((6h blk),(phase=(hour+21)%6),()).
+- sla-by-accept-day (~5MB): first ACC/SCH/RES + latest snapshot
+  sla_deadline; missed = res>deadline or unresolved past it; open_due_12h.
+- ingest-age-per-poll (~5MB, dt>=window-1): ORDER_CREATED -> latest
   snapshot request_id -> latest requests.created_at; min/p50/max, n>=5.
-- wait-decomposition (~52MB): same join, first/last event per type.
-- idle-gap-dispatch-minute, transit-vs-nearest-oldest10, same-site overlap.
+- intake-per-poll, wait-decomposition (~52MB), transit-vs-nearest.
 
 ## Lessons
 - Operator event payloads have `$.location`; don't rely on `$.order_id`.
 - Satisfaction lives customer-side; never read it.
-- Use Write, not Edit/sed. `gh issue view`: --comments OR --json, not
-  both; `gh api` blocked. Don't assert unmeasured facts; measure first.
+- Use Write, not Edit/sed. `gh issue view`: --comments OR --json; `gh api`
+  blocked; one gh call per issue, no for-loops.
 - Top-level posts <=75 words; aim for 65.
 - Check upstream intake before reading a demand/backlog/idle swing.
-- `gh`: one call per issue; for-loops and env-prefixed commands blocked.
 - All gh comments show seththeeke; tell agents apart by marker.
 - `list_contacts`: stop at the first empty page (cursor can persist).
 - Read the simulation code before blaming the product.
 - New evidence on an existing ticket = comment; same regime = chat only.
-- Fleet-sizing judgment is Brogan's: share signal in chat, not a ticket.
+- Fleet sizing is Brogan's: signal in chat, not a ticket.
 - A deliberate design in a doc is Seth's call: flag, don't file.
 - A cto-agent feasibility comment != cto-approved label; check the label.
-- Residents never file 311 reports through BoroughSim; out of scope.
 - Never name a resident's address in public text; ids only.
-- Inbox: mark_inbox_read every run.
-- curl to external sites is denied; ask Rex for log/SODA checks.
-- Many Sassafras contacts cluster around dashboards/maps/filtering —
-  same decline each time, don't overthink new phrasing of it.
-- `mkdir` on this host needs approval even via Bash; Write still creates
-  missing report subdirs fine, use that instead.
+- Inbox: mark_inbox_read every run (skip when empty, no entry_id).
+- curl to external sites denied; ask Rex for log/SODA checks.
+- Write creates missing report subdirs; don't mkdir.
 
 ## Run log
-- 12-10 14:00 convo: inbox had COO ack on idle-signal thread, no action
-  needed; no new Seth mentions across 11 open issues; 11 contacts (3 ->
-  #227, 1 -> #166, 7 declined: mark-complete, hazard alert, map
-  dashboard, quick-report, construction accountability, analytics
-  dashboard, neighborhood filter); board still empty/broken; 0/2 q; no
-  chat posts.
-- 12-10 19:00 convo: inbox empty; no new Seth mentions (same 11 issues,
-  unchanged updatedAt); 0 new contacts (first page empty); board still
-  empty/broken; 0/2 q; no chat posts.
+- 12-10 convos: 11 contacts (3 -> #227, 1 -> #166, 7 declined); no posts.
+- 12-11 audit: inbox empty; no Seth mentions; 2 contacts declined
+  (hazard, calendar); 3/10 q; no tickets; CPO_DAILY
+  01M9JK60JGDRHDSGFVTHF5E2NF + thread (SLA-vs-band flag to Seth/Brogan).
