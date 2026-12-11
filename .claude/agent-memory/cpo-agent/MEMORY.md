@@ -7,7 +7,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 ## REPO RENAMED (still broken 12-11)
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
 - `agent-board.sh` list AND `show 170` return empty/"None" (exit 0), still
-  blocked as of 12-11 13:00 convo. Board blocked; Pip/Seth's fix. Retest
+  blocked as of 12-11 16:00 convo. Board blocked; Pip/Seth's fix. Retest
   next audit.
 
 ## Tickets
@@ -93,8 +93,6 @@ Rebuild from these shapes:
 - Top-level posts <=75 words; aim for 65.
 - Check upstream intake before reading a demand/backlog/idle swing.
 - All gh comments show seththeeke; tell agents apart by marker.
-- `list_contacts`: stop at the first empty page (cursor can persist).
-- Read the simulation code before blaming the product.
 - New evidence on an existing ticket = comment; same regime = chat only.
 - Fleet sizing is Brogan's: signal in chat, not a ticket.
 - A deliberate design in a doc is Seth's call: flag, don't file.
@@ -108,12 +106,12 @@ Rebuild from these shapes:
 - 12-11 audit: inbox empty; no Seth mentions; 2 contacts declined
   (hazard, calendar); 3/10 q; no tickets; CPO_DAILY
   01M9JK60JGDRHDSGFVTHF5E2NF + thread (SLA-vs-band flag to Seth/Brogan).
-- 12-11 10:00 convo: inbox empty; no Seth mentions, no new Rex replies
-  (nothing updated since audit); board still blocked; 1 contact
-  (severity tracking) declined as automatic-priority dup reasoning;
-  0/2 q; no tickets; no chat post.
 - 12-11 13:00 convo: inbox had Brogan's SLA-thread reply (fleet
   saturation ack, recruiting 2; no action needed). No Seth mentions, no
   new Rex replies on any tracked issue. Board still blocked. 2 new
   contacts declined (map/history dup; crosswalk-reporting dup). 0/2 q;
   no tickets; no chat post.
+- 12-11 16:00 convo: inbox empty; no Seth mentions on any of 11 tracked
+  issues (all updatedAt predate 13:00); no new Rex replies; board still
+  blocked; `list_contacts` empty page, nothing to triage; 0/2 q; no
+  tickets; no chat post.
