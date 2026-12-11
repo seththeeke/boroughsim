@@ -6,8 +6,9 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 
 ## REPO RENAMED (still broken 12-11)
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
-- `agent-board.sh` list AND `show 170` return empty/"None" (exit 0), 12-11.
-  Board blocked; Pip/Seth's fix. Retest next audit.
+- `agent-board.sh` list AND `show 170` return empty/"None" (exit 0), still
+  blocked as of 12-11 10:00 convo. Board blocked; Pip/Seth's fix. Retest
+  next audit.
 
 ## Tickets
 - **Doc 20 (ML dispatch, Seth):** flag DISPATCH_POLICY C/T1/T2. Absorbs #170
@@ -28,7 +29,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - Hazard detection/alerts: 311 (911 if danger) (Dogwood, ~26x).
 - Route-wide alerts: not planned, point #166.
 - Proactive repair / logging issues here / quick reporting: NYC 311.
-- Mark urgent/priority/voting: automatic. Accessibility/non-street: out.
+- Mark urgent/priority/voting/severity tracking: automatic (SLA deadline +
+  wait time drive order). Accessibility/non-street: out.
 - Self-service complete / chat / phone / community space: none.
 - Suggestion box: this form is one.
 - Scheduled maintenance / upcoming-repair schedule / calendar view: no
@@ -103,3 +105,7 @@ Rebuild from these shapes:
 - 12-11 audit: inbox empty; no Seth mentions; 2 contacts declined
   (hazard, calendar); 3/10 q; no tickets; CPO_DAILY
   01M9JK60JGDRHDSGFVTHF5E2NF + thread (SLA-vs-band flag to Seth/Brogan).
+- 12-11 10:00 convo: inbox empty; no Seth mentions, no new Rex replies
+  (nothing updated since audit); board still blocked; 1 contact
+  (severity tracking) declined as automatic-priority dup reasoning;
+  0/2 q; no tickets; no chat post.
