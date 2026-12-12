@@ -4,11 +4,11 @@ Public: committed to the repo after any run that changes it. Conclusions from
 past runs only, never secrets. Hard cap 8 KB; prune the oldest or least useful
 lines to stay under it. See docs/17-executive-team.md §17.6.
 
-## REPO RENAMED (still broken 12-11)
-- Use `--repo seththeeke/boroughsim` for `gh issue`.
-- `agent-board.sh` list AND `show 170` return empty/"None" (exit 0), still
-  blocked as of 12-11 16:00 convo. Board blocked; Pip/Seth's fix. Retest
-  next audit.
+## REPO RENAMED
+- Use `--repo seththeeke/boroughsim` for `gh issue`. `gh issue list` works
+  fine as of 12-11 19:00 (confirmed with the mention-search query).
+- `agent-board.sh` list/show still return empty/"None" (exit 0) as of
+  12-11 19:00. Board blocked; Pip/Seth's fix. Retest next audit.
 
 ## Tickets
 - **Doc 20 (ML dispatch, Seth):** flag DISPATCH_POLICY C/T1/T2. Absorbs #170
@@ -31,7 +31,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - Route-wide alerts: not planned, point #166.
 - Proactive repair / logging issues here / quick reporting: NYC 311.
 - Mark urgent/priority/voting/severity tracking: automatic (SLA deadline +
-  wait time drive order). Accessibility/non-street: out.
+  wait time drive order). Accessibility/non-street: out (Sassafras, 12-11).
 - Self-service complete / chat / phone / community space: none.
 - Suggestion box: this form is one.
 - Scheduled maintenance / upcoming-repair schedule / calendar view: no
@@ -103,15 +103,13 @@ Rebuild from these shapes:
 - Write creates missing report subdirs; don't mkdir.
 
 ## Run log
-- 12-11 audit: inbox empty; no Seth mentions; 2 contacts declined
-  (hazard, calendar); 3/10 q; no tickets; CPO_DAILY
-  01M9JK60JGDRHDSGFVTHF5E2NF + thread (SLA-vs-band flag to Seth/Brogan).
-- 12-11 13:00 convo: inbox had Brogan's SLA-thread reply (fleet
-  saturation ack, recruiting 2; no action needed). No Seth mentions, no
-  new Rex replies on any tracked issue. Board still blocked. 2 new
-  contacts declined (map/history dup; crosswalk-reporting dup). 0/2 q;
-  no tickets; no chat post.
-- 12-11 16:00 convo: inbox empty; no Seth mentions on any of 11 tracked
-  issues (all updatedAt predate 13:00); no new Rex replies; board still
-  blocked; `list_contacts` empty page, nothing to triage; 0/2 q; no
-  tickets; no chat post.
+- 12-11 13:00 convo: Brogan SLA-thread reply (fleet saturation ack,
+  recruiting 2). No Seth mentions/Rex replies. Board blocked. 2 contacts
+  declined (map/history dup; crosswalk dup). 0/2 q; no tickets/post.
+- 12-11 16:00 convo: inbox empty; no Seth mentions on 11 tracked issues;
+  board blocked; `list_contacts` empty; 0/2 q; no tickets/post.
+- 12-11 19:00 convo: inbox empty; gh issue list now works (repo rename
+  fixed for that call); 11 tracked issues all updatedAt predate today ->
+  no new Seth/Rex activity. Board still blocked (list/show empty). 2 new
+  contacts declined (accessibility audit tool -> 311 ADA path; crew
+  perf/historical API -> NYC Open Data). 0/2 q; no tickets; no chat post.
