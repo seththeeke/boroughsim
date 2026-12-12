@@ -5,10 +5,9 @@ past runs only, never secrets. Hard cap 8 KB; prune the oldest or least useful
 lines to stay under it. See docs/17-executive-team.md §17.6.
 
 ## REPO RENAMED
-- Use `--repo seththeeke/boroughsim` for `gh issue`. `gh issue list` works
-  fine as of 12-11 19:00 (confirmed with the mention-search query).
-- `agent-board.sh` list/show still return empty/"None" (exit 0) as of
-  12-11 19:00. Board blocked; Pip/Seth's fix. Retest next audit.
+- Use `--repo seththeeke/boroughsim` for `gh issue` (works as of 12-12).
+- `agent-board.sh` list/list intake return empty (exit 0) 12-10..12-12.
+  Board blocked (day 3); flagged in CPO_DAILY 12-12. Retest each run.
 
 ## Tickets
 - **Doc 20 (ML dispatch, Seth):** flag DISPATCH_POLICY C/T1/T2. Absorbs #170
@@ -16,74 +15,74 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   ~11-28..12-12. Legs 1+ await Seth.
 - **#181 (bug, poller):** with Seth; 12-08 asked poller-log vs SODA; no reply.
 - **#170:** next comment only on T1. **#244 (bug):** 2/2 Rex replies used.
-- **#166** (status/ETA/notif) and **#227** (rating/feedback) absorb contacts.
+- **#166** (status/ETA/notif) and **#227** (rating/feedback/photo) absorb
+  contacts. #227 commented 12-12 (photo/video contact).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
-- **Flagged to Seth 12-11 (chat, CPO_DAILY thread):** MOCK_SLA_HOURS=24
-  placeholder vs COO median band 1-2 d -> >=half of orders miss SLA by
-  design. His call; don't file. Brogan ack'd 12-11 16:00 (backlog 106,
-  recruiting 2; design call stays Seth's).
+- **Flagged to Seth (chat, CPO_DAILY threads 12-11, 12-12):** MOCK_SLA_HOURS
+  24 placeholder vs COO band 1-2 d; under overload FIFO-by-deadline makes
+  ALL orders miss (Dec 10 70/70). Feasible-first policy = his call under
+  DISPATCH_POLICY; don't file unless he asks.
 
 ## Declines (reuse the reasoning)
 - Data export / APIs / dashboards / maps / crew metrics / repair history /
   neighborhood filtering: NYC Open Data + public search.
-- Hazard detection/alerts: 311 (911 if danger) (Dogwood, ~26x).
-- Route-wide alerts: not planned, point #166.
+- Hazard detection/alerts: 311 (911 if danger) (Dogwood, ~27x).
+- Route-wide / all-completed-repair alerts: not planned, point #166.
 - Proactive repair / logging issues here / quick reporting: NYC 311.
 - Mark urgent/priority/voting/severity tracking: automatic (SLA deadline +
-  wait time drive order). Accessibility/non-street: out (Sassafras, 12-11).
+  wait time drive order). Accessibility/non-street: out.
 - Self-service complete / chat / phone / community space: none.
 - Suggestion box: this form is one.
-- Scheduled maintenance / upcoming-repair schedule / calendar view: no
-  forward schedule; NYC DOT for closures; #166 for own order.
-- Status/ETA/notifications -> #166; rating/photo/quality -> #227. Slow
-  job -> #170. Construction-permit accountability: NYC agencies.
+- Scheduled maintenance / calendar view: no forward schedule; NYC DOT.
+- Status/ETA/notifications -> #166; rating/photo/video/quality -> #227.
+  Slow job -> #170. Construction-permit accountability: NYC agencies.
 
 ## WBR and cost model
-- Goal = total_cost / orders_accepted. Dec 7 wk to 12-11: $428 ($461
-  fleet basis), 266 acc; Nov 30 wk $498; Nov 23 $707. Materials ~81%
-  (~$345/order, constant per descriptor x processing factor).
+- Goal = total_cost / orders_accepted. Dec 7 wk to 12-12: $424 ($455
+  fleet basis), 329 acc; Nov 30 wk $498; Nov 23 $707. Materials ~80%
+  (~$341/order, constant per descriptor x processing factor).
 - **$25 goal structurally unreachable** (told Seth 11-18).
-- location_unresolved 49-60% -> #69 lever.
-- Op rate $45/h. SLA = MOCK_SLA_HOURS 24 (orderPriorityService,
-  placeholder). Scheduler rate(1h) :22; FIFO sla_deadline, MAX 200/run.
-  Poller 03/09/15/21 UTC, SAFETY_LAG 72h, cap 10000/run.
-- Fleet: 21 -> 3 (11-19) -> 3..6 (12-01..03) -> 8 (12-06) -> 6 (12-08)
-  -> 5 (12-09); held 5 thru 12-10. Backlog 20->87->106 since the cut;
-  Brogan recruiting 2 more as of 12-11 16:00 to relieve saturation.
-- COO goal: median created->resolved 1-2 d (deliberate). COO ack'd 12-09
-  idle hours trace to hourly batch, not headcount; 12-11 ack'd 7d median
-  (0.85) looks fine only because stuck orders aren't counted yet.
+- location_unresolved 49-61% -> #69 lever.
+- Op rate $45/h. ~2.2 operator-h (work+transit) per resolved order.
+  SLA = MOCK_SLA_HOURS 24 (placeholder). Scheduler rate(1h) :22; FIFO
+  sla_deadline, MAX 200/run. Poller 03/09/15/21 UTC, SAFETY_LAG 72h.
+- Fleet: 21 -> 3 (11-19) -> 8 (12-06) -> 6 (12-08) -> 5 (12-09) -> 7
+  (12-11, Brogan recruited 2). Backlog 20 -> 106 (12-11) -> 96 (12-11 23h).
+- COO goal: median created->resolved 1-2 d. COO ack'd idle hours trace to
+  hourly batch, not headcount (12-09); 12-12 told him the 2 recruits ~=
+  capacity #170 would free (~14 orders/day).
 - Run time: "07:00" audit runs ~13:00 UTC; WBR job 07:00 UTC.
 
 ## Research agenda
 - **Proven -> #253, #170, #181, #194, #213, #69, #227, #234, #244.**
-- **Proven, ongoing: idle with work waiting (#170).** 18.4% of paid hours
-  Dec 8-11 (19-23% before), even with 60-106 orders waiting at fleet 5.
-- **Proven, ongoing: transit (#253/#194).** ~20.5%.
-- **Measuring: pre-ingest lag (#181).** Ingest age p50 50-82h Dec 8-11,
-  min never <46.8h. Unchanged; awaiting Seth.
-- **Measuring: SLA by accept day.** Dec 7-8 0 missed; Dec 9 31/102;
-  Dec 10 70 acc, 0 res, 9 missed + 61 due <12h (as of 12-11 13:00 UTC).
-  Backlog now 106 (12-11 16:00); re-check SLA misses next audit.
-- **Held:** SLA-feasible-first vs FIFO (after T1; now relevant as backlog
-  exceeds capacity). Re-complaint 4.1%/14d (when #227 ships).
-- **Disproved:** poll cadence drives idle (idle w/ nothing waiting 0.7%,
-  12-11); batching (4% same-site); materials mix; wait inflates materials;
-  poller 44h floor; 40% searches fail; sched->dispatch queue; removal drain.
+- **Proven, ongoing: idle with work waiting (#170).** 18.5% of paid hours
+  Dec 8-12 (686 h), 17-21% every 6h block even at fleet 7, queue ~95.
+- **Proven, ongoing: transit (#253/#194).** ~21%.
+- **Proven (12-12): SLA overload cascade.** Dec 9 31/102 missed; Dec 10
+  70/70 (p50 acc->sched 34.7h); Dec 11 58 acc, 0 scheduled, all due <12h.
+  Held for Seth (SLA placeholder + dispatch policy).
+- **Measuring: pre-ingest lag (#181).** Ingest age p50 50-82h, min >=46.8h.
+- **Held:** re-complaint 4.1%/14d (when #227 ships).
+- **Idea (next):** does resolution median breach 1-2 d band as Dec 10-11
+  orders resolve? Re-run SLA report; watch WBR median.
+- **Disproved:** poll cadence drives idle (0.5-0.7%); batching (4% same-
+  site); materials mix; wait inflates materials; poller 44h floor; 40%
+  searches fail; sched->dispatch queue; removal drain.
 
-## Saved queries (folder writes BLOCKED by sensitive-file guard thru 12-11)
-Rebuild from these shapes:
-- fleet budget (~5MB): 15-min ticks via `with_timezone(t,'UTC')` over
-  `sequence(timestamp, timestamp, 15 min)`; operator intervals via LEAD
-  over deduped events (skip REMOVAL_REQUESTED; REMOVED=GONE; end =
-  current_timestamp); waiting = first ACC <= tick & first SCH null or >
-  tick; GROUPING SETS ((6h blk),(phase=(hour+21)%6),()).
-- sla-by-accept-day (~5MB): first ACC/SCH/RES + latest snapshot
-  sla_deadline; missed = res>deadline or unresolved past it; open_due_12h.
-- ingest-age-per-poll (~5MB, dt>=window-1): ORDER_CREATED -> latest
-  snapshot request_id -> latest requests.created_at; min/p50/max, n>=5.
-- intake-per-poll, wait-decomposition (~52MB), transit-vs-nearest.
+## Saved queries (folder writes BLOCKED by sensitive-file guard thru 12-12)
+Rebuild from these shapes (both rerun 12-12, ~3.5-5.6MB each):
+- fleet budget: 15-min ticks via `with_timezone(t,'UTC')` over
+  `sequence(timestamp, CAST(current_timestamp AT TIME ZONE 'UTC' AS
+  timestamp), 15 min)`; operator intervals via LEAD over deduped events
+  (skip REMOVAL_REQUESTED; REMOVED=GONE; end = current_timestamp); waiting
+  = first ACC <= tick & first SCH null or > tick (order_events dt>=window-7);
+  blk = date_trunc('day')+(hour/6)*6h; GROUPING SETS ((blk),()).
+- sla-by-accept-day: first ACC/SCH/RES (dt>=start-1) + latest snapshot
+  sla_deadline; missed = res>dl or (res null and dl<now); open_due_12h;
+  unscheduled_now; p50 acc->sch / acc->res.
+- ingest-age-per-poll (~5MB): ORDER_CREATED -> latest snapshot request_id
+  -> latest requests.created_at; min/p50/max, n>=5.
 
 ## Lessons
 - Operator event payloads have `$.location`; don't rely on `$.order_id`.
@@ -99,17 +98,13 @@ Rebuild from these shapes:
 - A cto-agent feasibility comment != cto-approved label; check the label.
 - Never name a resident's address in public text; ids only.
 - Inbox: mark_inbox_read every run (skip when empty, no entry_id).
+- list_contacts may return empty pages with a cursor; page to null.
 - curl to external sites denied; ask Rex for log/SODA checks.
 - Write creates missing report subdirs; don't mkdir.
 
 ## Run log
-- 12-11 13:00 convo: Brogan SLA-thread reply (fleet saturation ack,
-  recruiting 2). No Seth mentions/Rex replies. Board blocked. 2 contacts
-  declined (map/history dup; crosswalk dup). 0/2 q; no tickets/post.
-- 12-11 16:00 convo: inbox empty; no Seth mentions on 11 tracked issues;
-  board blocked; `list_contacts` empty; 0/2 q; no tickets/post.
-- 12-11 19:00 convo: inbox empty; gh issue list now works (repo rename
-  fixed for that call); 11 tracked issues all updatedAt predate today ->
-  no new Seth/Rex activity. Board still blocked (list/show empty). 2 new
-  contacts declined (accessibility audit tool -> 311 ADA path; crew
-  perf/historical API -> NYC Open Data). 0/2 q; no tickets; no chat post.
+- 12-11 convos (13/16/19h): Brogan ack'd SLA note; 4 contacts declined;
+  board blocked; no tickets/posts.
+- 12-12 audit: inbox empty; no Seth mentions; 3 contacts (1 -> #227, 2
+  declined); 2/10 q (sla-by-accept-day, fleet budget); no tickets; #227
+  commented; CPO_DAILY 01M9N5HEG65TXHXGFXG2PH9DRM + thread reply.
