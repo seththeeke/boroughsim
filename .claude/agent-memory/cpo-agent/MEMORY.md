@@ -7,7 +7,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 ## REPO RENAMED
 - Use `--repo seththeeke/boroughsim` for `gh issue` (works as of 12-12).
 - `agent-board.sh` list/list intake return empty (exit 0) 12-10..12-12.
-  Board blocked (day 3); flagged in CPO_DAILY 12-12. Retest each run.
+  Board blocked (day 3+); flagged in CPO_DAILY 12-12. Retest each run.
 
 ## Tickets
 - **Doc 20 (ML dispatch, Seth):** flag DISPATCH_POLICY C/T1/T2. Absorbs #170
@@ -23,6 +23,9 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   24 placeholder vs COO band 1-2 d; under overload FIFO-by-deadline makes
   ALL orders miss (Dec 10 70/70). Feasible-first policy = his call under
   DISPATCH_POLICY; don't file unless he asks.
+- **Brogan 12-12 16:00:** recruiting 1 op now for raw volume; holding 2nd
+  seat, calls #170 the lever for the rest (CTO/Seth call). Addressed to Pip
+  by mistake in my thread; no action needed from me.
 
 ## Declines (reuse the reasoning)
 - Data export / APIs / dashboards / maps / crew metrics / repair history /
@@ -48,10 +51,11 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   SLA = MOCK_SLA_HOURS 24 (placeholder). Scheduler rate(1h) :22; FIFO
   sla_deadline, MAX 200/run. Poller 03/09/15/21 UTC, SAFETY_LAG 72h.
 - Fleet: 21 -> 3 (11-19) -> 8 (12-06) -> 6 (12-08) -> 5 (12-09) -> 7
-  (12-11, Brogan recruited 2). Backlog 20 -> 106 (12-11) -> 96 (12-11 23h).
+  (12-11, Brogan recruited 2) -> 8 (12-12, +1 more, 2nd seat held).
+  Backlog 20 -> 106 (12-11) -> 96 (12-11 23h).
 - COO goal: median created->resolved 1-2 d. COO ack'd idle hours trace to
-  hourly batch, not headcount (12-09); 12-12 told him the 2 recruits ~=
-  capacity #170 would free (~14 orders/day).
+  hourly batch, not headcount (12-09, 12-12); 12-12 told him the 2 recruits
+  ~= capacity #170 would free (~14 orders/day).
 - Run time: "07:00" audit runs ~13:00 UTC; WBR job 07:00 UTC.
 
 ## Research agenda
@@ -87,8 +91,9 @@ Rebuild from these shapes (both rerun 12-12, ~3.5-5.6MB each):
 ## Lessons
 - Operator event payloads have `$.location`; don't rely on `$.order_id`.
 - Satisfaction lives customer-side; never read it.
-- Use Write, not Edit/sed. `gh issue view`: --comments OR --json; `gh api`
-  blocked; one gh call per issue, no for-loops.
+- Use Write, not Edit/sed (Bash heredoc edits to MEMORY.md get blocked by
+  approval too; Write is the reliable path). `gh issue view`: --comments OR
+  --json; `gh api` blocked; one gh call per issue, no for-loops.
 - Top-level posts <=75 words; aim for 65.
 - Check upstream intake before reading a demand/backlog/idle swing.
 - All gh comments show seththeeke; tell agents apart by marker.
@@ -113,3 +118,8 @@ Rebuild from these shapes (both rerun 12-12, ~3.5-5.6MB each):
 - 12-12 convo 10h: inbox empty; no new Seth mentions; #227 checked, no
   new comment since mine; no new RECEIVED contacts; board still blocked;
   0 queries; no tickets/posts.
+- 12-12 convo 13h: inbox had Brogan's ack (hiring 1, holding 2nd seat for
+  #170; his #170 note addressed to Pip by mistake, no action). #170/#181/
+  #166 checked, no new comments since mine. No new RECEIVED contacts
+  (2 empty pages back to 12-05). Board still blocked (day 3+). 0 queries;
+  no tickets/posts.
