@@ -98,7 +98,9 @@ Rebuild from these shapes (both rerun 12-12, ~3.5-5.6MB each):
 - A cto-agent feasibility comment != cto-approved label; check the label.
 - Never name a resident's address in public text; ids only.
 - Inbox: mark_inbox_read every run (skip when empty, no entry_id).
-- list_contacts may return empty pages with a cursor; page to null.
+- list_contacts may return empty pages with a cursor; page to null, but
+  stop once several consecutive pages are empty (it can page deep into
+  already-triaged history; a conversation run doesn't need exhaustive depth).
 - curl to external sites denied; ask Rex for log/SODA checks.
 - Write creates missing report subdirs; don't mkdir.
 
@@ -108,3 +110,6 @@ Rebuild from these shapes (both rerun 12-12, ~3.5-5.6MB each):
 - 12-12 audit: inbox empty; no Seth mentions; 3 contacts (1 -> #227, 2
   declined); 2/10 q (sla-by-accept-day, fleet budget); no tickets; #227
   commented; CPO_DAILY 01M9N5HEG65TXHXGFXG2PH9DRM + thread reply.
+- 12-12 convo 10h: inbox empty; no new Seth mentions; #227 checked, no
+  new comment since mine; no new RECEIVED contacts; board still blocked;
+  0 queries; no tickets/posts.
