@@ -2,7 +2,8 @@ import type { ReactElement } from "react";
 import { MonitoringTile, type MonitoringTileAccent } from "../MonitoringTile";
 import { CapacityIcon, FeatureFlagIcon, SqlConsoleIcon } from "../monitoring/MonitoringTileIcons";
 import { useAuth } from "../../hooks/useAuth";
-import { PAGE_CONTENT_CLASSES } from "../pageLayout";
+import { PageBackdrop } from "../PageBackdrop";
+import { ADMIN_AURORA_BLOBS, PAGE_CONTENT_CLASSES } from "../pageLayout";
 import { ADMIN_CAPACITY_PATH, ADMIN_FEATURE_FLAGS_PATH, ADMIN_WAREHOUSE_PATH } from "../../routes/pagePaths";
 
 interface AdminTileConfig {
@@ -48,14 +49,7 @@ export function AdminPage(): ReactElement {
 
   return (
     <main className="relative min-h-full overflow-hidden bg-surface">
-      <div aria-hidden="true" className="theme-aurora pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="animate-aurora-1 absolute -top-32 -left-32 h-[32rem] w-[32rem] rounded-full bg-emerald-600/30 blur-3xl" />
-        <div className="animate-aurora-2 absolute top-1/3 -right-24 h-[28rem] w-[28rem] rounded-full bg-cyan-600/30 blur-3xl" />
-      </div>
-      <div
-        aria-hidden="true"
-        className="bg-grid-glow pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_65%_55%_at_50%_0%,black,transparent)]"
-      />
+      <PageBackdrop blobs={ADMIN_AURORA_BLOBS} glow="TALL" />
 
       <div className={PAGE_CONTENT_CLASSES}>
         <div className="flex items-center justify-between">

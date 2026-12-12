@@ -16,7 +16,8 @@ describe("page content width", () => {
 
   it.each(CONTENT_PAGES)("%s uses the shared wrapper, not its own max-width column", (file) => {
     const source = readFileSync(join(PAGES_DIR, file), "utf8");
-    expect(source).toContain("PAGE_CONTENT_CLASSES");
+    /* PageFrame applies PAGE_CONTENT_CLASSES itself, so a page on it gets the wrapper too. */
+    expect(source).toMatch(/PAGE_CONTENT_CLASSES|<PageFrame\b/);
     expect(source).not.toMatch(/mx-auto max-w-/);
   });
 });

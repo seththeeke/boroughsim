@@ -10,6 +10,7 @@ import {
   PipelineIcon,
   PublicApiIcon,
 } from "../monitoring/MonitoringTileIcons";
+import { PageBackdrop } from "../PageBackdrop";
 import { PAGE_CONTENT_CLASSES } from "../pageLayout";
 import {
   DATA_PATH,
@@ -93,14 +94,13 @@ const MONITORING_TILES: MonitoringTileConfig[] = [
 export function MonitoringPage(): ReactElement {
   return (
     <main className="relative min-h-full overflow-hidden bg-surface">
-      <div aria-hidden="true" className="theme-aurora pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="animate-aurora-1 absolute -top-32 -left-32 h-[32rem] w-[32rem] rounded-full bg-blue-600/30 blur-3xl" />
-        <div className="animate-aurora-2 absolute top-1/3 -right-24 h-[28rem] w-[28rem] rounded-full bg-violet-600/30 blur-3xl" />
-        <div className="animate-aurora-3 absolute bottom-0 left-1/4 h-[24rem] w-[24rem] rounded-full bg-cyan-500/20 blur-3xl" />
-      </div>
-      <div
-        aria-hidden="true"
-        className="bg-grid-glow pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_65%_55%_at_50%_0%,black,transparent)]"
+      <PageBackdrop
+        blobs={[
+          "animate-aurora-1 -top-32 -left-32 h-[32rem] w-[32rem] bg-blue-600/30",
+          "animate-aurora-2 top-1/3 -right-24 h-[28rem] w-[28rem] bg-violet-600/30",
+          "animate-aurora-3 bottom-0 left-1/4 h-[24rem] w-[24rem] bg-cyan-500/20",
+        ]}
+        glow="TALL"
       />
 
       <div className={PAGE_CONTENT_CLASSES}>
