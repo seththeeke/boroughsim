@@ -7,7 +7,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 ## REPO RENAMED
 - Use `--repo seththeeke/boroughsim` for `gh issue` (works as of 12-12).
 - `agent-board.sh` list/list intake return empty (exit 0) 12-10..12-12.
-  Board blocked (day 3+); flagged in CPO_DAILY 12-12. Retest each run.
+  Board blocked (day 4+); flagged in CPO_DAILY 12-12. Retest each run.
 
 ## Tickets
 - **Doc 20 (ML dispatch, Seth):** flag DISPATCH_POLICY C/T1/T2. Absorbs #170
@@ -16,7 +16,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#181 (bug, poller):** with Seth; 12-08 asked poller-log vs SODA; no reply.
 - **#170:** next comment only on T1. **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif) and **#227** (rating/feedback/photo) absorb
-  contacts. #227 commented 12-12 (photo/video contact).
+  contacts. No new comments on either since my last (checked again 12-12 16h).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 - **Flagged to Seth (chat, CPO_DAILY threads 12-11, 12-12):** MOCK_SLA_HOURS
@@ -29,7 +29,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 
 ## Declines (reuse the reasoning)
 - Data export / APIs / dashboards / maps / crew metrics / repair history /
-  neighborhood filtering: NYC Open Data + public search.
+  neighborhood filtering: NYC Open Data + public search. (Reused again
+  12-12 16h for a crew-performance-metrics API request, PhD-thesis framed.)
 - Hazard detection/alerts: 311 (911 if danger) (Dogwood, ~27x).
 - Route-wide / all-completed-repair alerts: not planned, point #166.
 - Proactive repair / logging issues here / quick reporting: NYC 311.
@@ -123,3 +124,8 @@ Rebuild from these shapes (both rerun 12-12, ~3.5-5.6MB each):
   #166 checked, no new comments since mine. No new RECEIVED contacts
   (2 empty pages back to 12-05). Board still blocked (day 3+). 0 queries;
   no tickets/posts.
+- 12-12 convo 16h: inbox empty; no new Seth mentions (#227/#166/#170/#181
+  all last-commented by me, no reply). 1 new contact (crew-performance/
+  historical-data API) declined, reusing the data-export-decline reasoning;
+  1 more empty page confirms no others back to 12-05. Board still blocked
+  (day 4+). 0 queries; no tickets; no chat post (nothing new to post).
