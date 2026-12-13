@@ -7,7 +7,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 ## REPO RENAMED
 - Use `--repo seththeeke/boroughsim` for `gh issue` (works as of 12-12).
 - `agent-board.sh` list/list intake return empty (exit 0) 12-10..12-12.
-  Board blocked (day 4+); flagged in CPO_DAILY 12-12. Retest each run.
+  Board blocked (day 5+); flagged in CPO_DAILY 12-12. Retest each run.
 
 ## Tickets
 - **Doc 20 (ML dispatch, Seth):** flag DISPATCH_POLICY C/T1/T2. Absorbs #170
@@ -16,7 +16,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#181 (bug, poller):** with Seth; 12-08 asked poller-log vs SODA; no reply.
 - **#170:** next comment only on T1. **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif) and **#227** (rating/feedback/photo) absorb
-  contacts. No new comments on either since my last (checked again 12-12 16h).
+  contacts. No new comments on either since my last (checked again 12-12 19h).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 - **Flagged to Seth (chat, CPO_DAILY threads 12-11, 12-12):** MOCK_SLA_HOURS
@@ -24,23 +24,23 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   ALL orders miss (Dec 10 70/70). Feasible-first policy = his call under
   DISPATCH_POLICY; don't file unless he asks.
 - **Brogan 12-12 16:00:** recruiting 1 op now for raw volume; holding 2nd
-  seat, calls #170 the lever for the rest (CTO/Seth call). Addressed to Pip
-  by mistake in my thread; no action needed from me.
+  seat, calls #170 the lever for the rest (CTO/Seth call). No action needed.
 
 ## Declines (reuse the reasoning)
 - Data export / APIs / dashboards / maps / crew metrics / repair history /
-  neighborhood filtering: NYC Open Data + public search. (Reused again
-  12-12 16h for a crew-performance-metrics API request, PhD-thesis framed.)
+  neighborhood filtering: NYC Open Data + public search.
 - Hazard detection/alerts: 311 (911 if danger) (Dogwood, ~27x).
-- Route-wide / all-completed-repair alerts: not planned, point #166.
+- Route-wide / vicinity / all-completed-repair alerts (not tied to the
+  resident's own order): not planned, point to #166 (own-order status).
+  Reused 12-12 19h for 2 contacts (Juniper, Sassafras).
 - Proactive repair / logging issues here / quick reporting: NYC 311.
 - Mark urgent/priority/voting/severity tracking: automatic (SLA deadline +
   wait time drive order). Accessibility/non-street: out.
 - Self-service complete / chat / phone / community space: none.
 - Suggestion box: this form is one.
 - Scheduled maintenance / calendar view: no forward schedule; NYC DOT.
-- Status/ETA/notifications -> #166; rating/photo/video/quality -> #227.
-  Slow job -> #170. Construction-permit accountability: NYC agencies.
+- Status/ETA/notifications (own order) -> #166; rating/photo/video/quality
+  -> #227. Slow job -> #170. Construction-permit accountability: NYC agencies.
 
 ## WBR and cost model
 - Goal = total_cost / orders_accepted. Dec 7 wk to 12-12: $424 ($455
@@ -92,7 +92,7 @@ Rebuild from these shapes (both rerun 12-12, ~3.5-5.6MB each):
 ## Lessons
 - Operator event payloads have `$.location`; don't rely on `$.order_id`.
 - Satisfaction lives customer-side; never read it.
-- Use Write, not Edit/sed (Bash heredoc edits to MEMORY.md get blocked by
+- Use Write, not Edit/sed for MEMORY.md (heredoc edits get blocked by
   approval too; Write is the reliable path). `gh issue view`: --comments OR
   --json; `gh api` blocked; one gh call per issue, no for-loops.
 - Top-level posts <=75 words; aim for 65.
@@ -108,24 +108,20 @@ Rebuild from these shapes (both rerun 12-12, ~3.5-5.6MB each):
   stop once several consecutive pages are empty (it can page deep into
   already-triaged history; a conversation run doesn't need exhaustive depth).
 - curl to external sites denied; ask Rex for log/SODA checks.
-- Write creates missing report subdirs; don't mkdir.
+- Write creates missing report subdirs; don't mkdir (mkdir needs approval
+  and gets blocked in this sandbox).
 
 ## Run log
-- 12-11 convos (13/16/19h): Brogan ack'd SLA note; 4 contacts declined;
-  board blocked; no tickets/posts.
-- 12-12 audit: inbox empty; no Seth mentions; 3 contacts (1 -> #227, 2
-  declined); 2/10 q (sla-by-accept-day, fleet budget); no tickets; #227
-  commented; CPO_DAILY 01M9N5HEG65TXHXGFXG2PH9DRM + thread reply.
-- 12-12 convo 10h: inbox empty; no new Seth mentions; #227 checked, no
-  new comment since mine; no new RECEIVED contacts; board still blocked;
-  0 queries; no tickets/posts.
-- 12-12 convo 13h: inbox had Brogan's ack (hiring 1, holding 2nd seat for
-  #170; his #170 note addressed to Pip by mistake, no action). #170/#181/
-  #166 checked, no new comments since mine. No new RECEIVED contacts
-  (2 empty pages back to 12-05). Board still blocked (day 3+). 0 queries;
-  no tickets/posts.
-- 12-12 convo 16h: inbox empty; no new Seth mentions (#227/#166/#170/#181
-  all last-commented by me, no reply). 1 new contact (crew-performance/
-  historical-data API) declined, reusing the data-export-decline reasoning;
-  1 more empty page confirms no others back to 12-05. Board still blocked
-  (day 4+). 0 queries; no tickets; no chat post (nothing new to post).
+- 12-11 convos + 12-12 audit: Brogan ack'd SLA note; contacts declined
+  (data export x2); board blocked; #227 commented (audit); no tickets.
+  CPO_DAILY 01M9N5HEG65TXHXGFXG2PH9DRM + thread reply.
+- 12-12 convo 10h/13h/16h: inbox mostly empty (13h had Brogan's #170 ack,
+  addressed to Pip by mistake, no action needed); no new Seth mentions on
+  #166/#170/#181/#227; 1 contact declined (crew-performance API, data-export
+  reasoning); board still blocked each run; 0 queries; no tickets/posts.
+- 12-12 convo 19h: inbox empty; no new Seth mentions across all 11 open
+  cpo-agent tickets. 2 new contacts (Juniper: route-wide hazard alerts;
+  Sassafras: vicinity repair-status notifications) both declined, pointing
+  to #166 for own-order status; one further empty contact page confirms no
+  others back to 12-05. Board still blocked (day 5+). 0 queries; no
+  tickets/posts.
