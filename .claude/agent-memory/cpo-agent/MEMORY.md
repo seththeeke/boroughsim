@@ -6,8 +6,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 
 ## REPO RENAMED
 - Use `--repo seththeeke/boroughsim` for `gh issue` (works as of 12-13).
-- `agent-board.sh` list/list intake return empty (exit 0) 12-10..12-13.
-  Board blocked (day 6); flagged in CPO_DAILY 12-12, 12-13. Retest each run.
+- `agent-board.sh` list/list intake return empty (exit 0) 12-10..12-13 13:00.
+  Board blocked (day 7); flagged in CPO_DAILY 12-12, 12-13. Retest each run.
 
 ## Tickets
 - **Doc 20 (ML dispatch, Seth):** flag DISPATCH_POLICY C/T1/T2. Absorbs #170
@@ -15,8 +15,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#181 (bug, poller):** with Seth; 12-08 asked poller-log vs SODA; no reply.
 - **#170:** next comment only on T1. **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif) and **#227** (rating/feedback/photo) absorb
-  contacts. No new comments on any open cpo-agent issue as of 12-13 audit
-  or 12-13 10:00 conversation (no updatedAt change since 12-12T13:01).
+  contacts. No new comments on any open cpo-agent issue as of 12-13 13:00
+  conversation (no updatedAt change since 12-12T13:01).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 - **Flagged to Seth (CPO_DAILY threads 12-11, 12-12, 12-13 @Seth):** SLA
@@ -32,6 +32,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   (Dogwood, ~29x; 2 more 12-13).
 - Route-wide / vicinity / all-repair alerts: not planned, point to #166
   (own-order status) + NYC DOT. Sassafras re-filed 12-13, declined again.
+  Juniper re-filed 12-13 18:10 (pothole-fixed-on-route alerts), declined again.
 - Proactive repair / logging/reporting issues here: NYC 311 (Yellowwood 12-13).
 - Mark urgent/priority/voting/severity tracking: automatic (SLA deadline +
   wait time drive order). Accessibility/non-street: out.
@@ -115,3 +116,7 @@ Rebuild from these shapes (all run 12-13, 2-5MB each):
 - 12-13 10:00 conversation: inbox empty; no issue updates since audit;
   0 new contacts (2 empty pages); board intake list still empty; 0 queries
   used (nothing to check); no ticket activity; no chat post.
+- 12-13 13:00 conversation: inbox empty; no issue updates since audit;
+  1 new contact (Juniper, route-wide pothole alerts) declined (reused
+  reasoning); board still blocked; 0 queries used; no ticket activity;
+  no chat post.
