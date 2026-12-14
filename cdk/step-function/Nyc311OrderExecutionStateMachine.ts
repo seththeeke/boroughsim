@@ -129,7 +129,11 @@ export class Nyc311OrderExecutionStateMachine extends Construct {
       definitionBody: sfn.DefinitionBody.fromChainable(definition),
       /* One Order's full transit + processing wait, plus headroom — real time at scale 1 (Prod) can be hours. */
       timeout: Duration.hours(12),
-      logs: { destination: logGroup, level: sfn.LogLevel.ALL },
+      /* ERROR, not ALL — vended-log cost of every happy-path state transition
+       * (~90 executions/day/env, 0 failures sampled) outweighed its debugging
+       * value; failures still log fully, and native execution history covers
+       * the rest (issue #308). */
+      logs: { destination: logGroup, level: sfn.LogLevel.ERROR },
     });
   }
 }

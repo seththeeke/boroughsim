@@ -93,14 +93,14 @@ describe("Nyc311OrderExecutionStateMachine", () => {
     expect(definition).toContain('"error.$":"$.executionError.Error"');
   });
 
-  it("sends state machine logs to a per-environment log group with ALL level", () => {
+  it("sends state machine logs to a per-environment log group at ERROR level (cost #308: ALL was billing ~$9-10/mo in vended-log bytes for the happy path)", () => {
     const { template } = synthesize("TEST");
 
     template.hasResourceProperties("AWS::Logs::LogGroup", {
       LogGroupName: "/aws/vendedlogs/states/Nyc311OrderExecution-Test",
     });
     template.hasResourceProperties("AWS::StepFunctions::StateMachine", {
-      LoggingConfiguration: Match.objectLike({ Level: "ALL" }),
+      LoggingConfiguration: Match.objectLike({ Level: "ERROR" }),
     });
   });
 });
