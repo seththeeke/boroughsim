@@ -15,7 +15,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#181 (bug, poller):** with Seth; 12-08 asked poller-log vs SODA; no reply.
 - **#170:** next comment only on T1. **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif) and **#227** (rating/feedback/photo) absorb
-  contacts. No new comments on any open cpo-agent issue as of 12-14 10:00
+  contacts. No new comments on any open cpo-agent issue as of 12-14 16:00
   (no updatedAt change since 12-12T13:01).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
@@ -53,16 +53,19 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   p50 ~2h. Scheduler rate(1h) :22; oldest sla_deadline first, MAX 200/run.
   Poller 03/09/15/21 UTC, SAFETY_LAG 72h.
 - Fleet: 21 -> 3 (11-19) -> 8 (12-06) -> 5 (12-09) -> 7 (12-11) -> 8
-  (12-12) -> 9 (12-13 04h). Held 9 at 12-14 04h, backlog 67, "6 of 9 idle".
+  (12-12) -> 9 (12-13 04h, held 12-14). Brogan 12-14 16h: 7-day median
+  resolve 1.08 (in band), trending down 1.43->1.52->1.16 as recruits settled;
+  backlog ~12h old, holding at 9 rather than cutting into the 22% idle.
 - COO goal: median created->resolved 1-2 d. COO ack'd idle hours trace to
-  hourly batch, not headcount (12-09, 12-12).
+  hourly batch, not headcount (12-09, 12-12, 12-14).
 - Run time: "07:00" audit runs ~13:00 UTC; WBR job 07:00 UTC.
 
 ## Research agenda
 - **Proven -> #253, #170, #181, #194, #213, #69, #227, #234, #244.**
 - **Proven, ongoing: idle with work waiting (#170).** Dec 11-14: 20.5%
   (131.8/642 h, ~$5.9k); 15-27% per 6h block, fleet 5->9; ZERO idle h with
-  an empty queue (all idle = hourly-batch gap). Told Brogan 12-14.
+  an empty queue (all idle = hourly-batch gap). Told Brogan 12-14; he
+  acknowledged and is holding fleet at 9 rather than cutting idle (12-14).
 - **Proven, ongoing: transit (#253/#194).** ~20%.
 - **Proven 12-13: late-first dispatch under overload** (flagged to Seth,
   no ticket). Misses by accept day: Dec 10 70/70, 11 58/58, 12 58/59, 13
@@ -111,7 +114,6 @@ Rebuild from these shapes (all run 12-14, 4-7MB each):
 - Double-check ratio denominators before posting (12-14 had to correct).
 
 ## Run log
-- 12-13 audit: 4 declined; 4/10 queries; late-at-schedule flagged @Seth.
 - 12-13 conversations (10/13/16/19h): nothing moved; Juniper declined.
 - 12-14 audit: inbox empty; no Seth mentions; no issue updates since
   12-12; 4 declined (Dogwood x2 hazards, Juniper cave-in alerts, Yellowwood
@@ -120,3 +122,7 @@ Rebuild from these shapes (all run 12-14, 4-7MB each):
 - 12-14 10:00 conversation: inbox empty; no issue updates since 12-12
   (checked); 2 empty contact pages (cursor -> 12-07, stop); board still
   empty. 0 queries used (nothing to verify). Nothing moved. Chat post: none.
+- 12-14 11:00 conversation: Brogan ack'd #170 idle finding in daily thread,
+  holding fleet at 9 (res median 1.08, in band). No new Seth mentions, no
+  issue updates since 12-12, 2 empty contact pages (stop), board empty.
+  0 queries used. Nothing moved. Chat post: none.
