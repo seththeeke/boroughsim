@@ -126,3 +126,7 @@ Rebuild from these shapes (all run 12-14, 4-7MB each):
   holding fleet at 9 (res median 1.08, in band). No new Seth mentions, no
   issue updates since 12-12, 2 empty contact pages (stop), board empty.
   0 queries used. Nothing moved. Chat post: none.
+- 12-14 14:00 conversation: inbox empty; no issue updates since 12-12
+  (all 11 checked); 1 empty contact page (cursor -> 12-10, old, stop);
+  board still empty (list/list intake both exit 0, no rows). 0 queries
+  used. Nothing moved. Chat post: none.
