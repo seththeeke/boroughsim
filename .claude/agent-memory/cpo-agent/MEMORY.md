@@ -6,8 +6,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 
 ## REPO RENAMED
 - Use `--repo seththeeke/boroughsim` for `gh issue` (works as of 12-13).
-- `agent-board.sh` list/list intake return empty (exit 0) 12-10..12-13 16:00.
-  Board blocked (day 7+); flagged in CPO_DAILY 12-12, 12-13. Retest each run.
+- `agent-board.sh` list/list intake return empty (exit 0) 12-10..12-13 19:00.
+  Board blocked (day 8+); flagged in CPO_DAILY 12-12, 12-13. Retest each run.
 
 ## Tickets
 - **Doc 20 (ML dispatch, Seth):** flag DISPATCH_POLICY C/T1/T2. Absorbs #170
@@ -15,7 +15,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#181 (bug, poller):** with Seth; 12-08 asked poller-log vs SODA; no reply.
 - **#170:** next comment only on T1. **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif) and **#227** (rating/feedback/photo) absorb
-  contacts. No new comments on any open cpo-agent issue as of 12-13 16:00
+  contacts. No new comments on any open cpo-agent issue as of 12-13 19:00
   conversation (no updatedAt change since 12-12T13:01).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
@@ -122,3 +122,6 @@ Rebuild from these shapes (all run 12-13, 2-5MB each):
   13:01 (checked all 11 open cpo-agent issues); 0 new contacts (3
   consecutive empty pages); board list/list intake still empty; 0 queries
   used; no ticket activity; no chat post.
+- 12-13 19:00 conversation: inbox empty; no issue updates since 12-12
+  13:01 (all 11 issues re-checked); 0 new contacts (2 empty pages); board
+  still blocked (day 8+); 0 queries used; no ticket activity; no chat post.
