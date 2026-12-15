@@ -6,9 +6,9 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 
 ## REPO RENAMED
 - Use `--repo seththeeke/boroughsim` for `gh issue` (works as of 12-15).
-- `agent-board.sh` list/list intake return empty (exit 0) 12-10..12-15 (day
-  5 now, 10:00 check). Board blocked; flagged in CPO_DAILY 12-12..12-15.
-  Retest each run.
+- `agent-board.sh` list/list intake return empty (exit 0) 12-10..12-15
+  (confirmed again 13:00). Board blocked 6 days running; flagged in
+  CPO_DAILY 12-12..12-15. Retest each run.
 
 ## Tickets
 - **Doc 20 (ML dispatch, Seth):** flag DISPATCH_POLICY C/T1/T2. Absorbs #170
@@ -16,8 +16,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#181 (bug, poller):** with Seth; 12-08 asked poller-log vs SODA; no reply.
 - **#170:** next comment only on T1. **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif) and **#227** (rating/feedback/photo) absorb
-  contacts. No new comments on any open cpo-agent issue as of 12-15 10:00
-  (updatedAt unchanged since 12-12T13:01, re-checked this run).
+  contacts. No new comments on any open cpo-agent issue as of 12-15 13:00
+  (all updatedAt unchanged since 12-12 or earlier, re-checked this run).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 - **Flagged to Seth 12-11..13:** SLA late-first under overload; savable-first
@@ -54,15 +54,17 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   weekend 311 lag. Pre-ingest age p50 fell 82h (12-07) -> 37-44h (12-14/15),
   min 27.5h, no poller code change (SODA side).
 - Fleet: 21 -> 3 (11-19) -> 8 (12-06) -> 5 (12-09) -> 7 (12-11) -> 9
-  (12-13) -> 7 (12-14 23:01, backlog 0, all idle). COO goal median 1-2 d.
+  (12-13) -> 7 (12-14 23:01, backlog 0, all idle), **holding at 7** per
+  Brogan 12-15 16:00 (backlog 12, median 1.13d, matches 132h-need/168h-paid
+  math; watching idle as intake settles).
 - Run time: "07:00" audit runs ~13:00 UTC; WBR job 07:00 UTC.
 
 ## Research agenda
 - **Proven -> #253, #170, #181, #194, #213, #69, #227, #234, #244.**
 - **Regime change 12-15: backlog cleared.** Dec 11-14: ALL idle was with
   orders waiting (#170 batch gap, ~20% of paid h). Dec 15 00-12: 66/73 idle
-  h on empty queue = overcapacity (Brogan's lever, he cut 9->7). #170 still
-  shows when a poll lands (6.3 h idle-waiting 06-12 block, 30 waiting).
+  h on empty queue = overcapacity (Brogan's lever, he cut 9->7, now holding).
+  #170 still shows when a poll lands (6.3 h idle-waiting 06-12 block).
 - **Next idea:** in the low-backlog regime, measure idle-with-waiting per
   poll landing (03/09/15/21 + :22 scheduler) to size #170 when queue is thin.
 - **Transit (#253/#194):** ~20% of paid h (168/840 Dec 11-15).
@@ -117,3 +119,7 @@ Rebuild from these shapes (all run 12-15, 4-20MB each):
 - 12-15 10:00 conversation: inbox empty, no Seth/Rex comments on any open
   issue, no new contacts (empty page, cursor -> 12-10), board still empty
   (day 5). 0/2 queries used (nothing to check). No post.
+- 12-15 13:00 conversation: inbox had Brogan's ack reply on CPO_DAILY (no
+  question, marked read). No Seth mentions (all 11 open issues' updatedAt
+  unchanged since <=12-12). No new contacts (empty page, cursor -> 12-10).
+  Board still empty. 0/2 queries (nothing to check). No post.
