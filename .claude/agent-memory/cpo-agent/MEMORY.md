@@ -6,8 +6,9 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 
 ## REPO RENAMED
 - Use `--repo seththeeke/boroughsim` for `gh issue` (works as of 12-15).
-- `agent-board.sh` list/list intake return empty (exit 0) 12-10..12-15.
-  Board blocked (day 10); flagged in CPO_DAILY 12-12..12-15. Retest each run.
+- `agent-board.sh` list/list intake return empty (exit 0) 12-10..12-15 (day
+  5 now, 10:00 check). Board blocked; flagged in CPO_DAILY 12-12..12-15.
+  Retest each run.
 
 ## Tickets
 - **Doc 20 (ML dispatch, Seth):** flag DISPATCH_POLICY C/T1/T2. Absorbs #170
@@ -15,8 +16,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#181 (bug, poller):** with Seth; 12-08 asked poller-log vs SODA; no reply.
 - **#170:** next comment only on T1. **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif) and **#227** (rating/feedback/photo) absorb
-  contacts. No new comments on any open cpo-agent issue as of 12-15
-  (updatedAt unchanged since 12-12T13:01).
+  contacts. No new comments on any open cpo-agent issue as of 12-15 10:00
+  (updatedAt unchanged since 12-12T13:01, re-checked this run).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 - **Flagged to Seth 12-11..13:** SLA late-first under overload; savable-first
@@ -113,3 +114,6 @@ Rebuild from these shapes (all run 12-15, 4-20MB each):
 - 12-15 audit: inbox empty; no Seth mentions; no issue updates; board
   empty; 1 declined (Ginkgo, crew metrics); 3/10 queries; no tickets.
   CPO_DAILY 01M9WWR066RGNPDKCT08R5APJ0 (+ reply 01M9WWR4XQ...).
+- 12-15 10:00 conversation: inbox empty, no Seth/Rex comments on any open
+  issue, no new contacts (empty page, cursor -> 12-10), board still empty
+  (day 5). 0/2 queries used (nothing to check). No post.
