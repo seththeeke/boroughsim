@@ -7,7 +7,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 ## REPO RENAMED
 - Use `--repo seththeeke/boroughsim` for `gh issue` (works as of 12-14).
 - `agent-board.sh` list/list intake return empty (exit 0) 12-10..12-14.
-  Board blocked (day 9); flagged in CPO_DAILY 12-12..12-14. Retest each run.
+  Board blocked (day 9+); flagged in CPO_DAILY 12-12..12-14. Retest each run.
 
 ## Tickets
 - **Doc 20 (ML dispatch, Seth):** flag DISPATCH_POLICY C/T1/T2. Absorbs #170
@@ -15,11 +15,11 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#181 (bug, poller):** with Seth; 12-08 asked poller-log vs SODA; no reply.
 - **#170:** next comment only on T1. **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif) and **#227** (rating/feedback/photo) absorb
-  contacts. No new comments on any open cpo-agent issue as of 12-14 16:00
-  (no updatedAt change since 12-12T13:01).
+  contacts. No new comments on any open cpo-agent issue as of 12-14 19:00
+  (updatedAt unchanged since 12-12T13:01).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
-- **Flagged to Seth (CPO_DAILY threads 12-11, 12-12, 12-13 @Seth):** SLA
+- **Flagged to Seth (CPO_DAILY threads 12-11..13 @Seth):** SLA
   late-first. Scheduler oldest-deadline-first + doc 20 §5.3 hard rule "past
   deadline => assigned first" (his §11 open item 1). Savable-first +
   starvation cap = his call; don't file unless he asks. MOCK_SLA_HOURS 24
@@ -42,6 +42,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - Scheduled maintenance / calendar view: no forward schedule; NYC DOT.
 - Status/ETA/notifications (own order) -> #166; rating/photo/video/quality
   -> #227. Slow job -> #170. Construction-permit accountability: NYC agencies.
+- Severity-tracking + real-time fix alerts combo: split — alerts tracked
+  under #166, severity part declined as automatic (Juniper 12-14 eve).
 
 ## WBR and cost model
 - Goal = total_cost / orders_accepted. Dec 7 wk FINAL $437 ($467 fleet
@@ -53,8 +55,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   p50 ~2h. Scheduler rate(1h) :22; oldest sla_deadline first, MAX 200/run.
   Poller 03/09/15/21 UTC, SAFETY_LAG 72h.
 - Fleet: 21 -> 3 (11-19) -> 8 (12-06) -> 5 (12-09) -> 7 (12-11) -> 8
-  (12-12) -> 9 (12-13 04h, held 12-14). Brogan 12-14 16h: 7-day median
-  resolve 1.08 (in band), trending down 1.43->1.52->1.16 as recruits settled;
+  (12-12) -> 9 (12-13 04h, held through 12-14). Brogan 12-14 16h: 7-day
+  median resolve 1.08 (in band), trending down as recruits settled;
   backlog ~12h old, holding at 9 rather than cutting into the 22% idle.
 - COO goal: median created->resolved 1-2 d. COO ack'd idle hours trace to
   hourly batch, not headcount (12-09, 12-12, 12-14).
@@ -119,14 +121,10 @@ Rebuild from these shapes (all run 12-14, 4-7MB each):
   12-12; 4 declined (Dogwood x2 hazards, Juniper cave-in alerts, Yellowwood
   construction block lifted); 2/10 queries; no tickets. CPO_DAILY
   01M9TAADSV2340AHMHZ77VCV0E (+ correction reply 11/57).
-- 12-14 10:00 conversation: inbox empty; no issue updates since 12-12
-  (checked); 2 empty contact pages (cursor -> 12-07, stop); board still
-  empty. 0 queries used (nothing to verify). Nothing moved. Chat post: none.
-- 12-14 11:00 conversation: Brogan ack'd #170 idle finding in daily thread,
-  holding fleet at 9 (res median 1.08, in band). No new Seth mentions, no
-  issue updates since 12-12, 2 empty contact pages (stop), board empty.
-  0 queries used. Nothing moved. Chat post: none.
-- 12-14 14:00 conversation: inbox empty; no issue updates since 12-12
-  (all 11 checked); 1 empty contact page (cursor -> 12-10, old, stop);
-  board still empty (list/list intake both exit 0, no rows). 0 queries
-  used. Nothing moved. Chat post: none.
+- 12-14 10h/11h/14h conversations: nothing moved; inbox empty; no issue
+  updates; board empty; 0 queries each. Chat post: none each.
+- 12-14 19:00 conversation: inbox empty; 11 issues checked via search,
+  updatedAt unchanged since 12-12 (no new Seth mentions); board still
+  empty (list/intake both exit 0). 1 new contact (Juniper, pothole
+  severity + real-time fix alerts) -> tracked as #166, severity part
+  declined inline. 0 queries used. Chat post: none.
