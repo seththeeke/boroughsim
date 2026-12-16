@@ -7,19 +7,20 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 ## REPO RENAMED
 - Use `--repo seththeeke/boroughsim` for `gh issue` (works as of 12-16).
 - `agent-board.sh` list/list intake return empty (exit 0) 12-10..12-16.
-  Board blocked 7 days; flagged in CPO_DAILY daily. Retest each run.
+  Board blocked 8 days; flagged in CPO_DAILY daily. Retest each run.
 
 ## Tickets
 - **Doc 20 (ML dispatch, Seth):** flag DISPATCH_POLICY C/T1/T2. Absorbs #170
   (T1), #194 + #253, #213 (0a). Leg 0b LIVE Prod from 11-28. Legs 1+ await Seth.
-- **#181 (bug, poller):** with Seth, no owner since 12-08. 12-16 comment:
+- **#181 (bug, poller):** with Seth, no owner since 12-08. 12-16 13:00 comment:
   6/8 slots empty since 12-14 09, SC 156->~50/day; asked Seth to route the
-  poller-log vs SODA check to Rex. Poller code unchanged since filing.
-- **#69 (Refined, both approvals, needs #202):** 12-16 refresh: 372/611
+  poller-log vs SODA check to Rex. No reply yet (checked 12-16 13:00 conv).
+- **#69 (Refined, both approvals, needs #202):** 12-16 13:00 refresh: 372/611
   (61%) SC rejects have lat/lng (Dec 8-16), ~+41 acc/day; idle room back.
+  No reply yet (checked 12-16 13:00 conv).
 - **#170:** next comment only on T1. **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif) and **#227** (rating/feedback/photo) absorb
-  contacts. No Rex/Seth comments on any open cpo-agent issue as of 12-16.
+  contacts. No Rex/Seth comments on any open cpo-agent issue as of 12-16 13:00.
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -37,8 +38,9 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - Self-service complete / chat / phone / community space: none.
 - Suggestion box: this form is one.
 - Scheduled maintenance / calendar view: no forward schedule; NYC DOT.
-- Status/ETA/notifications (own order) -> #166; rating/photo/video/quality
-  -> #227. Slow job -> #170. Combo requests: split (track part, decline part).
+- Status/ETA/notifications/live-progress-feed (own order) -> #166;
+  rating/photo/video/quality -> #227. Slow job -> #170. Combo requests:
+  split (track part, decline part).
 
 ## WBR and cost model
 - Goal = total_cost / orders_accepted. Dec 7 wk FINAL $437 ($467 fleet
@@ -54,8 +56,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   Empty/near-empty slots: 8/24 Dec 8-13 -> 6/8 Dec 14 09..Dec 16 09.
   Pre-ingest age p50 37-43h Dec 14-15, 64h Dec 16.
 - Fleet: 21 -> 3 (11-19) -> 8 (12-06) -> 5 (12-09) -> 7 (12-11) -> 9
-  (12-13) -> 7 (12-14) -> **5 (12-15 23:00, Brogan: all idle, backlog 0)**.
-- Run time: "07:00" audit runs ~13:00 UTC; WBR job 07:00 UTC.
+  (12-13) -> 7 (12-14) -> 5 (12-15 23:00, all idle, backlog 0) -> releasing
+  1 more (12-16 16:00, Brogan: median util 0.25/0.07, buffer vs #181 risk).
 
 ## Research agenda
 - **Proven -> #253, #170, #181, #194, #213, #69, #227, #234, #244.**
@@ -118,3 +120,7 @@ Rebuild from these shapes (all cheap, <120MB):
 - 12-16 10:00 conversation: inbox empty, no new ticket comments, no new
   contacts (cursor jumped to 12-11), board still empty. No queries, no
   post, no ticket changes.
+- 12-16 13:00 conversation: inbox had Brogan's reply (releasing 1 truck,
+  buffer vs #181 risk) - no action needed. #181/#69 still awaiting
+  Seth/Rex reply. 1 new contact (Sassafras, live progress feed) tracked
+  as #166, no new ticket. Board still empty. 0/2 queries used.
