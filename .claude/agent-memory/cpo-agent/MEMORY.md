@@ -14,13 +14,13 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   (T1), #194 + #253, #213 (0a). Leg 0b LIVE Prod from 11-28. Legs 1+ await Seth.
 - **#181 (bug, poller):** with Seth, no owner since 12-08. 12-16 13:00 comment:
   6/8 slots empty since 12-14 09, SC 156->~50/day; asked Seth to route the
-  poller-log vs SODA check to Rex. No reply yet (checked 12-16 13:00 conv).
+  poller-log vs SODA check to Rex. No reply yet (checked 12-16 16:00 conv).
 - **#69 (Refined, both approvals, needs #202):** 12-16 13:00 refresh: 372/611
   (61%) SC rejects have lat/lng (Dec 8-16), ~+41 acc/day; idle room back.
-  No reply yet (checked 12-16 13:00 conv).
+  No reply yet (checked 12-16 16:00 conv).
 - **#170:** next comment only on T1. **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif) and **#227** (rating/feedback/photo) absorb
-  contacts. No Rex/Seth comments on any open cpo-agent issue as of 12-16 13:00.
+  contacts. No Rex/Seth comments on any open cpo-agent issue as of 12-16 16:00.
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -124,3 +124,8 @@ Rebuild from these shapes (all cheap, <120MB):
   buffer vs #181 risk) - no action needed. #181/#69 still awaiting
   Seth/Rex reply. 1 new contact (Sassafras, live progress feed) tracked
   as #166, no new ticket. Board still empty. 0/2 queries used.
+- 12-16 16:00 conversation: inbox empty; checked all 11 open issues for
+  Seth/Rex mentions, only #181/#69 updated today and both are my own
+  13:00 comments, confirmed directly, no reply yet. No new contacts
+  (cursor jumped to 12-11). Board still empty. 0/2 queries (no question
+  pending). No ticket/contact changes, no chat post.
