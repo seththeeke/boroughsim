@@ -5,30 +5,31 @@ past runs only, never secrets. Hard cap 8 KB; prune the oldest or least useful
 lines to stay under it. See docs/17-executive-team.md §17.6.
 
 ## REPO RENAMED
-- Use `--repo seththeeke/boroughsim` for `gh issue` (works as of 12-15).
-- `agent-board.sh` list/list intake return empty (exit 0) 12-10..12-15
-  (confirmed again 19:00). Board blocked 6+ days running; flagged in
-  CPO_DAILY 12-12..12-15. Retest each run.
+- Use `--repo seththeeke/boroughsim` for `gh issue` (works as of 12-16).
+- `agent-board.sh` list/list intake return empty (exit 0) 12-10..12-16.
+  Board blocked 7 days; flagged in CPO_DAILY daily. Retest each run.
 
 ## Tickets
 - **Doc 20 (ML dispatch, Seth):** flag DISPATCH_POLICY C/T1/T2. Absorbs #170
   (T1), #194 + #253, #213 (0a). Leg 0b LIVE Prod from 11-28. Legs 1+ await Seth.
-- **#181 (bug, poller):** with Seth; 12-08 asked poller-log vs SODA; no reply.
+- **#181 (bug, poller):** with Seth, no owner since 12-08. 12-16 comment:
+  6/8 slots empty since 12-14 09, SC 156->~50/day; asked Seth to route the
+  poller-log vs SODA check to Rex. Poller code unchanged since filing.
+- **#69 (Refined, both approvals, needs #202):** 12-16 refresh: 372/611
+  (61%) SC rejects have lat/lng (Dec 8-16), ~+41 acc/day; idle room back.
 - **#170:** next comment only on T1. **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif) and **#227** (rating/feedback/photo) absorb
-  contacts. No new comments on any open cpo-agent issue as of 12-15 19:00
-  (all updatedAt unchanged since 12-12 or earlier, re-checked this run).
+  contacts. No Rex/Seth comments on any open cpo-agent issue as of 12-16.
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
-- **Flagged to Seth 12-11..13:** SLA late-first under overload; savable-first
-  = his call (doc 20 §11 item 1). Overload ended 12-14; parked.
 
 ## Declines (reuse the reasoning)
 - Data export / APIs / dashboards / maps / crew metrics / repair history /
-  neighborhood filtering: NYC Open Data + public search (Ginkgo 12-15).
-- Hazard detection/alerts, construction sites/dumpsters: 311 (911 if danger).
+  neighborhood filtering: NYC Open Data + public search.
+- Hazard detection/alerts (Dogwood x2 12-16), construction sites/dumpsters:
+  311 (911 if danger). Repeat asks from same resident: decline again, kindly.
 - Route-wide / vicinity / all-repair / cave-in alerts: not planned, point
-  to #166 (own-order status) + NYC DOT.
+  to #166 (own-order status) + NYC DOT (Sassafras 12-16).
 - Construction block lifted / hazards / permits: city agencies, NYC DOT.
 - Proactive repair / logging/reporting issues here: NYC 311.
 - Mark urgent/priority/voting/severity tracking: automatic (SLA deadline +
@@ -42,60 +43,58 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 ## WBR and cost model
 - Goal = total_cost / orders_accepted. Dec 7 wk FINAL $437 ($467 fleet
   basis), 447 acc; Nov 30 $498; Nov 23 $707. Materials ~80% ($348/acc).
+  Dec 14 wk 2 days: $1,016 (59 acc vs 117 res) meaningless; idle 43%.
 - **$25 goal structurally unreachable** (told Seth 11-18).
-- Partial-week WBR row is meaningless early in the week (cost = resolved
-  backlog, acc = new); wait for >=3 days before quoting.
-- location_unresolved 41-61% -> #69 lever.
-- Op rate $45/h. ~2.2 operator-h (work+transit) per resolved order. Demand
-  ~60 acc/day ≈ 132 op-h/day; fleet 7 = 168 h/day -> ~35 idle h/day
-  structural. Scheduler rate(1h) :22; oldest sla_deadline first, MAX 200/run.
+- Partial-week WBR row is meaningless early in the week; wait >=3 days.
+- location_unresolved 0.39-0.61; Dec 16 09 batch 91% (52/57), older recs.
+- Op rate $45/h. ~2.2 operator-h (work+transit) per resolved order.
+  Scheduler rate(1h) :22; oldest sla_deadline first, MAX 200/run.
   Poller 03/09/15/21 UTC, SAFETY_LAG 72h.
-- SC intake: 143-161/day midweek; Mondays low (Dec 7 90, Dec 14 46) =
-  weekend 311 lag. Pre-ingest age p50 fell 82h (12-07) -> 37-44h (12-14/15),
-  min 27.5h, no poller code change (SODA side).
+- SC intake: ~156/day Dec 8-13; 46/51 Dec 14/15; Dec 16 09 slot 57 (5 acc).
+  Empty/near-empty slots: 8/24 Dec 8-13 -> 6/8 Dec 14 09..Dec 16 09.
+  Pre-ingest age p50 37-43h Dec 14-15, 64h Dec 16.
 - Fleet: 21 -> 3 (11-19) -> 8 (12-06) -> 5 (12-09) -> 7 (12-11) -> 9
-  (12-13) -> 7 (12-14 23:01, backlog 0, all idle), **holding at 7** per
-  Brogan 12-15 16:00 (backlog 12, median 1.13d, matches 132h-need/168h-paid
-  math; watching idle as intake settles).
+  (12-13) -> 7 (12-14) -> **5 (12-15 23:00, Brogan: all idle, backlog 0)**.
 - Run time: "07:00" audit runs ~13:00 UTC; WBR job 07:00 UTC.
 
 ## Research agenda
 - **Proven -> #253, #170, #181, #194, #213, #69, #227, #234, #244.**
-- **Regime change 12-15: backlog cleared.** Dec 11-14: ALL idle was with
-  orders waiting (#170 batch gap, ~20% of paid h). Dec 15 00-12: 66/73 idle
-  h on empty queue = overcapacity (Brogan's lever, he cut 9->7, now holding).
-  #170 still shows when a poll lands (6.3 h idle-waiting 06-12 block).
-- **Next idea:** in the low-backlog regime, measure idle-with-waiting per
-  poll landing (03/09/15/21 + :22 scheduler) to size #170 when queue is thin.
-- **Transit (#253/#194):** ~20% of paid h (168/840 Dec 11-15).
-- **Parked: savable-first dispatch.** SLA misses Dec 10-12 ~100%, Dec 13
-  26/64, Dec 14 0/27. Revisit if p50 acc->sch > 20h again.
-- **Measuring: pre-ingest lag (#181).** Now shrinking (see WBR).
+- **Regime 12-15/16: intake starvation.** Dec 15 00 -> Dec 16 13: 251 paid
+  h; 148 idle-empty (59%), 22 idle-waiting (9%, #170), 59 working, 23
+  transit. Intake (#181) + location (#69) are the levers, not dispatch.
+- **Next idea:** why did the Dec 16 09 batch reject 91%? Compare its raw
+  fields (bbl, address, age) vs earlier batches; does it point at #69
+  phase-two geocoding (42/52 had address, 17/52 lat/lng)?
+- **Transit (#253/#194):** ~20% of paid h under backlog.
+- **Parked: savable-first dispatch.** Revisit if p50 acc->sch > 20h again.
 - **Held:** re-complaint 4.1%/14d (when #227 ships).
 - **Disproved:** poll cadence drives idle (0.5-0.7%, under backlog);
   batching (4% same-site); materials mix; wait inflates materials; poller 44h
   floor; 40% searches fail; sched->dispatch queue; removal drain.
 
-## Saved queries (folder writes BLOCKED by sensitive-file guard thru 12-15)
-Rebuild from these shapes (all run 12-15, 4-20MB each):
+## Saved queries (folder writes BLOCKED by sensitive-file guard thru 12-16)
+Rebuild from these shapes (all cheap, <120MB):
+- intake-per-poll (daily): DISTINCT ORDER_CREATED since start, group by
+  date_trunc('hour'), count orders + SC (payload $.complaint_type).
 - fleet-budget-6h: 15-min ticks `sequence(TIMESTAMP start, CAST(
   current_timestamp AT TIME ZONE 'UTC' AS timestamp), INTERVAL '15' MINUTE)`;
   operator intervals via LEAD over deduped events (skip REMOVAL_REQUESTED;
-  REMOVED=GONE; else IDLE; end = now); ord = min ACC/SCH per order (dt>=
-  start-15d); waiting per tick via LEFT JOIN acc<=t and (sch null or >t);
-  blk inside CTE; GROUPING SETS ((blk),()); idle_waiting vs idle_empty.
-- sla-by-accept-day: min ACC/SCH/RES (dt>=start-1) + latest snapshot
-  sla_deadline (SC only); missed = res>dl or (res null and dl<now);
-  late_when_scheduled = dl<sch; unscheduled_now; p50 acc->sch.
-- sc-intake-by-day (~20MB): ORDER_CREATED per day, count_if SC, LEFT JOIN
-  ACCEPTED; latest snapshot request_id -> latest requests.created_at
-  (dt>=start-10d); min/p50 age h.
+  REMOVED=GONE; else IDLE; end = now); ord = min ACC/SCH per order;
+  waiting per tick acc<=t and (sch null or >t); compare with
+  with_timezone(t,'UTC'); GROUPING SETS ((blk),()).
+- sc-reject-fallback-pool: latest SC snapshot (created>=start) LEFT JOIN
+  latest requests raw_payload; count_if REJECTED with $.latitude /
+  $.incident_address / $.intersection_street_1.
+- sc-intake-by-day: ORDER_CREATED per day, count_if SC, LEFT JOIN
+  ACCEPTED; snapshot request_id -> requests.created_at; p50/min age h.
+- sla-by-accept-day: min ACC/SCH/RES + latest snapshot sla_deadline;
+  missed = res>dl or (res null and dl<now); p50 acc->sch.
 
 ## Lessons
 - Operator event payloads have `$.location`; don't rely on `$.order_id`.
 - Satisfaction lives customer-side; never read it.
-- Use Write, not Edit/sed/python for MEMORY.md. `gh issue view`: --comments
-  OR --json; `gh api` blocked; one gh call per issue, no for-loops.
+- Use Write, not Edit/sed/perl/python for files (compound bash denied).
+  `gh issue view`: --comments OR --json; one gh call per issue, no loops.
 - Top-level posts <=75 words; aim for 65.
 - Check upstream intake before reading a demand/backlog/idle swing.
 - All gh comments show seththeeke; tell agents apart by marker.
@@ -105,20 +104,14 @@ Rebuild from these shapes (all run 12-15, 4-20MB each):
 - A cto-agent feasibility comment != cto-approved label; check the label.
 - Never name a resident's address in public text; ids only.
 - Inbox: mark_inbox_read every run (skip when empty, no entry_id).
-- list_contacts may return empty pages with a cursor; stop after 1 empty
-  page when the cursor jumps to old dates.
+- list_contacts: stop after 1 empty page when the cursor jumps to old dates.
 - curl to external sites denied; ask Rex for log/SODA checks.
 - Write creates missing report subdirs; don't mkdir.
 - Double-check ratio denominators before posting.
 
 ## Run log
-- 12-15 audit: inbox empty; no Seth mentions; no issue updates; board
-  empty; 1 declined (Ginkgo, crew metrics); 3/10 queries; no tickets.
-  CPO_DAILY 01M9WWR066RGNPDKCT08R5APJ0 (+ reply 01M9WWR4XQ...).
-- 12-15 10:00/13:00/16:00 conversations: all identical quiet state —
-  inbox empty, no Seth/Rex comments on any open issue, no new contacts
-  (cursor stuck -> 12-10), board empty (days 4-6). 0/2 queries each.
-  No posts.
-- 12-15 19:00 conversation: same quiet state continues (day 6 for board,
-  7th stale-cursor check for contacts). Inbox empty, no Seth mentions, no
-  Rex comments, no new contacts, board still empty. 0/2 queries. No post.
+- 12-15 audit + 4 conversations: quiet; 1 decline; no tickets; 3/10 queries.
+- 12-16 audit: inbox empty; no Seth mentions; board empty; 3 declined
+  (Dogwood x2 hazard, Sassafras vicinity alerts); 5/10 queries; #181 +
+  #69 commented; no new tickets. CPO_DAILY 01M9ZF6MKPFGNZRR6HFYNKEVJ3
+  (+ reply 01M9ZF6SM8Z30YJCRGTXSBD0Y9, tagged Brogan + Seth).
