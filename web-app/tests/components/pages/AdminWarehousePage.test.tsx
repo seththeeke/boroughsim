@@ -217,6 +217,20 @@ describe("AdminWarehousePage", () => {
     expect(screen.getAllByLabelText("SQL query")).toHaveLength(1);
   });
 
+  it("shows why a Load failed, and clears the message once a retry succeeds", async () => {
+    mockedGetJobSql.mockRejectedValueOnce(new Error("HTTP 500")).mockResolvedValueOnce("SELECT 1");
+    renderPage();
+    await screen.findByText("order_volume_by_zip");
+    const user = userEvent.setup();
+
+    await user.click(screen.getByRole("button", { name: "Load job order_volume_by_zip" }));
+    expect(await screen.findByText("Failed to load the job's SQL: HTTP 500")).toHaveAttribute("role", "alert");
+
+    await user.click(screen.getByRole("button", { name: "Load job order_volume_by_zip" }));
+    await waitFor(() => expect(screen.getAllByLabelText("SQL query")).toHaveLength(2));
+    expect(screen.queryByText("Failed to load the job's SQL: HTTP 500")).not.toBeInTheDocument();
+  });
+
   it("loads a saved query's SQL into a new tab from the Saved queries view", async () => {
     mockedGetSchema.mockResolvedValue({ tables: [{ table_name: "order_events", columns: [] }] });
     mockedGetJobSql.mockResolvedValue("SELECT 1");
