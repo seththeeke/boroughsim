@@ -50,7 +50,7 @@ export function AdminWarehousePage(): ReactElement {
   const { createJob, isCreating, error: createError } = useCreateWarehouseJob();
   const { updateJob, isUpdating, error: updateError } = useUpdateWarehouseJob();
   const { deleteJob, isDeleting, error: deleteError } = useDeleteWarehouseJob();
-  const { loadSql } = useJobSql();
+  const { loadSql, error: loadError } = useJobSql();
   const queryTabs = useQueryTabs();
 
   const jobDefinitions = jobDefinitionsQuery.data ?? [];
@@ -63,7 +63,7 @@ export function AdminWarehousePage(): ReactElement {
       const sql = await loadSql(job.job_name);
       queryTabs.openLoadedTab(job, sql);
     } catch {
-      /* useJobSql's own error state isn't surfaced here — the Load click just silently stays put; retrying is one more click away. */
+      /* Shown below via useJobSql's error, which the next Load resets. */
     } finally {
       setLoadingName(null);
     }
@@ -89,6 +89,11 @@ export function AdminWarehousePage(): ReactElement {
         aria-labelledby={adminWarehouseViewTabId(view)}
         className="mt-4"
       >
+        {loadError && (
+          <p role="alert" className="mb-3 text-danger">
+            {`Failed to load the job's SQL: ${loadError.message}`}
+          </p>
+        )}
         {view === "reports" ? (
           <JobRunResultView jobRuns={jobRunsQuery.data?.jobRuns ?? []} />
         ) : (
