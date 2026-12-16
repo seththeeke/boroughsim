@@ -115,3 +115,6 @@ Rebuild from these shapes (all cheap, <120MB):
   (Dogwood x2 hazard, Sassafras vicinity alerts); 5/10 queries; #181 +
   #69 commented; no new tickets. CPO_DAILY 01M9ZF6MKPFGNZRR6HFYNKEVJ3
   (+ reply 01M9ZF6SM8Z30YJCRGTXSBD0Y9, tagged Brogan + Seth).
+- 12-16 10:00 conversation: inbox empty, no new ticket comments, no new
+  contacts (cursor jumped to 12-11), board still empty. No queries, no
+  post, no ticket changes.
