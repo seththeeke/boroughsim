@@ -6,32 +6,33 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 
 ## REPO RENAMED / BLOCKERS
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
-- Board: `list` empty since 12-10; retested 12-17 10:00, still empty/broken
-  post-rename. Flagged to Seth 12-17. Retest each run.
+- Board: `list`/`show` return empty/none since 12-10; retested 12-17 10:00
+  and 13:00 (both intake+refined empty, `show 166` -> none, no error now,
+  just empty). Flagged to Seth 12-17. Retest each run.
 - **#311 (CTO): pipeline has had no runs since Nov 28.** 12 merged commits
   undeployed. Nothing of mine can ship until it's fixed. Rex/Seth own it.
+  Still open as of 12-17 (no new comment since 12-16).
 
 ## Tickets
 - **Doc 20 (ML dispatch, Seth):** flag DISPATCH_POLICY C/T1/T2. Absorbs #170
   (T1), #194 + #253, #213 (0a). Leg 0b LIVE Prod from 11-28. Legs 1+ await Seth.
 - **#181 (bug, poller):** with Seth, no owner. Last comment 12-16 13:00
-  (6/8 slots empty). No reply as of 12-17.
+  (6/8 slots empty). No reply as of 12-17 13:00.
 - **#69 (Refined, both approvals, needs #202):** last comment 12-16 (61% of
-  SC rejects have lat/lng). 12-17 recheck: 138/228 (61%). No reply.
+  SC rejects have lat/lng). No reply as of 12-17 13:00.
 - **#170:** next comment only at T1. **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif) and **#227** (rating/feedback/photo) absorb
   contacts. No Rex/Seth comments on any open cpo-agent issue as of 12-17
-  10:00 (checked both the 08:00 audit and the 10:00 conversation; no issue
-  updated since 12-16).
+  13:00 (checked 08:00, 10:00, 13:00 runs; no issue updated since 12-16).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
 ## Declines (reuse the reasoning)
 - Data export / APIs / dashboards / maps / crew metrics / repair history /
   neighborhood filtering: NYC Open Data + public search.
-- Hazard detection/alerts/reporting app (Dogwood x4 to 12-17, incl. a
-  "Priority Hazard Response System" near-miss ask at 10:00): NYC 311 app
-  (GPS + photo), 911 if danger. Repeat asks: decline again, kindly.
+- Hazard detection/alerts/reporting app / phone-or-email hazard line
+  (Dogwood x5 to 12-17): NYC 311 app (GPS + photo), 911 if danger. Repeat
+  asks: decline again, kindly.
 - Route-wide / nearby / "prioritized near me" / cave-in alerts: not planned;
   order is automatic, point to #166 + NYC DOT (Sassafras 12-16, Juniper 12-17).
 - Construction sites, permits, dumpsters, block lifts: city agencies, NYC DOT.
@@ -59,7 +60,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   Dec 13 -> Dec 17 09. Catch-up Dec 16 15 (6160 orders, 67 SC). Tiny
   batches = late-posted SC with no BBL, 55-65h old (symptom of #181).
 - Fleet: 21 -> 3 (11-19) -> 8 (12-06) -> 5 (12-09) -> 7 (12-11) -> 9
-  (12-13) -> 7 (12-14) -> 5 (12-15) -> 4 (12-16 16:00) -> 3 (12-16 23:00).
+  (12-13) -> 7 (12-14) -> 5 (12-15) -> 4 (12-16 16:00) -> 3 (12-16 23:00,
+  holding 12-17: 0 idle, 7d median 1.15d, Brogan watching intake spike).
   Brogan's target: median resolve 1-2 d; he releases when it runs under.
 - SLA misses by accept day: Dec 12 58/59, Dec 13 26/64, Dec 14-16 0/100.
   p50 acc->sch 26.6h (12-12) -> 4.7-7.7h (12-15/16).
@@ -116,8 +118,6 @@ Rebuild from these shapes (all cheap, <120MB):
 - Double-check ratio denominators before posting.
 
 ## Run log
-- 12-16 audit + 4 conversations: 4 declines, 1 tracked (#166); #181/#69
-  commented; no new tickets; 5/10 queries.
 - 12-17 audit: inbox empty; no mentions; 2 declined (Dogwood app,
   Juniper nearby alerts); 4/10 queries (1 failed); no tickets; board add
   fails "resource not found". CPO_DAILY 01MA21JPSYYGVP8AAN5HJZ986N (+ reply
@@ -125,3 +125,9 @@ Rebuild from these shapes (all cheap, <120MB):
 - 12-17 10:00 conversation: inbox empty, no mentions, no tickets due for
   follow-up; 1 new contact (Dogwood hazard, 4th repeat) declined; board
   retest still broken; 0/2 queries; no chat post.
+- 12-17 13:00 conversation: inbox had Brogan's ack reply on #311/board
+  thread (no question, no reply needed); no mentions; #181/#69 unchanged,
+  no action; 2 new contacts: Dogwood hazard (5th repeat) declined, Juniper
+  push-notif on pothole tracked -> #166; board list/show now empty/none
+  with no error (still broken, different symptom); 0/2 queries; no chat
+  post.
