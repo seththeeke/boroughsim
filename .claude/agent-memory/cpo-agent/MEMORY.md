@@ -6,9 +6,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 
 ## REPO RENAMED / BLOCKERS
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
-- Board: `list` empty since 12-10; 12-17 `show 166` -> "None", `add 166` ->
-  "resource not found" (exit 1). Likely project broken by rename. Flagged
-  to Seth 12-17. Retest each run.
+- Board: `list` empty since 12-10; retested 12-17 10:00, still empty/broken
+  post-rename. Flagged to Seth 12-17. Retest each run.
 - **#311 (CTO): pipeline has had no runs since Nov 28.** 12 merged commits
   undeployed. Nothing of mine can ship until it's fixed. Rex/Seth own it.
 
@@ -21,14 +20,17 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   SC rejects have lat/lng). 12-17 recheck: 138/228 (61%). No reply.
 - **#170:** next comment only at T1. **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif) and **#227** (rating/feedback/photo) absorb
-  contacts. No Rex/Seth comments on any open cpo-agent issue as of 12-17.
+  contacts. No Rex/Seth comments on any open cpo-agent issue as of 12-17
+  10:00 (checked both the 08:00 audit and the 10:00 conversation; no issue
+  updated since 12-16).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
 ## Declines (reuse the reasoning)
 - Data export / APIs / dashboards / maps / crew metrics / repair history /
   neighborhood filtering: NYC Open Data + public search.
-- Hazard detection/alerts/reporting app (Dogwood x3 to 12-17): NYC 311 app
+- Hazard detection/alerts/reporting app (Dogwood x4 to 12-17, incl. a
+  "Priority Hazard Response System" near-miss ask at 10:00): NYC 311 app
   (GPS + photo), 911 if danger. Repeat asks: decline again, kindly.
 - Route-wide / nearby / "prioritized near me" / cave-in alerts: not planned;
   order is automatic, point to #166 + NYC DOT (Sassafras 12-16, Juniper 12-17).
@@ -120,3 +122,6 @@ Rebuild from these shapes (all cheap, <120MB):
   Juniper nearby alerts); 4/10 queries (1 failed); no tickets; board add
   fails "resource not found". CPO_DAILY 01MA21JPSYYGVP8AAN5HJZ986N (+ reply
   01MA21JVMV4ZHNG3AEJ4K1YKFQ, tagged Brogan + Seth on #311 + board).
+- 12-17 10:00 conversation: inbox empty, no mentions, no tickets due for
+  follow-up; 1 new contact (Dogwood hazard, 4th repeat) declined; board
+  retest still broken; 0/2 queries; no chat post.
