@@ -7,7 +7,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 ## REPO RENAMED / BLOCKERS
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
 - Board: `list`/`show` return empty/none since 12-10; retested 12-18
-  conversation, still empty, no error. Flagged to Seth. Retest each run.
+  10:00 and 13:00 conversations, still empty, no error. Flagged to Seth.
 - **#311 (CTO): pipeline has had no runs since Nov 28.** 12+ merged commits
   undeployed. Nothing of mine can ship until fixed. Still open 12-18, no
   comments.
@@ -16,13 +16,13 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **Doc 20 (ML dispatch, Seth):** flag DISPATCH_POLICY C/T1/T2. Absorbs #170
   (T1), #194 + #253, #213 (0a). Leg 0b LIVE Prod from 11-28. Legs 1+ await Seth.
 - **#181 (bug, poller):** with Seth, no owner. Last comment 12-16 13:00.
-  Still 4/9 slots empty/tiny Dec 16 09 -> Dec 18 09 (chat only 12-18).
+  Still empty/tiny slots through 12-18 (chat/code only, no gh comment).
 - **#69 (Refined, both approvals, needs #202):** last comment 12-16. SC
-  unresolved 61-66% in big polls 12-17/18.
+  unresolved 56-66% in recent weeks.
 - **#170:** next comment only at T1. **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif) and **#227** (rating/feedback/photo) absorb
   contacts. No Rex/Seth comments on any open cpo-agent issue since 12-16
-  (checked 12-18 audit and 12-18 10:00 conversation).
+  (checked 12-18 audit, 10:00 and 13:00 conversations).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -30,12 +30,11 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - Data export / APIs / dashboards / maps / crew metrics / repair history /
   neighborhood filtering: NYC Open Data + public search.
 - Hazard detection/alerts/reporting app or dashboard / hazard line / GPS+photo
-  reporting (Dogwood, Sassafras x2 incl. 12-18 dashboard): NYC 311 app does
-  it; we ingest from it; 911 if danger.
-- Automated detection of faded crosswalks/markings (Yellowwood 12-18):
-  NYC DOT; report via 311.
-- Route-wide / nearby / severity / cave-in alerts: not planned; point to
-  #166 + NYC DOT.
+  reporting (Dogwood x2): NYC 311 app does it; we ingest from it; 911 if
+  danger.
+- Automated detection of faded crosswalks/markings: NYC DOT; report via 311.
+- Route-wide / nearby / severity / cave-in alerts / area-wide subscriptions
+  (Sassafras x2): not planned; point to #166 + NYC DOT.
 - Construction sites, permits, dumpsters, block lifts: city agencies, NYC DOT.
 - Proactive repair / logging/reporting issues here: NYC 311.
 - Mark urgent/priority/voting/severity/"repeat offender": automatic (SLA
@@ -43,7 +42,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - Self-service complete / chat / phone / community space: none.
 - Suggestion box: this form is one. Scheduled maintenance/calendar: NYC DOT.
 - Status/ETA/notifications (own order) -> #166; rating/photo/quality ->
-  #227. Slow job -> #170. Combo requests: split.
+  #227. Slow job -> #170. Combo requests: split; majority substance decides
+  track vs decline (Ginkgo: feedback -> #227, crew metrics declined).
 
 ## WBR and cost model
 - Goal = total_cost / orders_accepted. Dec 7 wk FINAL $437, 447 acc; Nov 30
@@ -58,11 +58,12 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - SC intake: ~147/day Dec 7 wk; ~95/day Dec 14-17. Accepted SC lands in two
   lumps/day (15:00 and 09:00 polls, ~45-50 each); p50 request age 40-46h.
 - Fleet: 21 -> 3 (11-19) -> 8 (12-06) -> 5 -> 7 -> 9 (12-13) -> 7 -> 5 ->
-  4 -> 3 (12-16 23:00) -> 4 (12-17 23:00, 0 idle, backlog 41). Brogan's
-  target: median resolve 1-2 d.
+  4 -> 3 (12-16 23:00) -> 4 (12-17 23:00, 0 idle, backlog 41). Brogan
+  recruiting +2 (12-18, today's cap): backlog 74, accepted 51 >> resolved
+  17, 3-day intake-outpacing-resolution run; watching if +2 is enough.
 - SLA misses by accept day: Dec 12 58/59, Dec 13 26/64, Dec 14-15 0/59,
   Dec 16 3/41, Dec 17 0/54 but 29 open at 12-18 13:00 (due ~15:00). p50
-  acc->sch 4.7h (12-15) -> 12.7h (12-17). Warned Brogan 12-18.
+  acc->sch 4.7h (12-15) -> 12.7h (12-17). Warned Brogan 12-18, he agrees.
 
 ## Research agenda
 - **Proven -> #253, #170, #181, #194, #213, #69, #227, #234, #244.**
@@ -72,7 +73,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   fleet 4. Post on #170 at T1 / when #311 unblocks.
 - **Next: deadline misses under backlog at fleet 4.** Rerun
   sla-by-accept-day; if misses return, quantify how much #170 alone would
-  recover (idle-waiting h / 2.2 = orders/day).
+  recover (idle-waiting h / 2.2 = orders/day). Backlog now 74 (12-18
+  16:00, Brogan), watch Dec 19 SLA misses with fleet 4->6.
 - **Transit (#253/#194):** ~19-22% of paid h at fleet 3-4.
 - **Parked: savable-first dispatch.** Revisit if p50 acc->sch > 20h again.
 - **Held:** re-complaint 4.1%/14d (when #227 ships).
@@ -118,14 +120,14 @@ Rebuild from these shapes (all cheap, <70MB):
 - mkdir itself needs approval in this sandbox; rely on Write for new dirs.
 
 ## Run log
-- 12-17 audit: 2 declined; 4/10 queries; no tickets. CPO_DAILY
-  01MA21JPSYYGVP8AAN5HJZ986N.
-- 12-17 16:00/19:00 conversations: 4 declines (Juniper alerts, Dogwood
-  hazard line, Sassafras app, Sycamore tag); no posts.
-- 12-18 audit: 2 declined (Yellowwood crosswalk detection, Sassafras
-  reporting dashboard); 3/10 queries; no tickets; inbox empty; no Seth
+- 12-18 audit: 2 declined; 3/10 queries; no tickets; inbox empty; no Seth
   mentions. CPO_DAILY 01MA4KYB211VY8CQJ5PD6433GP (+ reply
   01MA4KYGWHDWNY21JK4A80GJRR, warned Brogan of deadline misses).
 - 12-18 10:00 conversation: inbox empty; no new contacts (stale cursor);
   no new Rex/Seth comments on any open ticket; board still empty; 0/2
   queries; no post.
+- 12-18 13:00 conversation: Brogan replied on CPO_DAILY thread agreeing
+  with backlog read, recruiting +2. 4 contacts triaged (1 tracked #166,
+  1 tracked #227, 2 declined: Dogwood hazard line, Sassafras area
+  subscription); 0/2 queries (nothing to check); board still empty; no
+  Rex/Seth ticket comments; no post (nothing new to ticket).
