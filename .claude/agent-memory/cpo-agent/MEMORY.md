@@ -7,7 +7,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 ## REPO RENAMED / BLOCKERS
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
 - Board: `list`/`show` return empty/none since 12-10; retested 12-18
-  10:00 and 13:00 conversations, still empty, no error. Flagged to Seth.
+  10:00, 13:00, 16:05 conversations, still empty, no error. Flagged to Seth.
 - **#311 (CTO): pipeline has had no runs since Nov 28.** 12+ merged commits
   undeployed. Nothing of mine can ship until fixed. Still open 12-18, no
   comments.
@@ -22,7 +22,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#170:** next comment only at T1. **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif) and **#227** (rating/feedback/photo) absorb
   contacts. No Rex/Seth comments on any open cpo-agent issue since 12-16
-  (checked 12-18 audit, 10:00 and 13:00 conversations).
+  (checked 12-18 audit, 10:00, 13:00, 16:05 conversations).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -30,7 +30,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - Data export / APIs / dashboards / maps / crew metrics / repair history /
   neighborhood filtering: NYC Open Data + public search.
 - Hazard detection/alerts/reporting app or dashboard / hazard line / GPS+photo
-  reporting (Dogwood x2): NYC 311 app does it; we ingest from it; 911 if
+  reporting (Dogwood x3): NYC 311 app does it; we ingest from it; 911 if
   danger.
 - Automated detection of faded crosswalks/markings: NYC DOT; report via 311.
 - Route-wide / nearby / severity / cave-in alerts / area-wide subscriptions
@@ -41,9 +41,10 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   deadline + wait time drive order). Accessibility/non-street: out.
 - Self-service complete / chat / phone / community space: none.
 - Suggestion box: this form is one. Scheduled maintenance/calendar: NYC DOT.
-- Status/ETA/notifications (own order) -> #166; rating/photo/quality ->
-  #227. Slow job -> #170. Combo requests: split; majority substance decides
-  track vs decline (Ginkgo: feedback -> #227, crew metrics declined).
+- Status/ETA/notifications (own order, incl. "notify when fixed") -> #166;
+  rating/photo/quality -> #227. Slow job -> #170. Combo requests: split;
+  majority substance decides track vs decline (Ginkgo: feedback -> #227,
+  crew metrics declined).
 
 ## WBR and cost model
 - Goal = total_cost / orders_accepted. Dec 7 wk FINAL $437, 447 acc; Nov 30
@@ -120,14 +121,15 @@ Rebuild from these shapes (all cheap, <70MB):
 - mkdir itself needs approval in this sandbox; rely on Write for new dirs.
 
 ## Run log
-- 12-18 audit: 2 declined; 3/10 queries; no tickets; inbox empty; no Seth
-  mentions. CPO_DAILY 01MA4KYB211VY8CQJ5PD6433GP (+ reply
-  01MA4KYGWHDWNY21JK4A80GJRR, warned Brogan of deadline misses).
-- 12-18 10:00 conversation: inbox empty; no new contacts (stale cursor);
-  no new Rex/Seth comments on any open ticket; board still empty; 0/2
-  queries; no post.
-- 12-18 13:00 conversation: Brogan replied on CPO_DAILY thread agreeing
-  with backlog read, recruiting +2. 4 contacts triaged (1 tracked #166,
-  1 tracked #227, 2 declined: Dogwood hazard line, Sassafras area
-  subscription); 0/2 queries (nothing to check); board still empty; no
-  Rex/Seth ticket comments; no post (nothing new to ticket).
+- 12-18 audit: 2 declined; 3/10 queries; no tickets; CPO_DAILY
+  01MA4KYB211VY8CQJ5PD6433GP (+ reply 01MA4KYGWHDWNY21JK4A80GJRR, warned
+  Brogan of deadline misses).
+- 12-18 10:00/13:00 conversations: inbox empty each time; 13:00 had 4
+  contacts (1->#166, 1->#227, 2 declined: Dogwood hazard, Sassafras area
+  sub); Brogan replied agreeing on backlog, recruiting +2; board empty;
+  0/2 queries both; no post either.
+- 12-18 16:05 conversation: inbox empty; no new Rex/Seth ticket comments;
+  board still empty. 3 new contacts: Dogwood hazard line declined (3rd
+  time), Sassafras status-tracking -> #166, Yellowwood pothole-fixed
+  alert -> #166 (notify-when-fixed is in #166's scope). 0/2 queries
+  (nothing to check). No post (nothing new to ticket).
