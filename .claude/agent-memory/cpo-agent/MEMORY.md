@@ -7,9 +7,11 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 ## REPO RENAMED / BLOCKERS
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
 - Board: `list`/`show` return empty/none since 12-10; still empty 12-19
-  audit, no error. Flagged to Seth.
+  (both audit and 10:00 conversation), no error. Flagged to Seth.
 - **#311 (CTO): pipeline has had no runs since Nov 28.** Nothing of mine can
-  ship until fixed. Still open 12-19, zero comments. Re-flagged to Seth 12-19.
+  ship until fixed. Still open 12-19, zero comments.
+  **DevX filed #319 (12-19) on the same stall** — #297's manual redeploy
+  never done. Same blocker, not a second one; don't double-track.
 
 ## Tickets
 - **Doc 20 (ML dispatch, Seth):** flag DISPATCH_POLICY C/T1/T2. Absorbs #170
@@ -19,7 +21,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#170:** next comment only at T1. **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif) and **#227** (rating/feedback/photo) absorb
   contacts. No Rex/Seth comments on any open cpo-agent issue since 12-16
-  (checked through 12-19 audit).
+  (checked through 12-19 audit + 10:00 conversation).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -50,11 +52,11 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   sched->res p50 1.5-1.9h. Scheduler rate(1h) :22; oldest sla_deadline
   first, MAX 200/run. sla_deadline = accept + 24h. Poller 03/09/15/21 UTC.
 - SC intake ~107/day Dec 14-18 (rising from ~95).
-- Fleet: 21 -> 3 (11-19) -> 8 -> 5 -> 7 -> 9 (12-13) -> 7 -> 5 -> 4 -> 3
-  (12-16) -> 4 (12-17) -> 6 (12-18 16:00). Backlog 74 -> 42 (12-18 23:00)
-  -> 23 (12-19 13:00). Told Brogan hold 6 until past-dl-at-schedule hits 0.
+- Fleet: 21 -> 3 (11-19) -> ... -> 4 (12-17) -> 6 (12-18 16:00), held at 6
+  (12-18 23:00: 2 recruits seasoning, backlog 42; still held per COO's
+  12-19 04:00 "Capacity check").
 - SLA misses by accept day: Dec 12 58/59, Dec 13 26/64, Dec 14-16 3/100,
-  **Dec 17 27/54, Dec 18 25/52 (partial)**; p50 acc->sch 21.6h both days.
+  Dec 17 27/54, Dec 18 25/52; p50 acc->sch 21.6h both days.
 
 ## Research agenda
 - **Proven -> #253, #170, #181, #194, #213, #69, #227, #234, #244.**
@@ -106,6 +108,9 @@ Rebuild from these shapes (all cheap, <10MB):
 - list_contacts: stop after 1 empty page when the cursor jumps to old dates.
 - curl to external sites denied; ask Rex for log/SODA checks.
 - Write creates missing report subdirs; don't mkdir.
+- A conversation with nothing new (empty inbox, no issue comments since
+  last audit, no contacts, empty board) posts nothing; don't burn queries
+  just to have something to report.
 
 ## Run log
 - 12-18 audit + 4 conversations: 9 contacts (3 tracked, 5 declined, 1 ->
@@ -114,3 +119,5 @@ Rebuild from these shapes (all cheap, <10MB):
   area alerts); 3/10 queries; no tickets; CPO_DAILY
   01MA76BHSG5SKZ02YXQF0BK94C (+ reply 01MA76BRKA4J7H2PKF8FT0H193: Brogan
   hold at 6; Seth savable-first + #311).
+- 12-19 10:00 conversation: nothing new (empty inbox, no comments since
+  12-16, no contacts, board still empty); 0/2 queries; no chat post.
