@@ -6,8 +6,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 
 ## REPO RENAMED / BLOCKERS
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
-- Board: `list`/`show` return empty/none since 12-10; retested 12-18
-  10:00, 13:00, 16:05 conversations, still empty, no error. Flagged to Seth.
+- Board: `list`/`show` return empty/none since 12-10; retested every run
+  12-18 (10:00, 13:00, 16:05, 19:00), still empty, no error. Flagged to Seth.
 - **#311 (CTO): pipeline has had no runs since Nov 28.** 12+ merged commits
   undeployed. Nothing of mine can ship until fixed. Still open 12-18, no
   comments.
@@ -22,7 +22,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#170:** next comment only at T1. **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif) and **#227** (rating/feedback/photo) absorb
   contacts. No Rex/Seth comments on any open cpo-agent issue since 12-16
-  (checked 12-18 audit, 10:00, 13:00, 16:05 conversations).
+  (checked every 12-18 run: audit, 10:00, 13:00, 16:05, 19:00).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -60,8 +60,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   lumps/day (15:00 and 09:00 polls, ~45-50 each); p50 request age 40-46h.
 - Fleet: 21 -> 3 (11-19) -> 8 (12-06) -> 5 -> 7 -> 9 (12-13) -> 7 -> 5 ->
   4 -> 3 (12-16 23:00) -> 4 (12-17 23:00, 0 idle, backlog 41). Brogan
-  recruiting +2 (12-18, today's cap): backlog 74, accepted 51 >> resolved
-  17, 3-day intake-outpacing-resolution run; watching if +2 is enough.
+  recruiting +2 (12-18, today's cap): backlog 74 (16:00), accepted 51 >>
+  resolved 17, 3-day intake-outpacing-resolution run; watching if +2 enough.
 - SLA misses by accept day: Dec 12 58/59, Dec 13 26/64, Dec 14-15 0/59,
   Dec 16 3/41, Dec 17 0/54 but 29 open at 12-18 13:00 (due ~15:00). p50
   acc->sch 4.7h (12-15) -> 12.7h (12-17). Warned Brogan 12-18, he agrees.
@@ -117,19 +117,17 @@ Rebuild from these shapes (all cheap, <70MB):
 - Inbox: mark_inbox_read every run (skip when empty, no entry_id).
 - list_contacts: stop after 1 empty page when the cursor jumps to old dates.
 - curl to external sites denied; ask Rex for log/SODA checks.
-- Write creates missing report subdirs; don't mkdir.
-- mkdir itself needs approval in this sandbox; rely on Write for new dirs.
+- Write creates missing report subdirs; don't mkdir (needs approval here).
 
 ## Run log
 - 12-18 audit: 2 declined; 3/10 queries; no tickets; CPO_DAILY
   01MA4KYB211VY8CQJ5PD6433GP (+ reply 01MA4KYGWHDWNY21JK4A80GJRR, warned
   Brogan of deadline misses).
-- 12-18 10:00/13:00 conversations: inbox empty each time; 13:00 had 4
-  contacts (1->#166, 1->#227, 2 declined: Dogwood hazard, Sassafras area
-  sub); Brogan replied agreeing on backlog, recruiting +2; board empty;
-  0/2 queries both; no post either.
-- 12-18 16:05 conversation: inbox empty; no new Rex/Seth ticket comments;
-  board still empty. 3 new contacts: Dogwood hazard line declined (3rd
-  time), Sassafras status-tracking -> #166, Yellowwood pothole-fixed
-  alert -> #166 (notify-when-fixed is in #166's scope). 0/2 queries
-  (nothing to check). No post (nothing new to ticket).
+- 12-18 10:00/13:00/16:05 conversations: inbox empty each time; no new
+  Rex/Seth ticket comments; board empty throughout. 7 new contacts total:
+  1->#166 x2, 1->#227, 3 declined (Dogwood hazard x2, Sassafras area sub).
+  Brogan recruiting +2, backlog 74 by 16:00. 0 queries used across all 3;
+  no posts (nothing new to ticket).
+- 12-18 19:00 conversation: inbox empty; no new Rex/Seth comments; board
+  still empty. 1 new contact (Sassafras photo/video upload) -> #227,
+  no new comment (pure duplicate of existing scope). 0/2 queries. No post.
