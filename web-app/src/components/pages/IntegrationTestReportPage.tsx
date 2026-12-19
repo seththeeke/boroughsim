@@ -3,6 +3,7 @@ import { MONITORING_PATH } from "../../routes/pagePaths";
 import { useIntegrationTestReport } from "../../hooks/useIntegrationTestReport";
 import type { RouteReportEntry } from "../../models/integrationTestReport";
 import { PageFrame } from "../PageFrame";
+import { formatAbsoluteDateTime } from "../format/dateTime";
 
 function StatusBadge({ entry }: { entry: RouteReportEntry }): ReactElement {
   if (!entry.hit) {
@@ -59,7 +60,7 @@ export function IntegrationTestReportPage(): ReactElement {
         <div className="mt-6 overflow-hidden rounded-2xl border border-line bg-panel">
           <div className="border-b border-line px-5 py-3 text-sm text-fg-subtle">
             target=<span className="text-fg">{data.target}</span> &middot; ran at{" "}
-            <span className="text-fg">{new Date(data.ranAt).toLocaleString()}</span>
+            <span className="text-fg">{formatAbsoluteDateTime(data.ranAt)}</span>
           </div>
           <table className="w-full text-left">
             <thead>

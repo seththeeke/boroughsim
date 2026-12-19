@@ -1,5 +1,6 @@
 import type { ReactElement } from "react";
 import type { IdeaStep, ResidentIdea } from "../../models/residentIdea";
+import { formatAbsoluteDateTime } from "../format/dateTime";
 import { IdeaStepNode } from "./IdeaStepNode";
 import { durationLabel } from "./residentFormat";
 import { ResolutionBadge } from "./ResolutionBadge";
@@ -26,7 +27,7 @@ export function IdeaResolution({ idea, steps }: { idea: ResidentIdea; steps: Ide
           )}
           {resolution.follow_up && <p className="mt-2 text-sm text-fg-muted">Will follow up: {resolution.follow_up}</p>}
           <p className="mt-2 text-xs text-fg-subtle">
-            {resolution.started_at && `Started ${new Date(resolution.started_at).toLocaleString()} · `}
+            {resolution.started_at && `Started ${formatAbsoluteDateTime(resolution.started_at)} · `}
             {resolution.finished_at ? `took ${durationLabel(resolution.started_at, resolution.finished_at)} · ` : ""}
             {resolution.step_count} step{resolution.step_count === 1 ? "" : "s"}
           </p>

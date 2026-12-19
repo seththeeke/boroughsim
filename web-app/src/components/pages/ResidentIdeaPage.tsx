@@ -8,6 +8,7 @@ import { RelatedIdeas } from "../residents/RelatedIdeas";
 import { IDEA_TYPE_LABELS, titleCase } from "../residents/residentFormat";
 import { RESIDENTS_PATH, residentFeedPath } from "../residents/residentRoutes";
 import { PAGE_CONTENT_CLASSES } from "../pageLayout";
+import { formatAbsoluteDateTime } from "../format/dateTime";
 
 function Facts({ title, rows }: { title: string; rows: [string, string][] }): ReactElement {
   return (
@@ -61,7 +62,7 @@ export function ResidentIdeaPage(): ReactElement {
             </Link>
             <span className="text-sm text-fg-subtle">· {IDEA_TYPE_LABELS[idea.idea_type]}</span>
             <time dateTime={idea.created_at} className="ml-auto text-sm text-fg-subtle">
-              {new Date(idea.created_at).toLocaleString()}
+              {formatAbsoluteDateTime(idea.created_at)}
             </time>
           </div>
           <blockquote className="mt-3 rounded-xl border border-line bg-panel p-4 text-base leading-relaxed text-fg">{idea.text}</blockquote>

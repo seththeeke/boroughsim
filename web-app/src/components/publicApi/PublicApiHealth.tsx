@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import { usePublicApiMetrics } from "../../hooks/usePublicApiMetrics";
 import type { PublicApiMetricsPoint } from "../../models/publicApiMetrics";
+import { formatDateTime } from "../format/dateTime";
 import { formatCompactNumber, niceMax } from "../ingestion/formatters";
 import { IV_COLORS } from "../ingestion/palette";
 
@@ -11,7 +12,7 @@ function formatMs(value: number | null): string {
 }
 
 function hourLabel(timestamp: string): string {
-  return new Date(timestamp).toLocaleTimeString(undefined, { hour: "numeric" });
+  return formatDateTime(timestamp, { hour: "numeric" });
 }
 
 function Stat({ label, value }: { label: string; value: string }): ReactElement {

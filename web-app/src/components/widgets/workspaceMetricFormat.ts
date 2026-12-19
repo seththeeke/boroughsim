@@ -1,3 +1,5 @@
+import { formatDateTime } from "../format/dateTime";
+
 /** Hours as a compact duration: "57m", "1h 01m", "4d 19h". */
 export function formatHours(hours: number): string {
   if (hours < 1) return `${Math.round(hours * 60)}m`;
@@ -38,5 +40,5 @@ export function formatWeekDelta(current: number, previous: number | null): strin
 
 /** "2026-09-21" → "Sep 21" — parsed as UTC so the label never shifts a day in a western time zone. */
 export function formatWeekLabel(isoDate: string): string {
-  return new Date(`${isoDate}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+  return formatDateTime(`${isoDate}T00:00:00Z`, { month: "short", day: "numeric", timeZone: "UTC" });
 }

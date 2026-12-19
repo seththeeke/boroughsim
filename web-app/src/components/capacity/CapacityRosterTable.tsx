@@ -1,5 +1,6 @@
 import type { ReactElement } from "react";
 import type { Operator } from "../../models/operator";
+import { formatAbsoluteDateTime } from "../format/dateTime";
 
 interface CapacityRosterTableProps {
   roster: Operator[];
@@ -48,7 +49,7 @@ export function CapacityRosterTable({ roster, onRemove, removingOperatorId }: Ca
                 {operator.removal_requested_at && <span className="ml-2 text-hue-amber">(removal queued)</span>}
               </td>
               <td className="px-4 py-3 text-fg-muted">${operator.rate_per_hour.toFixed(2)}/hr</td>
-              <td className="px-4 py-3 text-fg-muted">{new Date(operator.start_datetime).toLocaleString()}</td>
+              <td className="px-4 py-3 text-fg-muted">{formatAbsoluteDateTime(operator.start_datetime)}</td>
               <td className="px-4 py-3 text-right">
                 <button
                   type="button"
