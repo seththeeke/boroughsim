@@ -1,4 +1,5 @@
 import type { ContactListOrder, ContactStatus, ContactType } from "../../models/contact";
+import { formatDateTime } from "../format/dateTime";
 
 /* Display names for the Contacts page (docs/17-executive-team.md §17.3). */
 
@@ -22,5 +23,5 @@ export function contactStatusText(status: ContactStatus, closureReasonCode: stri
 
 /** "Nov 4, 2026". */
 export function contactDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/New_York" });
+  return formatDateTime(iso, { month: "short", day: "numeric", year: "numeric", timeZone: "America/New_York" });
 }

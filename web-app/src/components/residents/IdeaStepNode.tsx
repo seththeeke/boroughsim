@@ -1,5 +1,6 @@
 import type { ReactElement } from "react";
 import type { IdeaStep } from "../../models/residentIdea";
+import { formatTime } from "../format/dateTime";
 import { durationLabel, toolLabel } from "./residentFormat";
 
 /* The exact exchange with BoroughSim, for anyone who wants to see it. */
@@ -44,7 +45,7 @@ export function IdeaStepNode({ step }: { step: IdeaStep }): ReactElement {
           </span>
         )}
         <time dateTime={step.created_at} className="ml-auto text-xs text-fg-subtle">
-          {new Date(step.created_at).toLocaleTimeString()}
+          {formatTime(step.created_at)}
         </time>
       </div>
       {step.decision?.model_text && <p className="mt-2 text-sm italic text-fg-muted">&ldquo;{step.decision.model_text}&rdquo;</p>}

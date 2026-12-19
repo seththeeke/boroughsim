@@ -172,6 +172,28 @@ export default tseslint.config(
     rules: { "local/no-raw-palette": "error" },
   },
   {
+    /* #302: dates are formatted in one place, so every page shows the same shape in the same locale. */
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/components/format/dateTime.ts"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "CallExpression[callee.property.name=/^toLocale(Date|Time)String$/]",
+          message: "Format dates with components/format/dateTime.ts (#302).",
+        },
+        {
+          selector: "CallExpression[callee.property.name='toLocaleString'][callee.object.type='NewExpression'][callee.object.callee.name='Date']",
+          message: "Format dates with components/format/dateTime.ts (#302).",
+        },
+        {
+          selector: "NewExpression[callee.object.name='Intl'][callee.property.name='DateTimeFormat']",
+          message: "Format dates with components/format/dateTime.ts (#302).",
+        },
+      ],
+    },
+  },
+  {
     /* Resident models (13-customer-simulation.md Appendix P): small files, colours only from residentPalette.ts. */
     files: ["src/components/residents/models/**/*.ts", "src/components/team/models/**/*.ts"],
     ignores: ["src/components/residents/models/residentPalette.ts"],

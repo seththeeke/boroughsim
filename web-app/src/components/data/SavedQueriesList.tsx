@@ -1,5 +1,6 @@
 import { useState, type ReactElement } from "react";
 import type { WarehouseJobDefinition } from "../../models/warehouseJobDefinition";
+import { formatDate } from "../format/dateTime";
 import { DeleteIcon, LoadIcon } from "../icons";
 
 export interface SavedQueriesListProps {
@@ -50,7 +51,7 @@ export function SavedQueriesList({ queries, onDelete, isDeleting, deleteError, o
             <div className="flex items-center justify-between gap-2 px-3 py-2">
               <div className="min-w-0">
                 <p className="truncate font-mono text-sm text-fg">{query.job_name}</p>
-                <p className="truncate text-xs text-fg-subtle">Saved {new Date(query.created_at).toLocaleDateString()}</p>
+                <p className="truncate text-xs text-fg-subtle">Saved {formatDate(query.created_at)}</p>
               </div>
               <div className="flex shrink-0 items-center gap-0.5">
                 <button

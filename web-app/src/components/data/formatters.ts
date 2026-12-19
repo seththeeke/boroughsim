@@ -1,28 +1,10 @@
 /*
- * Small formatting helpers scoped to the /data feature — the timestamp/
- * duration pair duplicates components/pipeline/formatters.ts on purpose
- * (each feature folder stays self-contained, same precedent as that
- * file's own doc comment); formatBytes/formatMillis are new, specific to
- * the query-performance stats WarehouseJobRun carries.
+ * Small formatting helpers scoped to the /data feature. The timestamp and
+ * duration helpers are defined once in format/dateTime.ts (#302);
+ * formatBytes/formatMillis are specific to WarehouseJobRun's query stats.
  */
 
-/** "Aug 16, 2026, 3:12 PM". */
-export function formatAbsoluteDateTime(iso: string): string {
-  return new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
-}
-
-/** "4m 12s" between two ISO timestamps, or up to `now` if `endIso` is null (still running). */
-export function formatDuration(startIso: string, endIso: string | null, now: Date = new Date()): string {
-  const start = new Date(startIso).getTime();
-  const end = endIso ? new Date(endIso).getTime() : now.getTime();
-  const totalSeconds = Math.max(0, Math.round((end - start) / 1000));
-
-  const minutes = Math.floor(totalSeconds / 60);
-  const seconds = totalSeconds % 60;
-
-  if (minutes === 0) return `${seconds}s`;
-  return `${minutes}m ${seconds}s`;
-}
+export { formatAbsoluteDateTime, formatDuration } from "../format/dateTime";
 
 /** "4.0 MB" / "128 KB" / "512 B" — null renders as an em dash by the caller, not here. */
 export function formatBytes(bytes: number): string {

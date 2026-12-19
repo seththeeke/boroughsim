@@ -1,12 +1,9 @@
 import type { ReactElement } from "react";
 import type { PollerMetrics } from "../models/pollerMetrics";
+import { formatAbsoluteDateTime } from "./format/dateTime";
 
 export interface PollerMetricsTableProps {
   metrics: PollerMetrics[];
-}
-
-function formatRanAt(ranAt: string): string {
-  return new Date(ranAt).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
 }
 
 function StatusBadge({ success }: { success: boolean }): ReactElement {
@@ -38,7 +35,7 @@ export function PollerMetricsTable({ metrics }: PollerMetricsTableProps): ReactE
       <tbody>
         {metrics.map((metric) => (
           <tr key={metric.ran_at} className="border-b border-line-soft">
-            <td className="py-2 pr-4 text-fg-muted">{formatRanAt(metric.ran_at)}</td>
+            <td className="py-2 pr-4 text-fg-muted">{formatAbsoluteDateTime(metric.ran_at)}</td>
             <td className="py-2 pr-4">
               <StatusBadge success={metric.success} />
             </td>
