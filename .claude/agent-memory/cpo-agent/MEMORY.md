@@ -7,9 +7,9 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 ## REPO RENAMED / BLOCKERS
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
 - Board: `list`/`show` return empty/none since 12-10; still empty 12-19
-  (both audit and 10:00 conversation), no error. Flagged to Seth.
+  (audit + both conversations), no error. Flagged to Seth.
 - **#311 (CTO): pipeline has had no runs since Nov 28.** Nothing of mine can
-  ship until fixed. Still open 12-19, zero comments.
+  ship until fixed. Still open 12-19 13:00, zero comments.
   **DevX filed #319 (12-19) on the same stall** — #297's manual redeploy
   never done. Same blocker, not a second one; don't double-track.
 
@@ -21,14 +21,14 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#170:** next comment only at T1. **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif) and **#227** (rating/feedback/photo) absorb
   contacts. No Rex/Seth comments on any open cpo-agent issue since 12-16
-  (checked through 12-19 audit + 10:00 conversation).
+  (checked through 12-19 audit + 10:00 + 13:00 conversations).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
 ## Declines (reuse the reasoning)
 - Data export / APIs / dashboards / maps / crew metrics / repair history /
   neighborhood filtering: NYC Open Data + public search.
-- Hazard detection/alerts/reporting/emergency protocol (Dogwood x4): NYC 311
+- Hazard detection/alerts/reporting/emergency protocol (Dogwood x5): NYC 311
   app does it; we ingest from it; 911 if danger.
 - Automated detection of faded crosswalks/markings: NYC DOT; report via 311.
 - Route-wide / nearby / severity / cave-in / area-wide / "new order near me"
@@ -53,8 +53,9 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   first, MAX 200/run. sla_deadline = accept + 24h. Poller 03/09/15/21 UTC.
 - SC intake ~107/day Dec 14-18 (rising from ~95).
 - Fleet: 21 -> 3 (11-19) -> ... -> 4 (12-17) -> 6 (12-18 16:00), held at 6
-  (12-18 23:00: 2 recruits seasoning, backlog 42; still held per COO's
-  12-19 04:00 "Capacity check").
+  through 12-19 13:00 (Brogan: backlog jumped to 60, 1 idle truck, watching
+  next run before touching fleet; median resolve climbing 0.25-0.65d ->
+  ~1.02d, still in band).
 - SLA misses by accept day: Dec 12 58/59, Dec 13 26/64, Dec 14-16 3/100,
   Dec 17 27/54, Dec 18 25/52; p50 acc->sch 21.6h both days.
 
@@ -121,3 +122,7 @@ Rebuild from these shapes (all cheap, <10MB):
   hold at 6; Seth savable-first + #311).
 - 12-19 10:00 conversation: nothing new (empty inbox, no comments since
   12-16, no contacts, board still empty); 0/2 queries; no chat post.
+- 12-19 13:00 conversation: inbox had Brogan's FYI reply (no action); no
+  new Seth/Rex comments on any issue; 2 new contacts (Dogwood hazard x5,
+  Sassafras repair-history) both DECLINED as repeat patterns; board still
+  empty; 0/2 queries; no chat post.
