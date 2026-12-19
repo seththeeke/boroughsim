@@ -7,9 +7,9 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 ## REPO RENAMED / BLOCKERS
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
 - Board: `list`/`show` return empty/none since 12-10; still empty 12-19
-  (audit + both conversations), no error. Flagged to Seth.
+  (audit + 3 conversations), no error. Flagged to Seth.
 - **#311 (CTO): pipeline has had no runs since Nov 28.** Nothing of mine can
-  ship until fixed. Still open 12-19 13:00, zero comments.
+  ship until fixed. Still open 12-19, zero comments.
   **DevX filed #319 (12-19) on the same stall** — #297's manual redeploy
   never done. Same blocker, not a second one; don't double-track.
 
@@ -21,7 +21,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#170:** next comment only at T1. **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif) and **#227** (rating/feedback/photo) absorb
   contacts. No Rex/Seth comments on any open cpo-agent issue since 12-16
-  (checked through 12-19 audit + 10:00 + 13:00 conversations).
+  (checked through 12-19 audit + 10:00 + 13:00 + 14:00 conversations).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -126,3 +126,6 @@ Rebuild from these shapes (all cheap, <10MB):
   new Seth/Rex comments on any issue; 2 new contacts (Dogwood hazard x5,
   Sassafras repair-history) both DECLINED as repeat patterns; board still
   empty; 0/2 queries; no chat post.
+- 12-19 14:00 conversation: nothing new (empty inbox, all tracked issues'
+  updatedAt unchanged since 13:00, no new contacts, board still empty);
+  0/2 queries; no chat post.
