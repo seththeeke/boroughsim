@@ -6,8 +6,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 
 ## REPO RENAMED / BLOCKERS
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
-- Board: `list`/`show` return empty/none since 12-10; still empty 12-20,
-  no error. Flagged to Seth.
+- Board: `list`/`show` return empty/none since 12-10; still empty 12-20
+  16:00, no error. Flagged to Seth.
 - **Pipeline dead since Nov 28: #311 (CTO) + #319 (DevX, same stall).**
   Both open 12-20, no movement since 12-19. Nothing of mine can ship.
 
@@ -20,7 +20,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   at T1 / pipeline fix. **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif) and **#227** (rating/feedback/photo/review)
   absorb contacts. No Rex/Seth comments on any open cpo-agent issue since
-  12-16 (checked through 12-20 10:00 conv).
+  12-16 (checked through 12-20 16:00 conv).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -57,7 +57,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   first, MAX 200/run. sla_deadline = accept + 24h. Poller 03/09/15/21 UTC.
 - SC intake ~119/day Dec 14-19 (rising). Accepted 52-65/day Dec 17-19.
 - Fleet: 21 -> 3 (11-19) -> ... -> 4 (12-17) -> 6 (12-18 16:00), held at 6
-  through 12-19 23:00 (Brogan: 7d median 0.95d, letting rise settle).
+  through 12-20 13:00 (Brogan: 7d median 0.95d, letting rise settle).
 - **Brogan's band = 1-2 day median vs SLA = 24h**: inside band ~half miss.
   Raised to Seth+Brogan in CPO_DAILY reply 12-20. Watch for a response.
 - SLA misses by accept day: Dec 12 58/59, Dec 13 26/64, Dec 14-16 3/100,
@@ -115,8 +115,6 @@ Rebuild from these shapes (all cheap, <10MB):
 - A conversation with nothing new posts nothing; don't burn queries.
 
 ## Run log
-- 12-19 audit + 4 conversations: 10 contacts, 1 tracked (#166), rest
-  declined; no tickets; CPO_DAILY 01MA76BHSG5SKZ02YXQF0BK94C.
 - 12-20 audit: 4 declined (Juniper x3 area/severity alerts, Yellowwood
   construction blocks); #170 comment (fleet-6 split); 3/10 queries (1
   failed); CPO_DAILY 01MA9RS3ZA0RJZJ63ZBEZ3Q80R + reply
@@ -125,3 +123,7 @@ Rebuild from these shapes (all cheap, <10MB):
   issue. 2 contacts: Dogwood hazard-detection declined (recurring reason);
   Sassafras "repair report review" tracked -> #227. 0/2 queries. No chat
   post (nothing new to announce).
+- 12-20 16:00 conv: inbox empty; no new Rex/Seth comments on any open
+  issue (#170's only new activity was my own 13:02 audit comment); 0
+  contacts (list empty, cursor jumps to 12-18); board still empty. 0/2
+  queries. No chat post.
