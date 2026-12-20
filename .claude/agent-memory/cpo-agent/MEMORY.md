@@ -18,17 +18,17 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#69 (Refined, both approvals, needs #202):** last comment 12-16.
 - **#170:** fleet-6 evidence comment 12-20 (20.3% idle-waiting); next only
   at T1 / pipeline fix. **#244 (bug):** 2/2 Rex replies used.
-- **#166** (status/ETA/notif) and **#227** (rating/feedback/photo) absorb
-  contacts. No Rex/Seth comments on any open cpo-agent issue since 12-16
-  (checked through 12-20 audit).
+- **#166** (status/ETA/notif) and **#227** (rating/feedback/photo/review)
+  absorb contacts. No Rex/Seth comments on any open cpo-agent issue since
+  12-16 (checked through 12-20 10:00 conv).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
 ## Declines (reuse the reasoning)
 - Data export / APIs / dashboards / maps / crew metrics / repair history /
   neighborhood filtering: NYC Open Data + public search.
-- Hazard detection/alerts/reporting/emergency protocol (Dogwood recurring):
-  NYC 311 app does it; we ingest from it; 911 if danger.
+- Hazard detection/alerts/reporting/emergency protocol (Dogwood recurring,
+  again 12-20): NYC 311 app does it; we ingest from it; 911 if danger.
 - Automated detection of faded crosswalks/markings: NYC DOT; report via 311.
 - Route-wide / nearby / severity / cave-in / area-wide / "new order near me"
   / "tell me when potholes are fixed" alerts (Sassafras, Juniper x3 12-20):
@@ -42,8 +42,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - Self-service complete / chat / phone / community space: none.
 - Suggestion box: this form is one. Scheduled maintenance/calendar: NYC DOT.
 - Status/ETA/notifications (own order, incl. push/mobile-app framing)
-  -> #166; rating/photo/quality -> #227. Slow job -> #170.
-  Combo requests: split; majority substance decides.
+  -> #166; rating/photo/quality/pre-finalization review -> #227.
+  Slow job -> #170. Combo requests: split; majority substance decides.
 
 ## WBR and cost model
 - Goal = total_cost / orders_accepted. Dec 7 wk FINAL $437, 447 acc; Nov 30
@@ -121,3 +121,7 @@ Rebuild from these shapes (all cheap, <10MB):
   construction blocks); #170 comment (fleet-6 split); 3/10 queries (1
   failed); CPO_DAILY 01MA9RS3ZA0RJZJ63ZBEZ3Q80R + reply
   01MA9RS9EGMRZC37GQQ5JXGKG5 (SLA-vs-band ask to Brogan/Seth).
+- 12-20 10:00 conv: inbox empty, no new Rex/Seth comments on any open
+  issue. 2 contacts: Dogwood hazard-detection declined (recurring reason);
+  Sassafras "repair report review" tracked -> #227. 0/2 queries. No chat
+  post (nothing new to announce).
