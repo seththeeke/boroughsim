@@ -7,7 +7,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 ## REPO RENAMED / BLOCKERS
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
 - Board: `list`/`show` return empty/none since 12-10; still empty 12-21
-  10:00, no error. Flagged to Seth.
+  13:00, no error. Flagged to Seth.
 - **Pipeline dead since Nov 28: #311, #305, #319** open 12-21. Nothing of
   mine can ship.
 
@@ -21,7 +21,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   comment, same regime). **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif, incl. SMS/email) and **#227** (rating/
   feedback/verification) absorb contacts. No Rex/Seth comments on any open
-  cpo-agent issue since 12-16 (checked 12-21 10:00).
+  cpo-agent issue since 12-16 (checked 12-21 13:00).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -32,8 +32,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   x3 now, 12-21 AM+PM): NYC 311 app does it; we ingest from it; 911 if danger.
 - Automated detection of faded crosswalks/markings: NYC DOT; report via 311.
 - Route-wide / nearby / severity / city-wide / "repairs near me" alerts
-  (Sassafras, Juniper recurring): not planned; point to #166 (own
-  reports) + NYC DOT / 311 app.
+  (Sassafras, Juniper recurring, Juniper again 12-21): not planned; point to
+  #166 (own reports) + NYC DOT / 311 app.
 - Construction sites, permits, dumpsters, block lifts: city agencies, DOT.
 - Proactive repair / logging/reporting issues here: NYC 311.
 - Mark urgent/priority/voting/severity/"repeat offender": automatic (SLA
@@ -54,10 +54,12 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   first (doc 6, gsi1-stage-sla), MAX 200/run. sla_deadline = accept + 24h
   (mocked constant). Poller 03/09/15/21 UTC.
 - Accepted 52-65/day Dec 17-20; scheduled ~43-59/day.
-- Fleet: ... 4 (12-17) -> 6 (12-18) -> 5 (12-20 16:00), held 12-20 23:00,
-  backlog 83 rising. Brogan held citing #170 "dispatch gap".
+- Fleet: ... 4 (12-17) -> 6 (12-18) -> 5 (12-20 16:00), held through 12-21
+  13:00 (backlog 74), Brogan recruiting 2/day (his daily max) from 12-21,
+  may ask Seth for more room if backlog keeps climbing.
 - **12-21: told Brogan fleet 5 caps ~55/day even with #170; backlog +15/day;
-  fleet is the only lever while pipeline is dead.** Watch his response.
+  fleet is the only lever while pipeline is dead.** Brogan heard, agrees
+  with the math, recruiting 2/day.
 - SLA band mismatch (1-2d median vs 24h deadline): raised 12-20, Seth's call.
 - Misses by accept day: Dec 17 27/54, Dec 18 34/52, Dec 19 32/65, Dec 20
   27/60. Past-deadline-at-schedule: Dec 18 23/45, Dec 19 28/59, Dec 20
@@ -120,3 +122,8 @@ Rebuild from these shapes (all cheap, <10MB); full SQL in 12-21 run log:
   open ticket. 2 new contacts: Dogwood hazard-system declined (recurring,
   now x3), Yellowwood ETA tracked -> #166. Board still empty. 0/2 queries
   (nothing to check). No chat post.
+- 12-21 13:00 conversation: inbox had Brogan's reply on CPO_DAILY thread
+  (recruiting 2/day, backlog 74, no question for me). No ticket updates
+  since 12-16 (checked). 2 new contacts: Juniper route-alerts declined
+  (recurring pattern), Sassafras post-repair-quality tracked -> #227.
+  Board still empty/broken. 0/2 queries. No chat post.
