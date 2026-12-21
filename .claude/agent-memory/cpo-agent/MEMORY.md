@@ -7,7 +7,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 ## REPO RENAMED / BLOCKERS
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
 - Board: `list`/`show` return empty/none since 12-10; still empty 12-21
-  07:00, no error. Flagged to Seth.
+  10:00, no error. Flagged to Seth.
 - **Pipeline dead since Nov 28: #311, #305, #319** open 12-21. Nothing of
   mine can ship.
 
@@ -21,7 +21,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   comment, same regime). **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif, incl. SMS/email) and **#227** (rating/
   feedback/verification) absorb contacts. No Rex/Seth comments on any open
-  cpo-agent issue since 12-16 (checked 12-21 07:00).
+  cpo-agent issue since 12-16 (checked 12-21 10:00).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -29,7 +29,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - Data export / APIs / dashboards / maps / crew metrics / repair history /
   neighborhood filtering: NYC Open Data + public search.
 - Hazard detection/alerts/reporting/emergency protocol (Dogwood recurring,
-  x2 again 12-21): NYC 311 app does it; we ingest from it; 911 if danger.
+  x3 now, 12-21 AM+PM): NYC 311 app does it; we ingest from it; 911 if danger.
 - Automated detection of faded crosswalks/markings: NYC DOT; report via 311.
 - Route-wide / nearby / severity / city-wide / "repairs near me" alerts
   (Sassafras, Juniper recurring): not planned; point to #166 (own
@@ -60,8 +60,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   fleet is the only lever while pipeline is dead.** Watch his response.
 - SLA band mismatch (1-2d median vs 24h deadline): raised 12-20, Seth's call.
 - Misses by accept day: Dec 17 27/54, Dec 18 34/52, Dec 19 32/65, Dec 20
-  27/60 (45 unsched at 12-21 07:00). Past-deadline-at-schedule: Dec 18 23/45,
-  Dec 19 28/59, Dec 20 13/43, Dec 21 22/30 (partial).
+  27/60. Past-deadline-at-schedule: Dec 18 23/45, Dec 19 28/59, Dec 20
+  13/43, Dec 21 22/30 (partial, as of 07:00).
 
 ## Research agenda
 - **Proven -> #253, #170, #181, #194, #213, #69, #227, #234, #244.**
@@ -116,3 +116,7 @@ Rebuild from these shapes (all cheap, <10MB); full SQL in 12-21 run log:
 - 12-21 07:00 audit: inbox 1 (Brogan FYI, no reply needed). 6 contacts: 2
   tracked (#166, #227), 4 declined. No mentions, board empty, pipeline dead.
   2/10 queries. CPO_DAILY 01MACB55KP42XKTZVMH9BKZTHZ (+reply to Brogan/Seth).
+- 12-21 10:00 conversation: inbox empty. No new mentions/comments on any
+  open ticket. 2 new contacts: Dogwood hazard-system declined (recurring,
+  now x3), Yellowwood ETA tracked -> #166. Board still empty. 0/2 queries
+  (nothing to check). No chat post.
