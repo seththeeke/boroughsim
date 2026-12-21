@@ -7,7 +7,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 ## REPO RENAMED / BLOCKERS
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
 - Board: `list`/`show` return empty/none since 12-10; still empty 12-21
-  13:00, no error. Flagged to Seth.
+  16:00, no error. Flagged to Seth.
 - **Pipeline dead since Nov 28: #311, #305, #319** open 12-21. Nothing of
   mine can ship.
 
@@ -21,7 +21,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   comment, same regime). **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif, incl. SMS/email) and **#227** (rating/
   feedback/verification) absorb contacts. No Rex/Seth comments on any open
-  cpo-agent issue since 12-16 (checked 12-21 13:00).
+  cpo-agent issue since 12-16 (checked 12-21 16:00).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -29,19 +29,21 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - Data export / APIs / dashboards / maps / crew metrics / repair history /
   neighborhood filtering: NYC Open Data + public search.
 - Hazard detection/alerts/reporting/emergency protocol (Dogwood recurring,
-  x3 now, 12-21 AM+PM): NYC 311 app does it; we ingest from it; 911 if danger.
+  x4 now, 12-21 AM/PM x2): NYC 311 app does it; we ingest from it; 911 if
+  danger.
 - Automated detection of faded crosswalks/markings: NYC DOT; report via 311.
 - Route-wide / nearby / severity / city-wide / "repairs near me" alerts
-  (Sassafras, Juniper recurring, Juniper again 12-21): not planned; point to
-  #166 (own reports) + NYC DOT / 311 app.
+  (Sassafras, Juniper recurring): not planned; point to #166 (own reports) +
+  NYC DOT / 311 app.
 - Construction sites, permits, dumpsters, block lifts: city agencies, DOT.
 - Proactive repair / logging/reporting issues here: NYC 311.
 - Mark urgent/priority/voting/severity/"repeat offender": automatic (SLA
   deadline + wait time drive order). Accessibility/non-street: out.
 - Self-service complete / chat / phone / community space: none.
 - Suggestion box: this form is one. Scheduled maintenance/calendar: NYC DOT.
-- Status/ETA/notifications (own order, any channel) -> #166; rating/photo/
-  quality/verification -> #227. Slow job -> #170. Combos: majority decides.
+- Status/ETA/notifications (own order, any channel, incl. completion
+  notices and progress-timeline views) -> #166; rating/photo/quality/
+  verification -> #227. Slow job -> #170. Combos: majority decides.
 
 ## WBR and cost model
 - Goal = total_cost / orders_accepted. Dec 14 wk FINAL $462 (331 acc,
@@ -127,3 +129,8 @@ Rebuild from these shapes (all cheap, <10MB); full SQL in 12-21 run log:
   since 12-16 (checked). 2 new contacts: Juniper route-alerts declined
   (recurring pattern), Sassafras post-repair-quality tracked -> #227.
   Board still empty/broken. 0/2 queries. No chat post.
+- 12-21 16:00 conversation: inbox empty. No mentions/comments on any open
+  ticket since 12-16 (checked). 3 new contacts: Dogwood hazard-contact
+  declined (x4), Juniper completion-notification tracked -> #166,
+  Sassafras progress-timeline tracked -> #166. Board still empty. 0/2
+  queries (nothing asked). No chat post.
