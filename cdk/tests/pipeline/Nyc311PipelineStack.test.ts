@@ -287,7 +287,7 @@ describe("Nyc311PipelineStack", () => {
     });
   });
 
-  it("also denies the nyc311 CLI user direct CloudFormation mutation on Nyc311-Test, Nyc311-Prod and the customer stack only, closing the AdministratorAccess fallback", () => {
+  it("also denies the nyc311 CLI user direct CloudFormation mutation on the app, Team Chat and customer stacks, closing the AdministratorAccess fallback", () => {
     template.hasResourceProperties("AWS::IAM::Policy", {
       PolicyName: "Nyc311DenyDirectDeploy",
       Users: ["seththeeke-cli"],
@@ -306,13 +306,33 @@ describe("Nyc311PipelineStack", () => {
             ],
             Resource: [
               "arn:aws:cloudformation:us-east-1:178280182163:stack/Nyc311-Test/*",
+              "arn:aws:cloudformation:us-east-1:178280182163:stack/Nyc311TeamChat-Test/*",
               "arn:aws:cloudformation:us-east-1:178280182163:stack/Nyc311-Prod/*",
+              "arn:aws:cloudformation:us-east-1:178280182163:stack/Nyc311TeamChat-Prod/*",
               "arn:aws:cloudformation:us-east-1:178280182163:stack/Nyc311Customer-Prod/*",
             ],
           }),
         ]),
       }),
     });
+  });
+
+  it("denies direct CloudFormation mutation on every stack any pipeline stage deploys, so a new stack can't be left out (#312)", () => {
+    const [pipeline] = Object.values(template.findResources("AWS::CodePipeline::Pipeline"));
+    const stages = pipeline.Properties.Stages as { Actions: { Configuration?: { StackName?: string } }[] }[];
+    const deployed = new Set(
+      stages.flatMap((stage) => stage.Actions.map((action) => action.Configuration?.StackName)).filter(
+        (name): name is string => typeof name === "string" && name !== "TestPipelineStack"
+      )
+    );
+    const [policy] = Object.values(template.findResources("AWS::IAM::Policy", { Properties: { PolicyName: "Nyc311DenyDirectDeploy" } }));
+    const statements = policy.Properties.PolicyDocument.Statement as { Sid?: string; Resource: string[] }[];
+    const denied = statements.find((statement) => statement.Sid === "DenyDirectCloudFormationMutation")?.Resource ?? [];
+
+    expect(deployed.size).toBe(5);
+    for (const stackName of deployed) {
+      expect(denied).toContain(`arn:aws:cloudformation:us-east-1:178280182163:stack/${stackName}/*`);
+    }
   });
 
   it("deploys the customer as its own stage after DeployProd, so BoroughSim's Prod deploy finishes first (13-customer-simulation.md)", () => {

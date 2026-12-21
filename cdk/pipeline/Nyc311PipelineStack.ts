@@ -17,6 +17,7 @@ import { createCoveragePublishStep } from "./Nyc311CoveragePublishStep";
 import { createIntegrationTestStep } from "./Nyc311IntegrationTestStep";
 import { NODE_22_INSTALL_COMMANDS } from "./node22InstallCommands";
 import { NPM_CI } from "./npmCiCommand";
+import { APP_STACK_NAME_BY_ENV } from "./stackNames";
 import { WEBSITE_HOSTING_TARGETS } from "./websiteHostingTargets";
 
 /*
@@ -236,7 +237,7 @@ export class Nyc311PipelineStack extends Stack {
       input: source,
       installCommands: NODE_22_INSTALL_COMMANDS,
       commands: [
-        `cd cdk && ${NPM_CI} && npx cdk diff Nyc311-Prod --app "npx ts-node --prefer-ts-exts bin/pipeline.ts" || true`,
+        `cd cdk && ${NPM_CI} && npx cdk diff ${APP_STACK_NAME_BY_ENV.PROD} --app "npx ts-node --prefer-ts-exts bin/pipeline.ts" || true`,
       ],
     });
 
@@ -288,7 +289,8 @@ export class Nyc311PipelineStack extends Stack {
      * customer is touched and a failed customer deploy leaves it as it was.
      * Prod only: there is no Test customer.
      */
-    pipeline.addStage(new Nyc311CustomerStage(this, "DeployCustomer", { env }));
+    const deployCustomerStage = new Nyc311CustomerStage(this, "DeployCustomer", { env });
+    pipeline.addStage(deployCustomerStage);
 
     /*
      * Must build the pipeline before reaching into the underlying
@@ -428,9 +430,10 @@ export class Nyc311PipelineStack extends Stack {
          * Suspenders: `seththeeke-cli` has `AdministratorAccess` directly,
          * so it could fall back to mutating CloudFormation with ambient
          * credentials once the AssumeRole deny blocks the deploy role.
-         * This denies that fallback on Test/Prod specifically. Excludes
-         * this pipeline stack itself — `nyc311` keeps direct access here
-         * as the recovery path for a broken Synth step.
+         * This denies that fallback on every stack a deploy stage holds
+         * (#312: read off the stages, so a new stack can't be missed).
+         * Excludes this pipeline stack itself — `nyc311` keeps direct
+         * access here as the recovery path for a broken Synth step.
          */
         new iam.PolicyStatement({
           sid: "DenyDirectCloudFormationMutation",
@@ -443,11 +446,9 @@ export class Nyc311PipelineStack extends Stack {
             "cloudformation:ExecuteChangeSet",
             "cloudformation:DeleteChangeSet",
           ],
-          resources: [
-            `arn:aws:cloudformation:${this.region}:${this.account}:stack/Nyc311-Test/*`,
-            `arn:aws:cloudformation:${this.region}:${this.account}:stack/Nyc311-Prod/*`,
-            `arn:aws:cloudformation:${this.region}:${this.account}:stack/Nyc311Customer-Prod/*`,
-          ],
+          resources: [deployTestStage, deployProdStage, deployCustomerStage]
+            .flatMap((stage) => stage.node.children.filter((child): child is Stack => Stack.isStack(child)))
+            .map((stack) => `arn:aws:cloudformation:${this.region}:${this.account}:stack/${stack.stackName}/*`),
         }),
       ],
     });
