@@ -2,20 +2,11 @@ import { Stage, StageProps, CfnOutput } from "aws-cdk-lib";
 import type { Construct } from "constructs";
 import { Nyc311Stack, Nyc311Environment } from "../stack/Nyc311Stack";
 import { Nyc311TeamChatStack } from "../teamChat/Nyc311TeamChatStack";
+import { APP_STACK_NAME_BY_ENV, TEAM_CHAT_STACK_NAME_BY_ENV } from "./stackNames";
 
 export interface Nyc311AppStageProps extends StageProps {
   envName: Nyc311Environment;
 }
-
-const STACK_NAME_BY_ENV: Record<Nyc311Environment, string> = {
-  TEST: "Nyc311-Test",
-  PROD: "Nyc311-Prod",
-};
-
-const TEAM_CHAT_STACK_NAME_BY_ENV: Record<Nyc311Environment, string> = {
-  TEST: "Nyc311TeamChat-Test",
-  PROD: "Nyc311TeamChat-Prod",
-};
 
 /**
  * Wraps `Nyc311Stack` for one environment as a CDK Pipelines `Stage`. The
@@ -39,7 +30,7 @@ export class Nyc311AppStage extends Stage {
     const nyc311Stack = new Nyc311Stack(this, "Nyc311Stack", {
       env: props.env,
       envName: props.envName,
-      stackName: STACK_NAME_BY_ENV[props.envName],
+      stackName: APP_STACK_NAME_BY_ENV[props.envName],
     });
 
     this.apiUrlOutput = nyc311Stack.apiUrlOutput;
