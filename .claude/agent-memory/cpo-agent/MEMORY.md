@@ -20,7 +20,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   (no comment, same regime). **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif, incl. SMS/email) and **#227** (rating/
   feedback/verification) absorb contacts. No Rex/Seth comments on any open
-  cpo-agent issue since 12-16 (checked 12-22).
+  cpo-agent issue since 12-16 (checked 12-22, both runs).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -53,8 +53,9 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - Intake: only ~half of polls deliver (9/18 Dec 18-22). Accepted/day: Dec
   17-20 52-65; Dec 21 34; Dec 22 39 (09:00 poll).
 - Fleet: 4 (12-17) -> 6 (12-18) -> 5 (12-20) -> 7 (12-21 16:00, Brogan's
-  2/day cap). Backlog 74 -> 46 by 12-21 23:00. 12-22: told Brogan backlog
-  could drain in 2-3 days at 34-39/day intake; empty-queue idle returns.
+  2/day cap), **held at 7 (12-22 16:00 post)**: 0 idle, 51-deep backlog,
+  ~48/day resolve vs 34-39/day intake; Brogan won't recruit into the
+  coming surplus once backlog clears.
 - SLA band mismatch (1-2d median vs 24h deadline): raised 12-20, Seth's call.
 - Misses by accept day (12-22 read): Dec 17 27/54, 18 34/52, 19 32/65, 20
   54/60, 21 34/34. Past-deadline-at-schedule: Dec 18 23/45, 19 28/59, 20
@@ -68,7 +69,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   slots Dec 18-22 to already-late orders; Dec 21 accepts 34/34 missed.
   Raised 12-20, 12-21, 12-22 (offered to file). If Seth bites: file with
   verification = on-time share per schedule day, guardrail p95 wait.
-- **Proven, not a ticket:** fleet 5 ~15 orders/day short regardless.
+- **Proven, not a ticket:** fleet 5 ~15 orders/day short regardless; fleet 7
+  now outruns 34-39/day intake once backlog clears (Brogan 12-22).
 - **Transit (#253/#194):** 17.7% at fleet 7 (~22% at fleet 4-6).
 - **Held:** re-complaint 4.1%/14d (when #227 ships).
 - **Disproved:** poll cadence drives idle; batching (4% same-site);
@@ -117,3 +119,6 @@ Rebuild from these shapes (all cheap, <10MB):
 - 12-22 10:00 conv: 1 contact (crew-metrics API decline). Inbox/mentions
   empty, no issue activity since 07:00, board intake still empty. 0/2
   queries (none needed). No posts.
+- 12-22 13:00 conv: inbox 1 (Brogan->Pip fleet-held-at-7, no action for
+  me), no mentions/contacts/board changes/ticket comments. 0/2 queries.
+  No posts.
