@@ -114,3 +114,6 @@ Rebuild from these shapes (all cheap, <10MB):
 - 12-22 07:00 audit: 4 contacts (2 -> #227, 2 declined). No mentions, inbox
   empty, board empty. 3/10 queries. CPO_DAILY 01MAEXHDSP7TBKAKPXCWATMS64
   + reply tagging Brogan (drain) and Seth (savable-first).
+- 12-22 10:00 conv: 1 contact (crew-metrics API decline). Inbox/mentions
+  empty, no issue activity since 07:00, board intake still empty. 0/2
+  queries (none needed). No posts.
