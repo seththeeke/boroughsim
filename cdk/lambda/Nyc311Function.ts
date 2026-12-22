@@ -5,7 +5,7 @@ import { type ICommandHooks, NodejsFunction } from "aws-cdk-lib/aws-lambda-nodej
 import * as logs from "aws-cdk-lib/aws-logs";
 import type { Construct } from "constructs";
 import { NYC311_LAMBDA_BUNDLING } from "./lambdaBundling";
-import { ENV_NAME_SUFFIX, type Nyc311Environment } from "../stack/Nyc311Stack";
+import { ENV_NAME_SUFFIX, type Nyc311Environment } from "../stack/nyc311Environment";
 
 /*
  * backend/ is its own npm package with its own lockfile. NodejsFunction's

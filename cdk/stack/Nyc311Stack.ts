@@ -69,25 +69,14 @@ import { Nyc311OperatorProjectionsTopic } from "../lambda/Nyc311OperatorProjecti
 import { Nyc311OperatorsStreamFanOutLambda } from "../lambda/Nyc311OperatorsStreamFanOutLambda";
 import { Nyc311CostBudget } from "./Nyc311CostBudget";
 
-/* Enum-like discriminator, ALL_CAPS per CLAUDE.md §6. */
-export type Nyc311Environment = "TEST" | "PROD";
+import { ENV_NAME_SUFFIX, type Nyc311Environment } from "./nyc311Environment";
+
+/* Defined in the leaf module nyc311Environment.ts (#321); re-exported for existing importers. */
+export { ENV_NAME_SUFFIX, type Nyc311Environment };
 
 export interface Nyc311StackProps extends StackProps {
   envName: Nyc311Environment;
 }
-
-/*
- * The shared per-environment physical-name suffix, per CLAUDE.md §5.3 —
- * every named resource in this stack is suffixed this way (not just
- * tagged) so it's identifiable at a glance in the console/CLI, not only
- * by which CloudFormation stack it belongs to. Title-case, not ALL_CAPS —
- * physical infrastructure names follow their own convention, per
- * CLAUDE.md §6's carve-out.
- */
-export const ENV_NAME_SUFFIX: Record<Nyc311Environment, string> = {
-  TEST: "Test",
-  PROD: "Prod",
-};
 
 /*
  * 8-domain-name-assignment.md — the registered domain and its Route 53
