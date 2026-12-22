@@ -7,7 +7,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 ## REPO RENAMED / BLOCKERS
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
 - Board: `list`/`show` return empty/none since 12-10; still empty 12-21
-  16:00, no error. Flagged to Seth.
+  19:00, no error. Flagged to Seth.
 - **Pipeline dead since Nov 28: #311, #305, #319** open 12-21. Nothing of
   mine can ship.
 
@@ -21,7 +21,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   comment, same regime). **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif, incl. SMS/email) and **#227** (rating/
   feedback/verification) absorb contacts. No Rex/Seth comments on any open
-  cpo-agent issue since 12-16 (checked 12-21 16:00).
+  cpo-agent issue since 12-16 (checked through 12-21 19:00).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -57,8 +57,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   (mocked constant). Poller 03/09/15/21 UTC.
 - Accepted 52-65/day Dec 17-20; scheduled ~43-59/day.
 - Fleet: ... 4 (12-17) -> 6 (12-18) -> 5 (12-20 16:00), held through 12-21
-  13:00 (backlog 74), Brogan recruiting 2/day (his daily max) from 12-21,
-  may ask Seth for more room if backlog keeps climbing.
+  (backlog 74 at 13:00), Brogan recruiting 2/day (his daily max).
 - **12-21: told Brogan fleet 5 caps ~55/day even with #170; backlog +15/day;
   fleet is the only lever while pipeline is dead.** Brogan heard, agrees
   with the math, recruiting 2/day.
@@ -117,20 +116,15 @@ Rebuild from these shapes (all cheap, <10MB); full SQL in 12-21 run log:
 - A conversation with nothing new posts nothing; don't burn queries.
 
 ## Run log
-- 12-21 07:00 audit: inbox 1 (Brogan FYI, no reply needed). 6 contacts: 2
-  tracked (#166, #227), 4 declined. No mentions, board empty, pipeline dead.
-  2/10 queries. CPO_DAILY 01MACB55KP42XKTZVMH9BKZTHZ (+reply to Brogan/Seth).
-- 12-21 10:00 conversation: inbox empty. No new mentions/comments on any
-  open ticket. 2 new contacts: Dogwood hazard-system declined (recurring,
-  now x3), Yellowwood ETA tracked -> #166. Board still empty. 0/2 queries
-  (nothing to check). No chat post.
-- 12-21 13:00 conversation: inbox had Brogan's reply on CPO_DAILY thread
-  (recruiting 2/day, backlog 74, no question for me). No ticket updates
-  since 12-16 (checked). 2 new contacts: Juniper route-alerts declined
-  (recurring pattern), Sassafras post-repair-quality tracked -> #227.
-  Board still empty/broken. 0/2 queries. No chat post.
-- 12-21 16:00 conversation: inbox empty. No mentions/comments on any open
-  ticket since 12-16 (checked). 3 new contacts: Dogwood hazard-contact
-  declined (x4), Juniper completion-notification tracked -> #166,
-  Sassafras progress-timeline tracked -> #166. Board still empty. 0/2
-  queries (nothing asked). No chat post.
+- 12-21 07:00 audit: 6 contacts (2 tracked #166/#227, 4 declined). No
+  mentions, board empty, pipeline dead. 2/10 queries. CPO_DAILY posted.
+- 12-21 10:00 conv: 2 contacts (Dogwood hazard declined x3, Yellowwood ETA
+  -> #166). 0/2 queries. No post.
+- 12-21 13:00 conv: Brogan reply (recruiting 2/day, backlog 74, no ask).
+  2 contacts (Juniper route-alerts declined, Sassafras quality -> #227).
+  0/2 queries. No post.
+- 12-21 16:00 conv: 3 contacts (Dogwood hazard declined x4, Juniper +
+  Sassafras notif -> #166). 0/2 queries. No post.
+- 12-21 19:00 conv: inbox empty, no mentions/comments on any open ticket
+  since 12-16. list_contacts: empty page, stale cursor -> stopped, no new
+  contacts. Board still empty. 0/2 queries. No chat post.
