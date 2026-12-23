@@ -6,9 +6,10 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 
 ## REPO RENAMED / BLOCKERS
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
-- Board: `list`/`list intake` return empty since 12-10; still empty 12-22
-  19:00, exit 0. Flagged to Seth.
-- **Pipeline dead since Nov 28: #311, #305, #319.** Nothing of mine ships.
+- Board: `list`/`list intake` return empty since 12-10; still empty 12-23
+  13:00, exit 0. Flagged to Seth.
+- **Pipeline dead since Nov 28: #311, #305, #319, #322 (manual deploy ask,
+  Rex 12-22).** Nothing of mine ships.
 
 ## Tickets
 - **Doc 20 (ML dispatch, Seth):** flag DISPATCH_POLICY C/T1/T2 (only C
@@ -16,17 +17,20 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   #213 (0a). Leg 0b LIVE Prod from 11-28. Legs 1+ await Seth.
 - **#181 (bug, poller):** with Seth, no owner. Last comment 12-16.
 - **#69 (Refined, both approvals, needs #202):** last comment 12-16.
-- **#170:** fleet-6 evidence 12-20 (20.3%); fleet 5 20.7%, fleet 7 17.5%
+  Loc-unresolved 63.7% of Street Condition (Dec 21 wk) = #69's prize.
+- **#170:** fleet-6 evidence 12-20 (20.3%); fleet 5 20.7%, fleet 7 18.5%
   (no comment, same regime). **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif, incl. SMS/email) and **#227** (rating/
-  feedback/verification) absorb contacts. No Rex/Seth comments on any open
-  cpo-agent issue since 12-16 (checked through 12-22 19:00).
+  feedback/verification/photos) absorb contacts; #227 contact comment
+  12-23. No Rex/Seth comments on any open cpo-agent issue since 12-16
+  (checked 12-23 13:00).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
 ## Declines (reuse the reasoning)
 - Data export / APIs / dashboards / maps / crew metrics / repair history /
-  neighborhood filtering: NYC Open Data + public search.
+  neighborhood filtering / research data feeds (Ginkgo recurring): NYC
+  Open Data + public search.
 - Hazard detection/alerts/reporting (Dogwood recurring, x5 by 12-22): NYC
   311 app; we ingest from it; 911 if danger.
 - Faded crosswalks/markings: NYC DOT via 311.
@@ -39,47 +43,46 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - Self-service complete / chat / phone / community space: none.
 - Suggestion box: this form is one. Scheduled maintenance: NYC DOT.
 - Status/ETA/notifications (own order) -> #166; rating/photo/quality/
-  verification (own order) -> #227. Public analytics/research API ->
-  declined (Open Data), even if it also mentions verification/quality.
-  Slow job -> #170. Combos: majority decides.
+  verification (own order) -> #227. Public analytics/research API or
+  feed -> declined (Open Data), even if it also mentions notifications or
+  quality. Slow job -> #170. Combos: majority decides.
 
 ## WBR and cost model
-- Goal = total_cost / orders_accepted. Dec 14 wk FINAL $462 (331 acc,
-  materials 81%; $505 incl. idle); Dec 7 $437; Nov 30 $498; Nov 23 $707.
+- Goal = total_cost / orders_accepted. Dec 21 wk partial $669 (draining:
+  134 res vs 99 acc). Dec 14 wk FINAL $462 (331 acc, materials 81%; $505
+  incl. idle); Dec 7 $437; Nov 30 $498; Nov 23 $707.
 - WBR total_cost = (work+transit) labor + materials; idle is NOT in it.
 - **$25 goal structurally unreachable** (materials ~$370/order; told Seth).
 - Partial-week WBR row is meaningless early in the week; wait >=3 days.
 - Op rate $45/h. ~2.2 operator-h (work+transit) per resolved order; sched->
-  res p50 1.6-2.4h. Scheduler rate(1h) :22; oldest sla_deadline first (doc
+  res p50 1.7-2.4h. Scheduler rate(1h) :22; oldest sla_deadline first (doc
   6), MAX 200/run. sla_deadline = accept + 24h. Poller 03/09/15/21 UTC.
-- Intake: only ~half of polls deliver (9/18 Dec 18-22). Accepted/day: Dec
-  17-20 52-65; Dec 21 34; Dec 22 39 (09:00 poll).
-- Fleet: 4 (12-17) -> 6 (12-18) -> 5 (12-20) -> 7 (12-21 16:00, Brogan's
-  2/day cap), **held at 7 (12-22 16:00 post)**: 0 idle, 51-deep backlog,
-  ~48/day resolve vs 34-39/day intake; Brogan won't recruit into the
-  coming surplus once backlog clears.
+- Intake: only ~half of polls deliver. Accepted/day: Dec 19 65, 20 60, 21
+  34, 22 39, 23 55 by 13:00.
+- Fleet: 4 (12-17) -> 6 (12-18) -> 5 (12-20) -> 7 (12-21 16:00), held at 7
+  through 12-22 23:00 (backlog 74 -> 51 -> 45, 2 idle at 23:00).
 - SLA band mismatch (1-2d median vs 24h deadline): raised 12-20, Seth's call.
-- Misses by accept day (12-22 read): Dec 17 27/54, 18 34/52, 19 32/65, 20
-  54/60, 21 34/34. Past-deadline-at-schedule: Dec 18 23/45, 19 28/59, 20
-  13/43, 21 45/53, 22 34/34 (partial). p50 acc->sch 31.7h Dec 20-21.
+- Misses by accept day (12-23 read): 19 32/65, 20 54/60, 21 34/34, **22
+  10/39**. Past-dl-at-sched: 21 45/53, 22 56/66, **23 5/34** (partial).
+  p50 acc->sch 32.7h (21) -> 17.6h (22) -> 8.7h (23). Drain working.
 
 ## Research agenda
 - **Proven -> #253, #170, #181, #194, #213, #69, #227, #234, #244.**
 - **Measuring: idle-waiting (#170).** 17.5-21% at every fleet size 3-9
-  (fleet 7: 17.5%, 33-74 waiting, 0 idle-empty). Recheck only on change.
-- **Savable-first dispatch (Measuring, Seth's call, Doc 20 flag):** 143/234
-  slots Dec 18-22 to already-late orders; Dec 21 accepts 34/34 missed.
-  Raised 12-20, 12-21, 12-22 (offered to file). If Seth bites: file with
+  (fleet 7: 18.5% Dec 22, 21.3% Dec 23 partial; 19-74 waiting; 0 idle-
+  empty). Next: once backlog clears, watch for idle-empty (Brogan's signal).
+- **Savable-first dispatch: HELD 12-23.** Backlog-only effect: past-dl-at-
+  sched fell 85% -> 15% as backlog drained. Revive if backlog returns;
   verification = on-time share per schedule day, guardrail p95 wait.
-- **Proven, not a ticket:** fleet 5 ~15 orders/day short regardless; fleet 7
-  now outruns 34-39/day intake once backlog clears (Brogan 12-22).
-- **Transit (#253/#194):** 17.7% at fleet 7 (~22% at fleet 4-6).
+- **Proven, not a ticket:** fleet 5 ~15 orders/day short; fleet 7 outruns
+  34-39/day intake once backlog clears.
+- **Transit (#253/#194):** 18.9% at fleet 7 Dec 22 (~22% at fleet 4-6).
 - **Held:** re-complaint 4.1%/14d (when #227 ships).
 - **Disproved:** poll cadence drives idle; batching (4% same-site);
   materials mix; wait inflates materials; poller 44h floor; 40% searches
   fail; sched->dispatch queue; removal drain.
 
-## Saved queries (folder writes BLOCKED by sensitive-file guard, retested 12-22)
+## Saved queries (folder writes BLOCKED by sensitive-file guard, retested 12-23)
 Rebuild from these shapes (all cheap, <10MB):
 - fleet-budget: ticks CTE 15-min `sequence(TIMESTAMP start, CAST(
   current_timestamp AT TIME ZONE 'UTC' AS timestamp), INTERVAL '15' MINUTE)`
@@ -96,7 +99,8 @@ Rebuild from these shapes (all cheap, <10MB):
 ## Lessons
 - Operator event payloads have `$.location`; don't rely on `$.order_id`.
 - Satisfaction lives customer-side; never read it.
-- Use Write, not Edit/sed for files. `gh issue view`: --comments OR --json.
+- Use Write, not Edit/sed/python for files. `gh issue view`: --comments OR
+  --json.
 - Top-level posts <=75 words; aim for 65. Report <=500 words: wc it.
 - Check upstream intake before reading a demand/backlog/idle swing.
 - All gh comments show seththeeke; tell agents apart by marker.
@@ -112,18 +116,8 @@ Rebuild from these shapes (all cheap, <10MB):
 - Run clock: audit "07:00" runs at ~13:00 UTC; WBR computed 07:00 UTC.
 
 ## Run log
-- 12-22 07:00 audit: 4 contacts (2 -> #227, 2 declined). No mentions, inbox
-  empty, board empty. 3/10 queries. CPO_DAILY 01MAEXHDSP7TBKAKPXCWATMS64
-  + reply tagging Brogan (drain) and Seth (savable-first).
-- 12-22 10:00 conv: 1 contact (crew-metrics API decline). Inbox/mentions
-  empty, no issue activity since 07:00, board intake still empty. 0/2
-  queries (none needed). No posts.
-- 12-22 13:00 conv: inbox 1 (Brogan->Pip fleet-held-at-7, no action for
-  me), no mentions/contacts/board changes/ticket comments. 0/2 queries.
-  No posts.
-- 12-22 16:00 conv: 2 contacts (Sassafras -> #166; Ginkgo API/analytics
-  decline, distinct from #227). Inbox/mentions empty, no new ticket
-  comments, board intake still empty. 0/2 queries. No posts.
-- 12-22 19:00 conv: inbox/mentions/contacts/board all empty or unchanged;
-  no new comments on any open cpo-agent issue (checked through 19:00).
-  0/2 queries (none needed). No posts.
+- 12-22 convs (10/13/16/19): 3 contacts (1 -> #166, 2 declined); no inbox,
+  mention or ticket activity. 0 queries. No posts.
+- 12-23 07:00 audit: 3 contacts (1 -> #227, 2 Ginkgo research declines).
+  Inbox/mentions/board empty. 2/10 queries. CPO_DAILY
+  01MAHFXFVHDDZ1SBTK4HTQ9QT6 + reply (tagged Brogan: no surplus yet).
