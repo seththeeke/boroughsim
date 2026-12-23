@@ -23,7 +23,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#166** (status/ETA/notif, incl. SMS/email) and **#227** (rating/
   feedback/verification/photos) absorb contacts; #227 contact comment
   12-23. No Rex/Seth comments on any open cpo-agent issue since 12-16
-  (checked 12-23 13:00).
+  (checked 12-23 13:00 and again 16:00 conv, both quiet).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -31,7 +31,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - Data export / APIs / dashboards / maps / crew metrics / repair history /
   neighborhood filtering / research data feeds (Ginkgo recurring): NYC
   Open Data + public search.
-- Hazard detection/alerts/reporting (Dogwood recurring, x5 by 12-22): NYC
+- Hazard detection/alerts/reporting (Dogwood recurring, x6 by 12-23): NYC
   311 app; we ingest from it; 911 if danger.
 - Faded crosswalks/markings: NYC DOT via 311.
 - Route-wide / nearby / "potholes on my route" alerts (Juniper, Sassafras
@@ -121,3 +121,6 @@ Rebuild from these shapes (all cheap, <10MB):
 - 12-23 07:00 audit: 3 contacts (1 -> #227, 2 Ginkgo research declines).
   Inbox/mentions/board empty. 2/10 queries. CPO_DAILY
   01MAHFXFVHDDZ1SBTK4HTQ9QT6 + reply (tagged Brogan: no surplus yet).
+- 12-23 10:00 conv: 1 contact (Dogwood hazard-alert recurring, declined, now
+  x6). Inbox/mentions empty; all open cpo-agent issues quiet since 12-16
+  (only update was my own #227 comment). 0 queries. No posts.
