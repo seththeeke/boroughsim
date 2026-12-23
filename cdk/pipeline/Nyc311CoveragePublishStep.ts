@@ -21,13 +21,12 @@ export interface CoveragePublishStepProps {
 
 /**
  * A post-deploy step (`hosting-test-coverage.md` §2.2/§3) that merges the
- * three packages' Vitest coverage runs into one Istanbul-merged HTML
- * report (`scripts/publish-coverage.js`) and syncs it to that
- * environment's own website bucket under `/coverage/`, then invalidates
- * CloudFront so the refreshed report is immediately visible. Added as a
- * `post` step on a `DeployTest`/`DeployProd` stage — never runs before
- * that stage's `Nyc311Stack` deploy has already created the target
- * bucket/distribution.
+ * coverage of every package in `COVERAGE_PACKAGE_DIRS` into one Istanbul
+ * HTML report (`scripts/publish-coverage.js`), syncs it to that
+ * environment's website bucket under `/coverage/`, then invalidates
+ * CloudFront so it shows at once. A `post` step on `DeployTest`/
+ * `DeployProd`, so it never runs before that stage's `Nyc311Stack` deploy
+ * has created the target bucket/distribution.
  */
 export function createCoveragePublishStep(props: CoveragePublishStepProps): pipelines.CodeBuildStep {
   const additionalInputs: Record<string, pipelines.FileSet> = {};

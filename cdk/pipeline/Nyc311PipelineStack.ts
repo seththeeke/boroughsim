@@ -97,7 +97,8 @@ export class Nyc311PipelineStack extends Stack {
     );
 
     /*
-     * §4 Synth: lint + test + coverage for backend/, web-app/, cdk/, then
+     * §4 Synth: lint + test + coverage for backend/, customer/backend/,
+     * web-app/ and cdk/, then
      * cdk synth. web-app/ builds before cdk/'s step too, since
      * WebsiteHosting's BucketDeployment stages web-app/dist as an asset
      * cdk's own tests exercise. Synths against bin/pipeline.ts. The two
@@ -190,7 +191,7 @@ export class Nyc311PipelineStack extends Stack {
     const deployProdStage = new Nyc311AppStage(this, "DeployProd", { env, envName: "PROD" });
 
     /*
-     * hosting-test-coverage.md §2 — syncs the three packages' Vitest
+     * hosting-test-coverage.md §2 — syncs every package's Vitest
      * coverage reports (already produced by Synth's `test:coverage` runs
      * above) to that environment's own website bucket under /coverage/,
      * once that environment's deploy has actually succeeded.
@@ -359,15 +360,15 @@ export class Nyc311PipelineStack extends Stack {
       },
     });
 
+    /* The agents' AWS identities (cdk/agents/): account-level agent tooling, like the pipeline itself. */
+    new AgentRoles(this, "AgentRoles");
+
     /*
      * 2-pipeline-monitoring.md — a read-only mirror of this exact
      * pipeline's AWS console status view, living here (not in
      * Nyc311Stack) because the pipeline itself is a singleton, not
      * per-environment (§2 of that doc).
      */
-    /* The agents' AWS identities (cdk/agents/): account-level agent tooling, like the pipeline itself. */
-    new AgentRoles(this, "AgentRoles");
-
     const pipelineStatusLambda = new Nyc311PipelineStatusLambda(this, "Nyc311PipelineStatusLambda", {
       pipelineName: PIPELINE_NAME,
       pipelineArn: pipeline.pipeline.pipelineArn,

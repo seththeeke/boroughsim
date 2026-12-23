@@ -34,7 +34,7 @@ const CHUNK_PACE = Duration.seconds(3);
 /**
  * `Nyc311WarehouseRebuild` (`7-data-warehousing.md` §10) — manually
  * triggered (`test-scripts/5-warehouse-rebuild.py`), never scheduled. Per
- * source, in parallel: PITR-export → poll to `COMPLETED` → wipe
+ * source, one after another: PITR-export → poll to `COMPLETED` → wipe
  * `data/<table>/` → replay the export one small line-range chunk at a
  * time (`Map`, `maxConcurrency:1`, a `Wait` before each — this is the
  * rate-limit). Then the job runner re-runs. Live capture is never paused.

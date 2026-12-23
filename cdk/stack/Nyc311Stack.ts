@@ -202,7 +202,7 @@ export class Nyc311Stack extends Stack {
     const usersTable = new UsersTable(this, "UsersTable", { envName: props.envName });
     const adminAuth = new Nyc311AdminAuth(this, "Nyc311AdminAuth", { envName: props.envName });
 
-    /* 10-capacity-modeling-and-integration.md — Legs 1-2: the real Operator fleet + admin CRUD, not yet wired into scheduling. */
+    /* 10-capacity-modeling-and-integration.md — the real Operator fleet: admin CRUD, and the idle pool order scheduling claims from. */
     const operatorsTable = new OperatorsTable(this, "OperatorsTable", { envName: props.envName });
     /* 11-street-condition-implementation.md §4 — the feature-flag/experiment service's table. */
     const featureFlagsTable = new FeatureFlagsTable(this, "FeatureFlagsTable", { envName: props.envName });
@@ -384,11 +384,11 @@ export class Nyc311Stack extends Stack {
     });
 
     /*
-     * 7-data-warehousing.md §5-§7 (Leg 2) — the landing zone: an S3 bucket,
-     * a Glue database + three external Parquet tables with partition
-     * projection, an Athena workgroup, and three Firehoses (SNS → transform
-     * Lambda → Parquet) landing order_events / order_snapshots / requests
-     * under data/<table>/dt=<date>/.
+     * 7-data-warehousing.md §5-§7 — the landing zone: an S3 bucket, a Glue
+     * database with one external Parquet table (partition projection) per
+     * warehouseTableSchemas.ts entry, an Athena workgroup, and one Firehose
+     * per table (SNS → transform Lambda → Parquet) landing under
+     * data/<table>/dt=<date>/.
      */
     const warehouseBucket = new Nyc311WarehouseBucket(this, "Nyc311WarehouseBucket", { envName: props.envName });
     const warehouseCatalog = new Nyc311WarehouseCatalog(this, "Nyc311WarehouseCatalog", {
@@ -492,9 +492,9 @@ export class Nyc311Stack extends Stack {
      * each run's S3 resultset), one generic Lambda runner on a `rate(1 day)`
      * EventBridge Schedule (DLQ + failure alarm) that writes every job's
      * result verbatim to `job-results/` in the warehouse bucket (the
-     * catalog's CDK-declared `job_results` Glue table sits over it), and
-     * three read-only API Lambdas behind
-     * `GET /data/{schema,jobs,jobs/{name}/result}`.
+     * catalog's CDK-declared `job_results` Glue table sits over it). The
+     * `GET /data/...` read routes are served by the data bundle
+     * (Nyc311DataApiLambda) below.
      */
     const warehouseJobRunsTable = new WarehouseJobRunsTable(this, "WarehouseJobRunsTable", { envName: props.envName });
 
@@ -509,8 +509,8 @@ export class Nyc311Stack extends Stack {
     /*
      * 7-data-warehousing.md §8/§12b (Leg 8) — self-service job authoring:
      * a schedule group + shared invocation role every dynamically-created
-     * per-job schedule references, plus the admin job-management routes
-     * (one Lambda per route, matching Capacity's CRUD precedent).
+     * per-job schedule references. The job-management routes live in the
+     * admin bundle (Nyc311AdminApiLambda) below.
      */
     const warehouseJobScheduleGroup = new Nyc311WarehouseJobScheduleGroup(this, "Nyc311WarehouseJobScheduleGroup", {
       envName: props.envName,
@@ -522,10 +522,10 @@ export class Nyc311Stack extends Stack {
 
     /*
      * 7-data-warehousing.md §10 — the on-demand rebuild. A manually
-     * triggered Step Functions state machine (the project's only one)
-     * wipes and re-derives all three sources' warehoused data from a
-     * DynamoDB PITR export in parallel, without pausing live capture,
-     * then re-runs every job. `test-scripts/5-warehouse-rebuild.py`
+     * triggered Step Functions state machine wipes and re-derives each
+     * source table's warehoused data from a DynamoDB PITR export, one
+     * source at a time (serial, see the construct), without pausing live
+     * capture, then re-runs every job. `test-scripts/5-warehouse-rebuild.py`
      * starts it under the nyc311 profile — never a /data page action.
      */
     const warehouseRebuildLambda = new Nyc311WarehouseRebuildLambda(this, "Nyc311WarehouseRebuildLambda", {
@@ -563,7 +563,7 @@ export class Nyc311Stack extends Stack {
     /*
      * 7-data-warehousing.md §12a (Leg 7) — the admin ad-hoc SQL console: a
      * dedicated Athena workgroup (separate from the scheduled job
-     * runner's) and the POST /admin/warehouse/query Lambda.
+     * runner's). POST /admin/warehouse/query is an admin bundle route.
      */
     const adHocQueryWorkgroup = new Nyc311AdHocQueryWorkgroup(this, "Nyc311AdHocQueryWorkgroup", {
       envName: props.envName,
