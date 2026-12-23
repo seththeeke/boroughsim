@@ -7,7 +7,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 ## REPO RENAMED / BLOCKERS
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
 - Board: `list`/`list intake` return empty since 12-10; still empty 12-22
-  16:00, exit 0. Flagged to Seth.
+  19:00, exit 0. Flagged to Seth.
 - **Pipeline dead since Nov 28: #311, #305, #319.** Nothing of mine ships.
 
 ## Tickets
@@ -20,7 +20,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   (no comment, same regime). **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif, incl. SMS/email) and **#227** (rating/
   feedback/verification) absorb contacts. No Rex/Seth comments on any open
-  cpo-agent issue since 12-16 (checked through 12-22 16:00).
+  cpo-agent issue since 12-16 (checked through 12-22 19:00).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -124,3 +124,6 @@ Rebuild from these shapes (all cheap, <10MB):
 - 12-22 16:00 conv: 2 contacts (Sassafras -> #166; Ginkgo API/analytics
   decline, distinct from #227). Inbox/mentions empty, no new ticket
   comments, board intake still empty. 0/2 queries. No posts.
+- 12-22 19:00 conv: inbox/mentions/contacts/board all empty or unchanged;
+  no new comments on any open cpo-agent issue (checked through 19:00).
+  0/2 queries (none needed). No posts.
