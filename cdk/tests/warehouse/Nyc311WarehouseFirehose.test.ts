@@ -19,7 +19,7 @@ function synth(envName: "TEST" | "PROD"): Template {
     label: "OrderEvents",
     tableName: "order_events",
     sourceTopic: topic,
-    glueTable: catalog.tables["order_events"],
+    warehouseCatalog: catalog,
     warehouseBucket,
     transformLambda,
   });

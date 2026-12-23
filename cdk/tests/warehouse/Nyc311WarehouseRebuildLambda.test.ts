@@ -8,6 +8,7 @@ import { Nyc311WarehouseCatalog } from "../../warehouse/Nyc311WarehouseCatalog";
 import { Nyc311WarehouseTransformLambda } from "../../warehouse/Nyc311WarehouseTransformLambda";
 import { Nyc311WarehouseFirehose } from "../../warehouse/Nyc311WarehouseFirehose";
 import { Nyc311WarehouseRebuildLambda } from "../../warehouse/Nyc311WarehouseRebuildLambda";
+import type { WarehouseTableName } from "../../warehouse/warehouseTableSchemas";
 
 function synth(envName: "TEST" | "PROD" = "TEST"): Template {
   const app = new App();
@@ -17,13 +18,13 @@ function synth(envName: "TEST" | "PROD" = "TEST"): Template {
   const transformLambda = new Nyc311WarehouseTransformLambda(stack, "Nyc311WarehouseTransformLambda", { envName });
   const jobRunsTable = new WarehouseJobRunsTable(stack, "WarehouseJobRunsTable", { envName });
 
-  const firehose = (label: string, table: string) =>
+  const firehose = (label: string, table: WarehouseTableName) =>
     new Nyc311WarehouseFirehose(stack, `Firehose${label}`, {
       envName,
       label,
       tableName: table,
       sourceTopic: new sns.Topic(stack, `Topic${label}`),
-      glueTable: catalog.tables[table],
+      warehouseCatalog: catalog,
       warehouseBucket,
       transformLambda,
     });

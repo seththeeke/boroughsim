@@ -1,23 +1,24 @@
 import { Duration, Size } from "aws-cdk-lib";
 import * as firehose from "aws-cdk-lib/aws-kinesisfirehose";
-import * as glue from "aws-cdk-lib/aws-glue";
 import * as logs from "aws-cdk-lib/aws-logs";
 import * as sns from "aws-cdk-lib/aws-sns";
 import * as subscriptions from "aws-cdk-lib/aws-sns-subscriptions";
 import { Construct } from "constructs";
 import type { Nyc311WarehouseBucket } from "./Nyc311WarehouseBucket";
+import type { Nyc311WarehouseCatalog } from "./Nyc311WarehouseCatalog";
 import type { Nyc311WarehouseTransformLambda } from "./Nyc311WarehouseTransformLambda";
+import type { WarehouseTableName } from "./warehouseTableSchemas";
 import { ENV_NAME_SUFFIX, type Nyc311Environment } from "../stack/Nyc311Stack";
 
 export interface Nyc311WarehouseFirehoseProps {
   envName: Nyc311Environment;
   /** Short PascalCase label, e.g. "OrderEvents" — used in the delivery-stream name. */
   label: string;
-  /** Glue table name AND the `data/<tableName>/` S3 sub-prefix. */
-  tableName: string;
+  /** Glue table name AND the `data/<tableName>/` S3 sub-prefix; also picks the catalog's Glue table. */
+  tableName: WarehouseTableName;
   /** The SNS topic this Firehose subscribes to (unfiltered, raw delivery). */
   sourceTopic: sns.ITopic;
-  glueTable: glue.CfnTable;
+  warehouseCatalog: Nyc311WarehouseCatalog;
   warehouseBucket: Nyc311WarehouseBucket;
   transformLambda: Nyc311WarehouseTransformLambda;
 }
@@ -61,7 +62,7 @@ export class Nyc311WarehouseFirehose extends Construct {
         }),
       ],
       dataFormatConversion: {
-        schemaConfiguration: firehose.SchemaConfiguration.fromCfnTable(props.glueTable),
+        schemaConfiguration: firehose.SchemaConfiguration.fromCfnTable(props.warehouseCatalog.tables[props.tableName]),
         inputFormat: new firehose.OpenXJsonInputFormat(),
         outputFormat: new firehose.ParquetOutputFormat(),
       },

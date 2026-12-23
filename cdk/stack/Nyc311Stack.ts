@@ -1,6 +1,7 @@
 import { TEAM_CHAT_API_DOMAIN } from "../teamChat/teamChatConfig";
 import { CfnOutput, Stack, StackProps, Tags } from "aws-cdk-lib";
 import * as route53 from "aws-cdk-lib/aws-route53";
+import type { ITopic } from "aws-cdk-lib/aws-sns";
 import type { Construct } from "constructs";
 import { RequestsTable } from "../data/RequestsTable";
 import { LocationsTable } from "../data/LocationsTable";
@@ -33,6 +34,7 @@ import { Nyc311WarehouseCatalog } from "../warehouse/Nyc311WarehouseCatalog";
 import { Nyc311AnalyticsWorkgroup } from "../warehouse/Nyc311AnalyticsWorkgroup";
 import { Nyc311WarehouseTransformLambda } from "../warehouse/Nyc311WarehouseTransformLambda";
 import { Nyc311WarehouseFirehose } from "../warehouse/Nyc311WarehouseFirehose";
+import { WAREHOUSE_TABLE_NAMES, type WarehouseTableName } from "../warehouse/warehouseTableSchemas";
 import { WarehouseJobRunsTable } from "../data/WarehouseJobRunsTable";
 import { Nyc311WarehouseJobRunnerLambda } from "../warehouse/Nyc311WarehouseJobRunnerLambda";
 import { Nyc311WarehouseRebuildLambda } from "../warehouse/Nyc311WarehouseRebuildLambda";
@@ -403,88 +405,41 @@ export class Nyc311Stack extends Stack {
       envName: props.envName,
     });
 
-    const orderEventsFirehose = new Nyc311WarehouseFirehose(this, "Nyc311WarehouseOrderEventsFirehose", {
-      envName: props.envName,
-      label: "OrderEvents",
-      tableName: "order_events",
-      sourceTopic: orderEventsTopic.topic,
-      glueTable: warehouseCatalog.tables["order_events"],
-      warehouseBucket,
-      transformLambda: warehouseTransformLambda,
-    });
-    const orderSnapshotsFirehose = new Nyc311WarehouseFirehose(this, "Nyc311WarehouseOrderSnapshotsFirehose", {
-      envName: props.envName,
-      label: "OrderSnapshots",
-      tableName: "order_snapshots",
-      sourceTopic: orderProjectionsTopic.topic,
-      glueTable: warehouseCatalog.tables["order_snapshots"],
-      warehouseBucket,
-      transformLambda: warehouseTransformLambda,
-    });
-    const requestsFirehose = new Nyc311WarehouseFirehose(this, "Nyc311WarehouseRequestsFirehose", {
-      envName: props.envName,
-      label: "Requests",
-      tableName: "requests",
-      sourceTopic: requestEventsTopic.topic,
-      glueTable: warehouseCatalog.tables["requests"],
-      warehouseBucket,
-      transformLambda: warehouseTransformLambda,
-    });
-    const locationsFirehose = new Nyc311WarehouseFirehose(this, "Nyc311WarehouseLocationsFirehose", {
-      envName: props.envName,
-      label: "Locations",
-      tableName: "locations",
-      sourceTopic: locationEventsTopic.topic,
-      glueTable: warehouseCatalog.tables["locations"],
-      warehouseBucket,
-      transformLambda: warehouseTransformLambda,
-    });
-    /*
-     * Not captured in a const — unlike the four sources above, Operators
-     * isn't wired into Leg 4's rebuild state machine in this pass
-     * (7-data-warehousing.md Naming Reference/Open Items), so nothing
-     * downstream needs a reference to either delivery stream.
-     */
-    new Nyc311WarehouseFirehose(this, "Nyc311WarehouseOperatorEventsFirehose", {
-      envName: props.envName,
-      label: "OperatorEvents",
-      tableName: "operator_events",
-      sourceTopic: operatorEventsTopic.topic,
-      glueTable: warehouseCatalog.tables["operator_events"],
-      warehouseBucket,
-      transformLambda: warehouseTransformLambda,
-    });
     /* 16-resident-action-models.md §4 — public API usage, published by the public API's router. */
     const publicApiCallsTopic = new Nyc311PublicApiCallsTopic(this, "Nyc311PublicApiCallsTopic", { envName: props.envName });
-    new Nyc311WarehouseFirehose(this, "Nyc311WarehousePublicApiCallsFirehose", {
-      envName: props.envName,
-      label: "PublicApiCalls",
-      tableName: "public_api_calls",
-      sourceTopic: publicApiCallsTopic.topic,
-      glueTable: warehouseCatalog.tables["public_api_calls"],
-      warehouseBucket,
-      transformLambda: warehouseTransformLambda,
-    });
     /* 20-ml-driver-assignment.md §2.4 — dispatch decisions, published by the order-scheduling Lambda. */
     const dispatchDecisionsTopic = new Nyc311DispatchDecisionsTopic(this, "Nyc311DispatchDecisionsTopic", { envName: props.envName });
-    new Nyc311WarehouseFirehose(this, "Nyc311WarehouseDispatchDecisionsFirehose", {
-      envName: props.envName,
-      label: "DispatchDecisions",
-      tableName: "dispatch_decisions",
-      sourceTopic: dispatchDecisionsTopic.topic,
-      glueTable: warehouseCatalog.tables["dispatch_decisions"],
-      warehouseBucket,
-      transformLambda: warehouseTransformLambda,
-    });
-    new Nyc311WarehouseFirehose(this, "Nyc311WarehouseOperatorSnapshotsFirehose", {
-      envName: props.envName,
-      label: "OperatorSnapshots",
-      tableName: "operator_snapshots",
-      sourceTopic: operatorProjectionsTopic.topic,
-      glueTable: warehouseCatalog.tables["operator_snapshots"],
-      warehouseBucket,
-      transformLambda: warehouseTransformLambda,
-    });
+
+    /*
+     * One Firehose per warehouse table. `satisfies` makes a missing, extra
+     * or misspelled table a compile error. `label` names the construct
+     * (`Nyc311Warehouse<label>Firehose`) and the delivery stream, so it must
+     * never change for an existing table.
+     */
+    const warehouseFirehoseSources = {
+      order_events: { label: "OrderEvents", sourceTopic: orderEventsTopic.topic },
+      order_snapshots: { label: "OrderSnapshots", sourceTopic: orderProjectionsTopic.topic },
+      requests: { label: "Requests", sourceTopic: requestEventsTopic.topic },
+      locations: { label: "Locations", sourceTopic: locationEventsTopic.topic },
+      operator_events: { label: "OperatorEvents", sourceTopic: operatorEventsTopic.topic },
+      operator_snapshots: { label: "OperatorSnapshots", sourceTopic: operatorProjectionsTopic.topic },
+      public_api_calls: { label: "PublicApiCalls", sourceTopic: publicApiCallsTopic.topic },
+      dispatch_decisions: { label: "DispatchDecisions", sourceTopic: dispatchDecisionsTopic.topic },
+    } satisfies Record<WarehouseTableName, { label: string; sourceTopic: ITopic }>;
+
+    const warehouseFirehoses = {} as Record<WarehouseTableName, Nyc311WarehouseFirehose>;
+    for (const tableName of WAREHOUSE_TABLE_NAMES) {
+      const { label, sourceTopic } = warehouseFirehoseSources[tableName];
+      warehouseFirehoses[tableName] = new Nyc311WarehouseFirehose(this, `Nyc311Warehouse${label}Firehose`, {
+        envName: props.envName,
+        label,
+        tableName,
+        sourceTopic,
+        warehouseCatalog,
+        warehouseBucket,
+        transformLambda: warehouseTransformLambda,
+      });
+    }
 
     /*
      * 7-data-warehousing.md §8-§12 — the reporting substrate. One DynamoDB
@@ -532,10 +487,11 @@ export class Nyc311Stack extends Stack {
       envName: props.envName,
       warehouseBucket,
       jobRunsTable: warehouseJobRunsTable,
-      orderEventsFirehose,
-      orderSnapshotsFirehose,
-      requestsFirehose,
-      locationsFirehose,
+      /* Only these four sources are wired into the rebuild (7-data-warehousing.md Open Items). */
+      orderEventsFirehose: warehouseFirehoses.order_events,
+      orderSnapshotsFirehose: warehouseFirehoses.order_snapshots,
+      requestsFirehose: warehouseFirehoses.requests,
+      locationsFirehose: warehouseFirehoses.locations,
     });
 
     const warehouseRebuildStateMachine = new Nyc311WarehouseRebuildStateMachine(this, "Nyc311WarehouseRebuildStateMachine", {
