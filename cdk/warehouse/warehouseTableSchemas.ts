@@ -11,9 +11,27 @@ export interface WarehouseColumn {
   type: string;
 }
 
+/**
+ * Every warehouse source table, as a typed key. The catalog's `tables` and
+ * the stack's Firehose source map are keyed by it, so a missing, extra or
+ * misspelled table is a compile error, not a synth-time crash.
+ */
+export const WAREHOUSE_TABLE_NAMES = [
+  "order_events",
+  "order_snapshots",
+  "requests",
+  "locations",
+  "operator_events",
+  "operator_snapshots",
+  "public_api_calls",
+  "dispatch_decisions",
+] as const;
+
+export type WarehouseTableName = (typeof WAREHOUSE_TABLE_NAMES)[number];
+
 export interface WarehouseTableSchema {
   /** Table name AND the S3 sub-prefix under `data/`. */
-  tableName: string;
+  tableName: WarehouseTableName;
   /** The SNS topic ARN env-var key on the fan-out side (documentation only). */
   columns: WarehouseColumn[];
   /**

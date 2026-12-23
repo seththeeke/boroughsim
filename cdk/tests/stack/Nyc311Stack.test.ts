@@ -2,6 +2,7 @@ import { App, CfnOutput } from "aws-cdk-lib";
 import { Match, Template } from "aws-cdk-lib/assertions";
 import { beforeAll, describe, expect, it } from "vitest";
 import { Nyc311Stack } from "../../stack/Nyc311Stack";
+import { WAREHOUSE_TABLE_SCHEMAS } from "../../warehouse/warehouseTableSchemas";
 
 function synthesize(id: string, envName: "TEST" | "PROD") {
   const app = new App();
@@ -216,7 +217,7 @@ describe("Nyc311Stack", () => {
     template.hasResourceProperties("AWS::Glue::Table", { TableInput: { Name: "operator_events" } });
     template.hasResourceProperties("AWS::Glue::Table", { TableInput: { Name: "operator_snapshots" } });
     template.hasResourceProperties("AWS::Athena::WorkGroup", { Name: "Nyc311Analytics-Test" });
-    template.resourceCountIs("AWS::KinesisFirehose::DeliveryStream", 8);
+    template.resourceCountIs("AWS::KinesisFirehose::DeliveryStream", WAREHOUSE_TABLE_SCHEMAS.length);
     template.hasResourceProperties("AWS::KinesisFirehose::DeliveryStream", { DeliveryStreamName: "Nyc311Warehouse-DispatchDecisions-Test" });
     template.hasResourceProperties("AWS::KinesisFirehose::DeliveryStream", { DeliveryStreamName: "Nyc311Warehouse-PublicApiCalls-Test" });
     for (const name of [

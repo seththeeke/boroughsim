@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import * as path from "node:path";
 import { describe, expect, it } from "vitest";
-import { WAREHOUSE_TABLE_SCHEMAS } from "../../warehouse/warehouseTableSchemas";
+import { WAREHOUSE_TABLE_NAMES, WAREHOUSE_TABLE_SCHEMAS } from "../../warehouse/warehouseTableSchemas";
 
 /*
  * 7-data-warehousing.md §4a/§6 — the drift-detection gate. Every top-level
@@ -99,5 +99,9 @@ describe("warehouse schema sync (7-data-warehousing.md §4a)", () => {
       "public_api_calls",
       "dispatch_decisions",
     ]);
+  });
+
+  it("has exactly one schema per WAREHOUSE_TABLE_NAMES entry, so catalog.tables has every key", () => {
+    expect(WAREHOUSE_TABLE_SCHEMAS.map((s) => s.tableName)).toEqual([...WAREHOUSE_TABLE_NAMES]);
   });
 });

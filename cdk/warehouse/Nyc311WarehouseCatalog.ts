@@ -2,7 +2,7 @@ import * as glue from "aws-cdk-lib/aws-glue";
 import { Aws } from "aws-cdk-lib";
 import { Construct } from "constructs";
 import type { Nyc311WarehouseBucket } from "./Nyc311WarehouseBucket";
-import { WAREHOUSE_TABLE_SCHEMAS } from "./warehouseTableSchemas";
+import { WAREHOUSE_TABLE_SCHEMAS, type WarehouseTableName } from "./warehouseTableSchemas";
 import { ENV_NAME_SUFFIX, type Nyc311Environment } from "../stack/Nyc311Stack";
 
 export interface Nyc311WarehouseCatalogProps {
@@ -34,7 +34,7 @@ export const JOB_RESULTS_TABLE_NAME = "job_results";
 export class Nyc311WarehouseCatalog extends Construct {
   public readonly database: glue.CfnDatabase;
   public readonly databaseName: string;
-  public readonly tables: Record<string, glue.CfnTable> = {};
+  public readonly tables: Record<WarehouseTableName, glue.CfnTable>;
   /** `job_results` — one table over the whole `job-results/` prefix (§11). */
   public readonly jobResultsTable: glue.CfnTable;
 
@@ -49,6 +49,8 @@ export class Nyc311WarehouseCatalog extends Construct {
       databaseInput: { name: this.databaseName },
     });
 
+    /* Filled by the loop below; schemaSync.test.ts pins one schema per WAREHOUSE_TABLE_NAMES entry. */
+    const tables: Partial<Record<WarehouseTableName, glue.CfnTable>> = {};
     for (const schema of WAREHOUSE_TABLE_SCHEMAS) {
       const location = `s3://${bucketName}/data/${schema.tableName}/`;
       const table = new glue.CfnTable(this, `Table${schema.tableName}`, {
@@ -79,8 +81,9 @@ export class Nyc311WarehouseCatalog extends Construct {
         },
       });
       table.node.addDependency(this.database);
-      this.tables[schema.tableName] = table;
+      tables[schema.tableName] = table;
     }
+    this.tables = tables as Record<WarehouseTableName, glue.CfnTable>;
 
     /*
      * job_results (§11) — JSON, not Parquet, over `job-results/`. The
