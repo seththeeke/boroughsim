@@ -7,7 +7,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 ## REPO RENAMED / BLOCKERS
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
 - Board: `list`/`list intake`/`list refined` empty since 12-10; still empty
-  12-24 (audit + 08:00 conv), exit 0. Flagged to Seth.
+  12-24 (audit + both convs), exit 0. Flagged to Seth.
 - **Pipeline dead since Nov 28: #311, #319, #322 (manual deploy ask).**
 
 ## Tickets
@@ -16,11 +16,13 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#181 (bug, poller):** with Seth, no owner. Last comment 12-16.
 - **#69 (Refined, needs #202):** loc-unresolved 63% = #69's prize.
 - **#170:** comments 12-20 (fleet 6) and 12-24 (backlog cleared, idle-
-  waiting 23.7%, idle-empty 0.5%). **#244 (bug):** 2/2 Rex replies used.
+  waiting 23.7%, idle-empty 0.5%). Brogan confirmed 12-24 16:00: holding
+  fleet at 7, 0 idle/25 waiting that moment, median 1.03d. **#244 (bug):**
+  2/2 Rex replies used.
 - **#166** (status/ETA/notif) and **#227** (rating/feedback/verification/
   repairs that don't hold) absorb contacts; #227 commented 12-24 with repeat-
   location baseline + 2 contacts. No Rex/Seth comments on any open
-  cpo-agent issue since 12-16 (checked 12-24 audit + 08:00 conv).
+  cpo-agent issue since 12-16 (checked 12-24 audit + both convs).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -53,16 +55,18 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   oldest sla_deadline first, MAX 200/run. sla_deadline = accept + 24h.
   Poller 03/09/15/21 UTC; ~half of polls deliver (Dec 24 03:00 empty,
   09:00 ~30).
-- Fleet 7 since 12-21 16:00. Backlog 74 -> 45 -> 14 (12-23 23:00), drained
-  to 1-2 at 12-24 08:00 UTC; Brogan "holding before cutting".
+- Fleet 7 since 12-21 16:00, held 12-24 (Brogan, 16:00 post). Backlog
+  74->45->14 (12-23 23:00), drained to 1-2 at 12-24 08:00 UTC, back to 25
+  by 16:00 (poller delivers, scheduler lags) — idle-with-orders pattern,
+  not surplus.
 - SLA band mismatch (1-2d median vs 24h deadline): raised 12-20, Seth's call.
 
 ## Research agenda
 - **Proven -> #253, #170, #181, #194, #213, #69, #227, #234, #244.**
-- **Idle-waiting (#170): holds at an empty queue.** 17.5-21% at fleet 3-9
-  with backlog; 12-24 with backlog gone: idle-waiting 23.7%, idle-empty
-  0.5%; 1.75-2.5 of 7 idle each hour while 22-33 wait post-poll. Told
-  Brogan: not surplus. Next: recheck after a quiet day (idle-empty rising?).
+- **Idle-waiting (#170): holds at an empty queue.** 17.5-23.7% at fleet 3-9
+  with backlog; idle-empty stays <1%. Told Brogan 12-24; he confirmed
+  holding fleet, not cutting. Next: recheck after a genuinely quiet day
+  (idle-empty rising?).
 - **Measuring: repeat orders at same location (new 12-24).** Oct1-Nov23
   resolved SC: 3237 orders/2546 BBLs; 11.3% repeat accept within 14d, 15.3%
   in 30d (upper bound: BBL = tax lot). ~50 orders/wk, ~$23k. Next: share
@@ -120,3 +124,8 @@ Rebuild from these shapes (all cheap):
   (170/227 updated today are my own audit comments). 0 new contacts
   (page 2 confirmed empty, per the known cursor quirk). Board still empty.
   0 queries, 0 posts.
+- 12-24 13:00 conv: inbox had Brogan's reply confirming fleet held at 7
+  (0 idle/25 waiting, median 1.03d) — no action needed, read-only
+  confirmation. No new Rex/Seth comments on #170/#227/any open ticket.
+  0 new contacts (page 2 empty again). Board still empty. 0 queries,
+  0 posts.
