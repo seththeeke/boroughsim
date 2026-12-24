@@ -1,8 +1,9 @@
+import { TransactionCanceledException } from "@aws-sdk/client-dynamodb";
 import { DynamoDBDocumentClient, GetCommand, QueryCommand, TransactWriteCommand } from "@aws-sdk/lib-dynamodb";
 import { mockClient } from "aws-sdk-client-mock";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ResidentDao } from "../../../dao/resident/residentDao";
-import { ValidationError } from "../../../models/errors";
+import { TerminalError, ValidationError } from "../../../models/errors";
 import { versionSortKey } from "../../../models/resident";
 import { buildResidentContent } from "../../../service/resident/residentSyncService";
 import { current, seed } from "../../residentFixtures";
@@ -67,5 +68,24 @@ describe("ResidentDao", () => {
     expect(update.Update?.ExpressionAttributeValues?.[":previous"]).toBe(3);
     expect(Object.values(update.Update?.ExpressionAttributeNames ?? {})).not.toContain("idea_count");
     expect(Object.values(update.Update?.ExpressionAttributeNames ?? {})).toContain("updated_at");
+  });
+
+  it("refuses to create a resident that already exists, as a TerminalError", async () => {
+    ddbMock.on(TransactWriteCommand).rejects(new TransactionCanceledException({ message: "cancelled", $metadata: {} }));
+    const create = () => dao.createResident({ ...versionRow, sk: "V#0001", version: 1 }, { ...current, version: 1 });
+    await expect(create()).rejects.toThrow(TerminalError);
+    await expect(create()).rejects.toThrow("Resident hawthorn already exists in Residents-Prod");
+  });
+
+  it("refuses a version that lost a race with a concurrent sync, as a TerminalError", async () => {
+    ddbMock.on(TransactWriteCommand).rejects(new TransactionCanceledException({ message: "cancelled", $metadata: {} }));
+    const add = () => dao.addVersion(versionRow, content, "2026-10-17T00:00:00.000Z");
+    await expect(add()).rejects.toThrow(TerminalError);
+    await expect(add()).rejects.toThrow("Version 4 of resident hawthorn conflicts with what is stored");
+  });
+
+  it("rethrows any other transaction failure unchanged", async () => {
+    ddbMock.on(TransactWriteCommand).rejects(new Error("throttled"));
+    await expect(dao.addVersion(versionRow, content, "2026-10-17T00:00:00.000Z")).rejects.toThrow("throttled");
   });
 });

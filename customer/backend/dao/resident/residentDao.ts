@@ -1,7 +1,6 @@
-import { GetCommand, QueryCommand, TransactWriteCommand, type DynamoDBDocumentClient } from "@aws-sdk/lib-dynamodb";
+import { GetCommand, QueryCommand, type DynamoDBDocumentClient } from "@aws-sdk/lib-dynamodb";
 import type { ZodType } from "zod";
 import { logInfo } from "../../logger";
-import { ValidationError } from "../../models/errors";
 import {
   RESIDENT_CURRENT_SK,
   RESIDENT_ROSTER_PK,
@@ -15,6 +14,8 @@ import {
   type ResidentVersion,
 } from "../../models/resident";
 import { encodeCursor, type DynamoKey } from "../cursor";
+import { parseItem } from "../parseItem";
+import { transactWrite } from "../transactWrite";
 
 export const RESIDENT_ROSTER_INDEX = "Roster";
 
@@ -77,16 +78,22 @@ export class ResidentDao {
     };
   }
 
-  /** First sync of a resident: its `V#0001` row and a CURRENT row with zeroed counters. Fails if either exists. */
+  /**
+   * First sync of a resident: its `V#0001` row and a CURRENT row with zeroed counters.
+   *
+   * @throws {@link TerminalError} if either row already exists.
+   */
   async createResident(version: ResidentVersion, current: ResidentCurrent): Promise<void> {
     logInfo("ResidentDao.createResident", { table: this.tableName, personaId: current.persona_id, version: current.version });
-    await this.client.send(
-      new TransactWriteCommand({
+    await transactWrite(
+      this.client,
+      {
         TransactItems: [
           { Put: { TableName: this.tableName, Item: this.parse(ResidentVersionSchema, version), ConditionExpression: "attribute_not_exists(sk)" } },
           { Put: { TableName: this.tableName, Item: this.parse(ResidentCurrentSchema, current), ConditionExpression: "attribute_not_exists(sk)" } },
         ],
-      })
+      },
+      `Resident ${current.persona_id} already exists in ${this.tableName}`
     );
   }
 
@@ -95,6 +102,8 @@ export class ResidentDao {
    * fields, leaving its counters alone (an idea may be incrementing them).
    * Conditioned on CURRENT still being at `version - 1`, so two concurrent
    * syncs cannot both win.
+   *
+   * @throws {@link TerminalError} if the version row exists or CURRENT moved on.
    */
   async addVersion(version: ResidentVersion, content: ResidentContent, updatedAt: string): Promise<void> {
     logInfo("ResidentDao.addVersion", { table: this.tableName, personaId: content.persona_id, version: version.version });
@@ -109,8 +118,9 @@ export class ResidentDao {
         return `#f${i} = :f${i}`;
       });
     names["#version"] = "version";
-    await this.client.send(
-      new TransactWriteCommand({
+    await transactWrite(
+      this.client,
+      {
         TransactItems: [
           { Put: { TableName: this.tableName, Item: this.parse(ResidentVersionSchema, version), ConditionExpression: "attribute_not_exists(sk)" } },
           {
@@ -124,13 +134,12 @@ export class ResidentDao {
             },
           },
         ],
-      })
+      },
+      `Version ${version.version} of resident ${content.persona_id} conflicts with what is stored`
     );
   }
 
   private parse<T>(schema: ZodType<T>, item: unknown): T {
-    const parsed = schema.safeParse(item);
-    if (!parsed.success) throw new ValidationError(`Failed to validate item against schema for table ${this.tableName}`, parsed.error.issues);
-    return parsed.data;
+    return parseItem(schema, item, this.tableName);
   }
 }

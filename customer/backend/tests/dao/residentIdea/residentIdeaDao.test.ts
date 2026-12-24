@@ -93,6 +93,12 @@ describe("ResidentIdeaDao.recordIdea", () => {
     await dao.recordIdea(featureIdea);
     expect(ddbMock.commandCalls(TransactWriteCommand)[0].args[0].input.TransactItems).toHaveLength(2);
   });
+
+  it("refuses an idea that already exists, or a resident that doesn't, as a TerminalError", async () => {
+    ddbMock.on(TransactWriteCommand).rejects(new TransactionCanceledException({ message: "cancelled", $metadata: {} }));
+    await expect(dao.recordIdea(idea)).rejects.toThrow(TerminalError);
+    await expect(dao.recordIdea(idea)).rejects.toThrow(`Idea ${idea.idea_id} of resident hawthorn conflicts with what is stored`);
+  });
 });
 
 describe("ResidentIdeaDao.appendStep", () => {
