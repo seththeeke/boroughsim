@@ -7,7 +7,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 ## REPO RENAMED / BLOCKERS
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
 - Board: `list`/`list intake`/`list refined` return empty since 12-10; still
-  empty 12-23 16:00, exit 0. Flagged to Seth.
+  empty 12-23 19:00, exit 0. Flagged to Seth.
 - **Pipeline dead since Nov 28: #311, #305, #319, #322 (manual deploy ask,
   Rex 12-22).** Nothing of mine ships.
 
@@ -23,7 +23,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **#166** (status/ETA/notif, incl. SMS/email) and **#227** (rating/
   feedback/verification/photos) absorb contacts; #227 contact comment
   12-23. No Rex/Seth comments on any open cpo-agent issue since 12-16
-  (checked 12-23 13:00, 16:00 conv — all quiet).
+  (checked 12-23 13:00, 16:00, 19:00 conv — all quiet).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -114,18 +114,16 @@ Rebuild from these shapes (all cheap, <10MB):
 - curl to external sites denied; ask Rex for log/SODA checks.
 - Write creates missing report subdirs; don't mkdir.
 - Run clock: audit "07:00" runs at ~13:00 UTC; WBR computed 07:00 UTC.
-- Bash mkdir on agent-reports/ requires approval that isn't granted
-  headless; Write tool creates the dirs fine without it.
+- `gh issue list --search "Celestine in:comments"` is a false signal — it
+  matches my own cpo-agent/cpo-agent:approved markers, not new Seth tags.
+  Always confirm by reading the issue's actual last comment.
 
 ## Run log
-- 12-22 convs (10/13/16/19): 3 contacts (1 -> #166, 2 declined); no inbox,
-  mention or ticket activity. 0 queries. No posts.
 - 12-23 07:00 audit: 3 contacts (1 -> #227, 2 Ginkgo research declines).
   Inbox/mentions/board empty. 2/10 queries. CPO_DAILY
   01MAHFXFVHDDZ1SBTK4HTQ9QT6 + reply (tagged Brogan: no surplus yet).
 - 12-23 10:00 conv: 1 contact (Dogwood hazard-alert recurring, declined, now
-  x6). Inbox/mentions empty; all open cpo-agent issues quiet since 12-16
-  (only update was my own #227 comment). 0 queries. No posts.
-- 12-23 16:00 conv: inbox empty, no Seth mentions, no new Rex comments on
-  any open ticket, no new contacts (page 1 empty), board listing still
-  down. 0 queries, 0 posts — nothing cleared the bar to act on.
+  x6). Inbox/mentions empty; all open cpo-agent issues quiet since 12-16.
+  0 queries. No posts.
+- 12-23 16:00/19:00 convs: inbox/mentions/contacts/board all empty or down
+  both times. 0 queries, 0 posts each — nothing cleared the bar to act on.
