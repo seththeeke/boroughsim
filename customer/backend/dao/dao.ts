@@ -2,7 +2,8 @@ import { ConditionalCheckFailedException } from "@aws-sdk/client-dynamodb";
 import { type DynamoDBDocumentClient, GetCommand, PutCommand } from "@aws-sdk/lib-dynamodb";
 import type { ZodType } from "zod";
 import { logInfo } from "../logger";
-import { TerminalError, ValidationError } from "../models/errors";
+import { TerminalError } from "../models/errors";
+import { parseItem } from "./parseItem";
 
 /** Options for {@link Dao.putItem}. */
 export interface PutItemOptions {
@@ -72,10 +73,6 @@ export abstract class Dao<TEntity> {
 
   /** @throws {@link ValidationError} if `item` doesn't match `schema`. */
   protected validate(item: unknown): TEntity {
-    const parsed = this.schema.safeParse(item);
-    if (!parsed.success) {
-      throw new ValidationError(`Failed to validate item against schema for table ${this.tableName}`, parsed.error.issues);
-    }
-    return parsed.data;
+    return parseItem(this.schema, item, this.tableName);
   }
 }

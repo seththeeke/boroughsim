@@ -1,8 +1,6 @@
-import { TransactionCanceledException } from "@aws-sdk/client-dynamodb";
-import { QueryCommand, TransactWriteCommand, type DynamoDBDocumentClient } from "@aws-sdk/lib-dynamodb";
+import { QueryCommand, type DynamoDBDocumentClient } from "@aws-sdk/lib-dynamodb";
 import type { z, ZodTypeAny } from "zod";
 import { logInfo } from "../../logger";
-import { TerminalError, ValidationError } from "../../models/errors";
 import { RESIDENT_CURRENT_SK } from "../../models/resident";
 import {
   FEATURE_REQUEST_THREAD_SK_PREFIX,
@@ -23,6 +21,9 @@ import {
   type ThreadWrite,
 } from "../../models/residentIdea";
 import { encodeCursor, type DynamoKey } from "../cursor";
+import { parseItem } from "../parseItem";
+import { queryAll } from "../queryAll";
+import { transactWrite } from "../transactWrite";
 
 export const IDEA_FEED_INDEX = "Feed";
 /* Idea rows only, so a resident's ideas list without their step rows (docs/16 §5.3). */
@@ -97,22 +98,12 @@ export class ResidentIdeaDao {
   async getIdeaWithSteps(personaId: string, ideaId: string): Promise<IdeaWithSteps | null> {
     logInfo("ResidentIdeaDao.getIdeaWithSteps", { table: this.tableName, personaId, ideaId });
     const ideaKey = ideaSortKey(ideaId);
-    const items: Record<string, unknown>[] = [];
-    let startKey: Record<string, unknown> | undefined;
-    do {
-      const result = await this.client.send(
-        new QueryCommand({
-          TableName: this.tableName,
-          KeyConditionExpression: "persona_id = :persona AND begins_with(sk, :idea)",
-          ExpressionAttributeValues: { ":persona": personaId, ":idea": ideaKey },
-          ConsistentRead: true,
-          ExclusiveStartKey: startKey,
-        })
-      );
-      items.push(...(result.Items ?? []));
-      startKey = result.LastEvaluatedKey;
-    } while (startKey);
-    const [first, ...rest] = items;
+    const [first, ...rest] = await queryAll(this.client, {
+      TableName: this.tableName,
+      KeyConditionExpression: "persona_id = :persona AND begins_with(sk, :idea)",
+      ExpressionAttributeValues: { ":persona": personaId, ":idea": ideaKey },
+      ConsistentRead: true,
+    });
     if (!first || first.sk !== ideaKey) return null;
     return { idea: this.parse(ResidentIdeaSchema, first), steps: rest.map((item) => this.parse(IdeaStepSchema, item)) };
   }
@@ -120,21 +111,8 @@ export class ResidentIdeaDao {
   /** The feature requests this resident has filed (R2), from their thread rows. */
   async listFeatureRequestThreads(personaId: string): Promise<ResidentFeatureRequestThread[]> {
     logInfo("ResidentIdeaDao.listFeatureRequestThreads", { table: this.tableName, personaId });
-    const threads: ResidentFeatureRequestThread[] = [];
-    let startKey: Record<string, unknown> | undefined;
-    do {
-      const result = await this.client.send(
-        new QueryCommand({
-          TableName: this.tableName,
-          KeyConditionExpression: "persona_id = :persona AND begins_with(sk, :prefix)",
-          ExpressionAttributeValues: { ":persona": personaId, ":prefix": FEATURE_REQUEST_THREAD_SK_PREFIX },
-          ExclusiveStartKey: startKey,
-        })
-      );
-      threads.push(...(result.Items ?? []).map((item) => this.parse(ResidentFeatureRequestThreadSchema, item)));
-      startKey = result.LastEvaluatedKey;
-    } while (startKey && threads.length < MAX_THREADS);
-    return threads;
+    const items = await this.queryThreadRows(personaId, FEATURE_REQUEST_THREAD_SK_PREFIX);
+    return items.map((item) => this.parse(ResidentFeatureRequestThreadSchema, item));
   }
 
   /**
@@ -157,57 +135,41 @@ export class ResidentIdeaDao {
       resolutionStatus: resolution.status,
       threadWrites,
     });
-    try {
-      await this.client.send(
-        new TransactWriteCommand({
-          TransactItems: [
-            { Put: { TableName: this.tableName, Item: validated, ConditionExpression: "attribute_not_exists(sk)" } },
-            {
-              Update: {
-                TableName: this.tableName,
-                Key: { persona_id: validated.persona_id, sk: ideaSortKey(validated.idea_id) },
-                UpdateExpression: "SET resolution = :resolution",
-                ConditionExpression:
-                  "attribute_exists(sk) AND (attribute_not_exists(resolution) OR resolution.last_step_sequence = :previous)",
-                ExpressionAttributeValues: { ":resolution": resolution, ":previous": validated.sequence - 1 },
-              },
+    await transactWrite(
+      this.client,
+      {
+        TransactItems: [
+          { Put: { TableName: this.tableName, Item: validated, ConditionExpression: "attribute_not_exists(sk)" } },
+          {
+            Update: {
+              TableName: this.tableName,
+              Key: { persona_id: validated.persona_id, sk: ideaSortKey(validated.idea_id) },
+              UpdateExpression: "SET resolution = :resolution",
+              ConditionExpression:
+                "attribute_exists(sk) AND (attribute_not_exists(resolution) OR resolution.last_step_sequence = :previous)",
+              ExpressionAttributeValues: { ":resolution": resolution, ":previous": validated.sequence - 1 },
             },
-            ...threadWrites.map((write) => this.threadUpdate(validated.persona_id, write)),
-          ],
-        })
-      );
-    } catch (err) {
-      if (err instanceof TransactionCanceledException) {
-        throw new TerminalError(`Step ${validated.sequence} of idea ${validated.idea_id} conflicts with what is stored`, err);
-      }
-      throw err;
-    }
+          },
+          ...threadWrites.map((write) => this.threadUpdate(validated.persona_id, write)),
+        ],
+      },
+      `Step ${validated.sequence} of idea ${validated.idea_id} conflicts with what is stored`
+    );
   }
 
   /** Every order this resident has had an idea about (A6). */
   async listThreads(personaId: string): Promise<ResidentOrderThread[]> {
     logInfo("ResidentIdeaDao.listThreads", { table: this.tableName, personaId });
-    const threads: ResidentOrderThread[] = [];
-    let startKey: Record<string, unknown> | undefined;
-    do {
-      const result = await this.client.send(
-        new QueryCommand({
-          TableName: this.tableName,
-          KeyConditionExpression: "persona_id = :persona AND begins_with(sk, :prefix)",
-          ExpressionAttributeValues: { ":persona": personaId, ":prefix": THREAD_SK_PREFIX },
-          ExclusiveStartKey: startKey,
-        })
-      );
-      threads.push(...(result.Items ?? []).map((item) => this.parse(ResidentOrderThreadSchema, item)));
-      startKey = result.LastEvaluatedKey;
-    } while (startKey && threads.length < MAX_THREADS);
-    return threads;
+    const items = await this.queryThreadRows(personaId, THREAD_SK_PREFIX);
+    return items.map((item) => this.parse(ResidentOrderThreadSchema, item));
   }
 
   /**
    * Writes the idea, its order's thread row (if it has an order) and the
    * resident's counters in one transaction. The idea must be new, and the
    * resident must exist.
+   *
+   * @throws {@link TerminalError} when the idea already exists or the resident doesn't.
    */
   async recordIdea(idea: ResidentIdea): Promise<void> {
     logInfo("ResidentIdeaDao.recordIdea", { table: this.tableName, personaId: idea.persona_id, ideaId: idea.idea_id, orderId: idea.order_id });
@@ -225,8 +187,9 @@ export class ResidentIdeaDao {
           },
         ]
       : [];
-    await this.client.send(
-      new TransactWriteCommand({
+    await transactWrite(
+      this.client,
+      {
         TransactItems: [
           { Put: { TableName: this.tableName, Item: validated, ConditionExpression: "attribute_not_exists(sk)" } },
           ...thread,
@@ -240,7 +203,8 @@ export class ResidentIdeaDao {
             },
           },
         ],
-      })
+      },
+      `Idea ${validated.idea_id} of resident ${validated.persona_id} conflicts with what is stored`
     );
   }
 
@@ -276,9 +240,20 @@ export class ResidentIdeaDao {
     };
   }
 
+  /* A resident's thread rows under one sort-key prefix, capped at MAX_THREADS. */
+  private queryThreadRows(personaId: string, prefix: string): Promise<Record<string, unknown>[]> {
+    return queryAll(
+      this.client,
+      {
+        TableName: this.tableName,
+        KeyConditionExpression: "persona_id = :persona AND begins_with(sk, :prefix)",
+        ExpressionAttributeValues: { ":persona": personaId, ":prefix": prefix },
+      },
+      MAX_THREADS
+    );
+  }
+
   private parse<S extends ZodTypeAny>(schema: S, item: unknown): z.output<S> {
-    const parsed = schema.safeParse(item);
-    if (!parsed.success) throw new ValidationError(`Failed to validate item against schema for table ${this.tableName}`, parsed.error.issues);
-    return parsed.data;
+    return parseItem(schema, item, this.tableName);
   }
 }
