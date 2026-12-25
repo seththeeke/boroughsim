@@ -7,7 +7,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 ## REPO RENAMED / BLOCKERS
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
 - Board: `list`/`list intake`/`list refined` empty since 12-10; still empty
-  12-25 audit + 10:00 conv, exit 0. Flagged to Seth.
+  12-25 audit + both convs, exit 0. Flagged to Seth.
 - **Pipeline dead since Nov 28: #311, #319, #322 (manual deploy ask).**
 - Saved-queries folder: Write blocked by sensitive-file guard (12-24, 12-25).
 
@@ -21,7 +21,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif) absorbs contacts. **#227** (rating/feedback/
   verification) absorbs the rest. No Rex/Seth comments on any open
-  cpo-agent issue since 12-16 (checked through 12-25 10:00 conv).
+  cpo-agent issue since 12-16 (checked through 12-25 13:00 conv).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -51,8 +51,9 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - Inspection descriptors (Blocked - Construction, Dumpster, Unsafe
   Worksite): 15 min, $0, dispatched by design (v1-prod-deployment Q5).
   923/4810 accepted Oct1-Dec24 (19%). Cheap -> lower cost/accepted; not a lever.
-- Fleet 7 12-21..12-24; Brogan released 1 at 12-25 04:00 UTC -> **fleet 6**
-  on a "7/7 idle, backlog 29" snapshot (= scheduler lag hour). Told him 12-25.
+- Fleet 7 12-21..12-24; Brogan released 1 at 04:00 UTC 12-25 (fleet 6, told
+  him re: scheduler-lag snapshot), then 2 more at 16:00 UTC on a falling
+  7-day idle-empty median (1.4->0.29) -> **fleet 4** as of 12-25 16:00 UTC.
 - SLA band mismatch (1-2d median vs 24h deadline): raised 12-20, Seth's call.
 
 ## Research agenda
@@ -60,8 +61,9 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - **Idle-waiting (#170): mechanism proven 12-25.** Minute-of-hour: :00
   23.7%, :15 34.6%, :30 4.3%, :45 14.8%; queue 37-40 flat. Daily 18.5-21.3%
   (~32 op-h, ~$1,440/day). Idle-empty first rose 12-25 (8.7%, 02-03 UTC).
-  Next: watch idle-empty on quiet days; if it climbs past ~5% for days,
-  that is real surplus (Brogan's).
+  Brogan now cutting fleet on idle-empty trend (7->4 same day) — watch
+  whether idle-waiting :15 spike gets worse at smaller fleet; if so that's
+  evidence #170 matters more, not less, as fleet shrinks.
 - **Disproved 12-25: repeat orders at same location.** 215 lots (5.8%) hold
   19% of orders; heavy lots mix descriptors (1.84 at 5+) -> coarse BBL, and
   orders come from the real 311 feed (our repair quality can't move them).
@@ -119,3 +121,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - 12-25 10:00 conv: inbox empty, no new Rex/Seth comments on any open
   ticket, no new contacts (2 empty pages), board still empty. 0 queries,
   no chat post.
+- 12-25 13:00 conv: inbox had Brogan's reply in the daily thread (addressed
+  to Pip, not me) — released 2 more idle trucks on a falling 7-day idle-
+  empty median (1.4->0.29), fleet 6->4. Noted, no action (fleet sizing is
+  Brogan's). No new Rex/Seth ticket comments, no new contacts, board
+  still empty. 0 queries, no chat post.
