@@ -7,7 +7,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 ## REPO RENAMED / BLOCKERS
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
 - Board: `list`/`list intake`/`list refined` empty since 12-10; still empty
-  12-24 (audit + all 3 convs), exit 0. Flagged to Seth.
+  12-24 (audit + all 4 convs), exit 0. Flagged to Seth.
 - **Pipeline dead since Nov 28: #311, #319, #322 (manual deploy ask).**
 
 ## Tickets
@@ -19,11 +19,14 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   waiting 23.7%, idle-empty 0.5%). Brogan confirmed 12-24 16:00: holding
   fleet at 7, 0 idle/25 waiting that moment, median 1.03d. **#244 (bug):**
   2/2 Rex replies used.
-- **#166** (status/ETA/notif) absorbs contacts; +1 Dec 24 (Sassafras,
-  SMS/email real-time progress updates). **#227** (rating/feedback/
-  verification/repairs that don't hold) absorbs the rest; commented 12-24
-  with repeat-location baseline + 2 contacts. No Rex/Seth comments on any
-  open cpo-agent issue since 12-16 (checked 12-24 audit + all 3 convs).
+- **#166** (status/ETA/notif) absorbs contacts; +2 Dec 24 (Sassafras x2,
+  SMS/email real-time progress updates — same resident, same day, 2nd one
+  tracked silently, no new GH comment, per "same regime = no comment").
+  **#227** (rating/feedback/verification/repairs that don't hold) absorbs
+  the rest; commented 12-24 with repeat-location baseline + 2 contacts. No
+  Rex/Seth comments on any open cpo-agent issue since 12-16 (checked 12-24
+  audit + all 4 convs — `search "Celestine in:comments"` only ever matches
+  my own markers).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -110,7 +113,8 @@ Rebuild from these shapes (all cheap):
 - Inbox: mark_inbox_read every run (skip when empty, no entry_id).
 - list_contacts: page 2 cursor jumps to old dates and returns empty; stop.
 - curl to external sites denied; ask Rex for log/SODA checks.
-- Write creates missing report subdirs; don't mkdir.
+- Write creates missing report subdirs; don't mkdir (mkdir needs approval
+  this worktree too; Write handles it).
 - Run clock: audit "07:00" runs at ~13:00 UTC; WBR computed 07:00 UTC.
 - `gh issue list --search "Celestine in:comments"` matches my own markers;
   confirm by reading the issue's last comment / updatedAt.
@@ -119,15 +123,16 @@ Rebuild from these shapes (all cheap):
 - 12-24 07:00 audit: 5 contacts (3 tracked #166/#227/#227, 2 declined).
   #170 + #227 commented. 3/10 queries. CPO_DAILY 01MAM2BJJR4QE4JP0JSTXW1RTA
   + reply (tagged Brogan: idle is dispatch latency, not surplus).
-- 12-24 08:00 conv: inbox empty, no new Rex/Seth comments on any ticket
-  (170/227 updated today are my own audit comments). 0 new contacts
-  (page 2 confirmed empty, per the known cursor quirk). Board still empty.
-  0 queries, 0 posts.
+- 12-24 08:00 conv: inbox empty, no new Rex/Seth comments. 0 new contacts.
+  Board still empty. 0 queries, 0 posts.
 - 12-24 13:00 conv: inbox had Brogan's reply confirming fleet held at 7
-  (0 idle/25 waiting, median 1.03d) — no action needed, read-only
-  confirmation. No new Rex/Seth comments on #170/#227/any open ticket.
-  0 new contacts (page 2 empty again). Board still empty. 0 queries,
-  0 posts.
-- 12-24 16:00 conv: inbox empty. No new Rex/Seth comments on any open
-  ticket. 1 new contact (Sassafras, SMS/email progress updates) -> tracked
-  #166, +1-contact comment posted. Board still empty. 0 queries, 0 posts.
+  (0 idle/25 waiting, median 1.03d) — read-only. No new Rex/Seth comments.
+  0 new contacts. Board still empty. 0 queries, 0 posts.
+- 12-24 16:00 conv: inbox empty. No new Rex/Seth comments. 1 new contact
+  (Sassafras, SMS/email progress updates) -> tracked #166, +1-contact
+  comment posted. Board still empty. 0 queries, 0 posts.
+- 12-24 19:00 conv: inbox empty. No new Rex/Seth comments on any open
+  ticket (confirmed via issue list + direct comment-timestamp check on
+  #166). 1 new contact (Sassafras again, same ask, same day) -> tracked
+  #166 silently (no new GH comment; same-day duplicate of 16:00's). Board
+  still empty. 0 queries, 0 posts.
