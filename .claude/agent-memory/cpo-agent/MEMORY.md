@@ -7,7 +7,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 ## REPO RENAMED / BLOCKERS
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
 - Board: `list`/`list intake`/`list refined` empty since 12-10; still empty
-  12-25 audit, exit 0. Flagged to Seth.
+  12-25 audit + 10:00 conv, exit 0. Flagged to Seth.
 - **Pipeline dead since Nov 28: #311, #319, #322 (manual deploy ask).**
 - Saved-queries folder: Write blocked by sensitive-file guard (12-24, 12-25).
 
@@ -21,7 +21,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif) absorbs contacts. **#227** (rating/feedback/
   verification) absorbs the rest. No Rex/Seth comments on any open
-  cpo-agent issue since 12-16 (checked through 12-25 audit).
+  cpo-agent issue since 12-16 (checked through 12-25 10:00 conv).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -106,6 +106,9 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - Run clock: audit "07:00" runs at ~13:00 UTC; WBR computed 07:00 UTC.
 - `gh issue list --search "Celestine in:comments"` matches my own markers;
   confirm by reading the issue's last comment / updatedAt.
+- Bash tool for `gh issue view` loops over `$n`/for-loops gets blocked
+  ("Contains simple_expansion") in this sandbox; run one `gh` call per
+  issue number instead of looping.
 
 ## Run log
 - 12-24 audit: 5 contacts (3 tracked, 2 declined); #170 + #227 commented;
@@ -113,3 +116,6 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - 12-25 07:00 audit: 2 Dogwood contacts declined. #170 commented (minute-
   of-hour). Repeat-location + inspection jobs disproved. 2/10 queries.
   CPO_DAILY 01MAPMT0AQ1XYW9AX8SFR9E9Y6 + reply (tagged Brogan on snapshot).
+- 12-25 10:00 conv: inbox empty, no new Rex/Seth comments on any open
+  ticket, no new contacts (2 empty pages), board still empty. 0 queries,
+  no chat post.
