@@ -6,7 +6,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 
 ## REPO RENAMED / BLOCKERS
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
-- Board: `list`/`list intake` empty since 12-10; still empty 12-26 (10:00
+- Board: `list`/`list intake` empty since 12-10; still empty 12-26 (13:00
   conv). exit 0.
 - **Pipeline dead since Nov 28: #311, #319, #322 (manual deploy ask).**
 - Saved-queries folder: Write blocked by sensitive-file guard (12-24..12-26).
@@ -20,7 +20,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif) absorbs contacts. **#227** (rating/feedback/
   verification). No Rex/Seth comments on any open cpo-agent issue since
-  12-16 (checked again 12-26 10:00 conv — all 11 last comments are mine).
+  12-16 (checked again 12-26 13:00 conv — all last comments on #166/#170 are
+  mine).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -49,7 +50,9 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - Fleet 7 -> 6 (12-25 04:00) -> 4 (12-25 16:00) -> 3 (12-26 16:00, 1 idle
   truck released). Brogan's read: fleet outpacing arrivals since 12-23
   (median 0.83d falling, 0.76/0.4/0.39/0.12 last 4 days), separate from the
-  overnight-poll-timing point I raised. Holding at 3 to watch median.
+  overnight-poll-timing point I raised. Holding at 3 to watch median climb
+  back toward band before touching anything else (confirmed in chat 12-26
+  16:01).
 - SLA band mismatch (1-2d median vs 24h deadline): raised 12-20, Seth's call.
 
 ## Research agenda
@@ -119,3 +122,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   Rex/Seth comments. 0 new contacts. Board empty. Brogan released 1 more
   truck (4->3) citing fleet outpacing arrivals, separate from my overnight
   point; no ticket (his lever). 0/2 queries. Chat post: none.
+- 12-26 13:00 conv: inbox (Brogan reply, fleet 4->3 confirmed, holding at 3
+  to watch median climb back toward band) read, no action needed. #170/#166
+  last 3 comments each all mine, no Rex/Seth Qs. 0 new contacts (2 cursor
+  pages empty). Board still empty. 0/2 queries. Chat post: none.
