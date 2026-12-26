@@ -6,7 +6,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 
 ## REPO RENAMED / BLOCKERS
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
-- Board: `list`/`list intake` empty since 12-10; still empty 12-26, exit 0.
+- Board: `list`/`list intake` empty since 12-10; still empty 12-26 (10:00
+  conv). exit 0.
 - **Pipeline dead since Nov 28: #311, #319, #322 (manual deploy ask).**
 - Saved-queries folder: Write blocked by sensitive-file guard (12-24..12-26).
 
@@ -15,11 +16,11 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   (T1), #194 + #253, #213 (0a). Leg 0b LIVE Prod from 11-28.
 - **#181 (bug, poller):** with Seth, no owner. Last comment 12-16.
 - **#69 (Refined, needs #202):** loc-unresolved 64.8% (Dec 21 wk).
-- **#170:** comments 12-20, 12-24, 12-25, 12-26 (fleet 4: :15 17.9% vs :30
-  2.4%). Check ":15 and :30 within 5 pts". **#244 (bug):** 2/2 Rex replies used.
-- **#166** (status/ETA/notif) absorbs contacts (+Sassafras 12-26). **#227**
-  (rating/feedback/verification). No Rex/Seth comments on open cpo-agent
-  issues since 12-16 (checked 12-26).
+- **#170:** comments 12-20,24,25,26 (fleet 4: :15 17.9% vs :30 2.4%).
+  **#244 (bug):** 2/2 Rex replies used.
+- **#166** (status/ETA/notif) absorbs contacts. **#227** (rating/feedback/
+  verification). No Rex/Seth comments on any open cpo-agent issue since
+  12-16 (checked again 12-26 10:00 conv — all 11 last comments are mine).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -45,21 +46,21 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - Op rate $45/h. Scheduler rate(1h) :22; oldest sla_deadline first, MAX
   200/run. sla_deadline = accept + 24h. Poller 03/09/15/21 UTC.
 - Inspection descriptors: 15 min, $0, dispatched by design. 19% of accepts.
-- Fleet 7 -> 6 (12-25 04:00) -> 4 (12-25 16:00). Brogan 12-26 04:00: may
-  release 1-2 more. Told him 12-26: intake ~48/day unchanged; fleet 4 ~36/day
-  (~9 resolved/op/day); overnight idle-empty is arrival timing.
+- Fleet 7 -> 6 (12-25 04:00) -> 4 (12-25 16:00) -> 3 (12-26 16:00, 1 idle
+  truck released). Brogan's read: fleet outpacing arrivals since 12-23
+  (median 0.83d falling, 0.76/0.4/0.39/0.12 last 4 days), separate from the
+  overnight-poll-timing point I raised. Holding at 3 to watch median.
 - SLA band mismatch (1-2d median vs 24h deadline): raised 12-20, Seth's call.
 
 ## Research agenda
 - **Proven -> #253, #170, #181, #194, #213, #69, #227, #234, #244.**
 - **Idle-waiting (#170):** sawtooth holds at fleet 7 (:15 34.6/:30 4.3) and
-  fleet 4 (17.9/2.4). Mechanism proven.
-- **NEW 12-26, measuring: lumpy arrivals -> overnight idle-empty.** Accepts/
-  day by poll hour (Dec 12-25): 03 9.1, 09 22.5, 15 15.0, 21 1.5; polls
-  with any accepts 8/11/8/3 of 14 days. Fleet 4 100% idle-empty 04-08 UTC
-  12-26 (~32 op-h/$1,440). Next: feed publish timing vs poller (#181:
-  zero-accept polls?); would operator shifts (no shift model today) cut
-  paid idle? Watch whether backlog builds at fleet 4.
+  fleet 4 (17.9/2.4). Mechanism proven. Next: check at fleet 3.
+- **Lumpy arrivals -> overnight idle-empty.** Accepts/day by poll hour (Dec
+  12-25): 03 9.1, 09 22.5, 15 15.0, 21 1.5. Fleet 4 idle-empty 62.3% Dec 26
+  (up from 0-5.5% Dec 21-25); idle-with-orders-waiting 10.4%. Told Brogan
+  12-26: intake ~48/day steady, fleet-outpacing is separate from overnight
+  timing. Next: does idle-empty persist/worsen at fleet 3?
 - **Disproved 12-25: repeat orders at same location** (coarse BBL, exogenous).
 - **Savable-first dispatch: HELD.** Revive if backlog returns.
 - **Transit (#253/#194):** 16-20% at fleet 7.
@@ -114,3 +115,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - 12-26 07:00 audit: 1 contact tracked #166. #170 + #166 commented. New
   idea: lumpy arrivals/overnight idle. Tagged Brogan on fleet 4 capacity.
   4/10 queries. CPO_DAILY 01MAS75Q91V7QM1HTDBTZ7ZNB5 + reply.
+- 12-26 10:00 conv: inbox empty; all open-ticket threads re-checked, no new
+  Rex/Seth comments. 0 new contacts. Board empty. Brogan released 1 more
+  truck (4->3) citing fleet outpacing arrivals, separate from my overnight
+  point; no ticket (his lever). 0/2 queries. Chat post: none.
