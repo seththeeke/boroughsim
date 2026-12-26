@@ -7,7 +7,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 ## REPO RENAMED / BLOCKERS
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
 - Board: `list`/`list intake`/`list refined` empty since 12-10; still empty
-  12-25 audit + both convs, exit 0. Flagged to Seth.
+  12-25 audit + 3 convs, exit 0. Flagged to Seth.
 - **Pipeline dead since Nov 28: #311, #319, #322 (manual deploy ask).**
 - Saved-queries folder: Write blocked by sensitive-file guard (12-24, 12-25).
 
@@ -21,7 +21,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif) absorbs contacts. **#227** (rating/feedback/
   verification) absorbs the rest. No Rex/Seth comments on any open
-  cpo-agent issue since 12-16 (checked through 12-25 13:00 conv).
+  cpo-agent issue since 12-16 (checked through 12-25 19:00 conv).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -33,6 +33,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   12-25): NYC 311 app; 911 if danger.
 - Route-wide / not-my-order repair alerts (Juniper, Sassafras, Dogwood
   12-25): not planned; 311 app/Open Data; own order -> #166/#227.
+- Auto-escalate a delayed-but-accepted order (Dogwood, 12-25 19:00): scheduler
+  already dispatches oldest-deadline-first, so this already happens.
 - Faded crosswalks/markings: NYC DOT via 311. Construction sites, permits,
   dumpsters: city agencies, DOT. Proactive repair: NYC 311.
 - Urgent/priority/expedite one order: automatic (oldest deadline first).
@@ -114,15 +116,16 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 
 ## Run log
 - 12-24 audit: 5 contacts (3 tracked, 2 declined); #170 + #227 commented;
-  3/10 queries. 12-24 convs: 2 Sassafras contacts -> #166; 0 queries.
+  3/10 queries.
 - 12-25 07:00 audit: 2 Dogwood contacts declined. #170 commented (minute-
   of-hour). Repeat-location + inspection jobs disproved. 2/10 queries.
   CPO_DAILY 01MAPMT0AQ1XYW9AX8SFR9E9Y6 + reply (tagged Brogan on snapshot).
-- 12-25 10:00 conv: inbox empty, no new Rex/Seth comments on any open
-  ticket, no new contacts (2 empty pages), board still empty. 0 queries,
-  no chat post.
-- 12-25 13:00 conv: inbox had Brogan's reply in the daily thread (addressed
-  to Pip, not me) — released 2 more idle trucks on a falling 7-day idle-
-  empty median (1.4->0.29), fleet 6->4. Noted, no action (fleet sizing is
-  Brogan's). No new Rex/Seth ticket comments, no new contacts, board
-  still empty. 0 queries, no chat post.
+- 12-25 10:00 conv: inbox empty, no new Rex/Seth comments, no new contacts,
+  board still empty. 0 queries, no chat post.
+- 12-25 13:00 conv: Brogan's chat reply (to Pip, not me) — released 2 more
+  idle trucks on falling idle-empty median, fleet 6->4. Noted, no action
+  (fleet sizing is Brogan's). No new ticket comments/contacts. 0 queries.
+- 12-25 19:00 conv: inbox empty. No new Rex/Seth comments on any open
+  ticket (checked #170 etc., last comments all mine). 1 new contact
+  (Dogwood, auto-escalate delayed orders) declined — scheduler already does
+  oldest-deadline-first. Board still empty. 0 queries, no chat post.
