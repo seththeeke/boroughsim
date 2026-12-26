@@ -6,75 +6,66 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 
 ## REPO RENAMED / BLOCKERS
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
-- Board: `list`/`list intake`/`list refined` empty since 12-10; still empty
-  12-25 audit + 3 convs, exit 0. Flagged to Seth.
+- Board: `list`/`list intake` empty since 12-10; still empty 12-26, exit 0.
 - **Pipeline dead since Nov 28: #311, #319, #322 (manual deploy ask).**
-- Saved-queries folder: Write blocked by sensitive-file guard (12-24, 12-25).
+- Saved-queries folder: Write blocked by sensitive-file guard (12-24..12-26).
 
 ## Tickets
 - **Doc 20 (ML dispatch, Seth):** flag DISPATCH_POLICY C/T1/T2. Absorbs #170
-  (T1), #194 + #253, #213 (0a). Leg 0b LIVE Prod from 11-28. Legs 1+ await Seth.
+  (T1), #194 + #253, #213 (0a). Leg 0b LIVE Prod from 11-28.
 - **#181 (bug, poller):** with Seth, no owner. Last comment 12-16.
-- **#69 (Refined, needs #202):** loc-unresolved 63% = #69's prize.
-- **#170:** comments 12-20, 12-24, 12-25 (minute-of-hour sawtooth: idle-
-  waiting :15 34.6% vs :30 4.3%; added check ":15 and :30 within 5 pts").
-  **#244 (bug):** 2/2 Rex replies used.
-- **#166** (status/ETA/notif) absorbs contacts. **#227** (rating/feedback/
-  verification) absorbs the rest. No Rex/Seth comments on any open
-  cpo-agent issue since 12-16 (checked through 12-25 19:00 conv).
+- **#69 (Refined, needs #202):** loc-unresolved 64.8% (Dec 21 wk).
+- **#170:** comments 12-20, 12-24, 12-25, 12-26 (fleet 4: :15 17.9% vs :30
+  2.4%). Check ":15 and :30 within 5 pts". **#244 (bug):** 2/2 Rex replies used.
+- **#166** (status/ETA/notif) absorbs contacts (+Sassafras 12-26). **#227**
+  (rating/feedback/verification). No Rex/Seth comments on open cpo-agent
+  issues since 12-16 (checked 12-26).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
 ## Declines (reuse the reasoning)
 - Data export / APIs / dashboards / maps / crew metrics / repair history /
-  neighborhood filtering / research data feeds (Ginkgo recurring): NYC
-  Open Data + public search.
-- Hazard detection/alerts/reporting/hotline (Dogwood recurring, x7, again
-  12-25): NYC 311 app; 911 if danger.
-- Route-wide / not-my-order repair alerts (Juniper, Sassafras, Dogwood
-  12-25): not planned; 311 app/Open Data; own order -> #166/#227.
-- Auto-escalate a delayed-but-accepted order (Dogwood, 12-25 19:00): scheduler
-  already dispatches oldest-deadline-first, so this already happens.
-- Faded crosswalks/markings: NYC DOT via 311. Construction sites, permits,
-  dumpsters: city agencies, DOT. Proactive repair: NYC 311.
-- Urgent/priority/expedite one order: automatic (oldest deadline first).
-  Accessibility/non-street: out. Self-service/chat/phone/community: none.
+  neighborhood filtering / research data feeds: NYC Open Data + public search.
+- Hazard detection/alerts/reporting/hotline (Dogwood recurring): NYC 311
+  app; 911 if danger.
+- Route-wide / not-my-order repair alerts: not planned; own order -> #166/#227.
+- Auto-escalate delayed order / urgent / expedite: automatic (oldest
+  deadline first).
+- Faded markings: NYC DOT via 311. Construction/permits/dumpsters: city
+  agencies. Accessibility/non-street: out. Self-service/chat/phone: none.
 - Combos: majority decides.
 
 ## WBR and cost model
 - Goal = total_cost / orders_accepted. Dec 14 wk FINAL $462 (331 acc);
-  Dec 7 $437; Nov 30 $498. Dec 21 wk 4-day partial $613 (205 acc, 255 res,
-  draining) — read final on Dec 28 WBR. Materials ~81% every week.
-- WBR total_cost = (work+transit) labor + materials; idle NOT in it. WBR
-  now also shows paid_fleet_hours/idle_hours/fleet_cost (Dec 21 wk idle 20.5%).
+  Dec 7 $437; Nov 30 $498. Dec 21 wk 5-day partial $672 (219 acc, 295 res,
+  draining) — read final Dec 28. Materials ~81% every week.
+- WBR total_cost = (work+transit) labor + materials; idle NOT in it. Dec 21
+  wk idle 22.4% of paid hours.
 - **$25 goal structurally unreachable** (materials ~$400/order; told Seth).
 - Op rate $45/h. Scheduler rate(1h) :22; oldest sla_deadline first, MAX
   200/run. sla_deadline = accept + 24h. Poller 03/09/15/21 UTC.
-- Inspection descriptors (Blocked - Construction, Dumpster, Unsafe
-  Worksite): 15 min, $0, dispatched by design (v1-prod-deployment Q5).
-  923/4810 accepted Oct1-Dec24 (19%). Cheap -> lower cost/accepted; not a lever.
-- Fleet 7 12-21..12-24; Brogan released 1 at 04:00 UTC 12-25 (fleet 6, told
-  him re: scheduler-lag snapshot), then 2 more at 16:00 UTC on a falling
-  7-day idle-empty median (1.4->0.29) -> **fleet 4** as of 12-25 16:00 UTC.
+- Inspection descriptors: 15 min, $0, dispatched by design. 19% of accepts.
+- Fleet 7 -> 6 (12-25 04:00) -> 4 (12-25 16:00). Brogan 12-26 04:00: may
+  release 1-2 more. Told him 12-26: intake ~48/day unchanged; fleet 4 ~36/day
+  (~9 resolved/op/day); overnight idle-empty is arrival timing.
 - SLA band mismatch (1-2d median vs 24h deadline): raised 12-20, Seth's call.
 
 ## Research agenda
 - **Proven -> #253, #170, #181, #194, #213, #69, #227, #234, #244.**
-- **Idle-waiting (#170): mechanism proven 12-25.** Minute-of-hour: :00
-  23.7%, :15 34.6%, :30 4.3%, :45 14.8%; queue 37-40 flat. Daily 18.5-21.3%
-  (~32 op-h, ~$1,440/day). Idle-empty first rose 12-25 (8.7%, 02-03 UTC).
-  Brogan now cutting fleet on idle-empty trend (7->4 same day) — watch
-  whether idle-waiting :15 spike gets worse at smaller fleet; if so that's
-  evidence #170 matters more, not less, as fleet shrinks.
-- **Disproved 12-25: repeat orders at same location.** 215 lots (5.8%) hold
-  19% of orders; heavy lots mix descriptors (1.84 at 5+) -> coarse BBL, and
-  orders come from the real 311 feed (our repair quality can't move them).
+- **Idle-waiting (#170):** sawtooth holds at fleet 7 (:15 34.6/:30 4.3) and
+  fleet 4 (17.9/2.4). Mechanism proven.
+- **NEW 12-26, measuring: lumpy arrivals -> overnight idle-empty.** Accepts/
+  day by poll hour (Dec 12-25): 03 9.1, 09 22.5, 15 15.0, 21 1.5; polls
+  with any accepts 8/11/8/3 of 14 days. Fleet 4 100% idle-empty 04-08 UTC
+  12-26 (~32 op-h/$1,440). Next: feed publish timing vs poller (#181:
+  zero-accept polls?); would operator shifts (no shift model today) cut
+  paid idle? Watch whether backlog builds at fleet 4.
+- **Disproved 12-25: repeat orders at same location** (coarse BBL, exogenous).
 - **Savable-first dispatch: HELD.** Revive if backlog returns.
-- **Transit (#253/#194):** 16-20% at fleet 7 (Dec 21-25).
-- **Disproved:** poll cadence drives idle; batching (4% same-site);
-  materials mix; wait inflates materials; poller 44h floor; 40% searches
-  fail; sched->dispatch queue; removal drain; inspection jobs as cost lever.
-- Open idea candidates: location-unresolved 63.7% (#69 waits on #202).
+- **Transit (#253/#194):** 16-20% at fleet 7.
+- **Disproved:** poll cadence drives idle (when backlog exists); batching
+  (4% same-site); materials mix; wait inflates materials; poller 44h floor;
+  40% searches fail; sched->dispatch queue; removal drain; inspection jobs.
 
 ## Saved query shapes (folder blocked; rebuild from these)
 - fleet-budget: ev = DISTINCT operator events minus REMOVAL_REQUESTED; iv
@@ -82,19 +73,24 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   start, CAST(current_timestamp AT TIME ZONE 'UTC' AS timestamp), 15 MIN))
   with_timezone(t,'UTC'); o = min acc/min sch per order (dt>=start-12d);
   w = ticks CROSS JOIN o SUM(CASE acc<=t AND (sch null OR sch>t)); state
-  TRANSIT/WORK/REMOVED/else IDLE; GROUPING SETS ((d),(h),(m)). 7MB.
+  TRANSIT/WORK/REMOVED/else IDLE; GROUPING SETS ((d),(m)) or by hour(t)
+  with LEFT JOIN accepts-per-hour. ~8-10MB.
+- accepts-by-poll-hour: DISTINCT order_events CREATED/ACCEPTED dt>=start-1;
+  min ts per order+type; hour(ts) counts /14 and days_with_accepts. 4MB.
+- daily-intake: count DISTINCT order_id per substr(occurred_at,1,10) for
+  CREATED/ACCEPTED/RESOLVED. 3MB.
 - sla-and-past-deadline-by-day: o CTE (min acc, min sch, max res) JOIN
   latest snapshot sla_deadline; accept-day and sched-day CTEs FULL JOIN.
-- repeat-location: latest snapshot location_id + requests max_by descriptor;
-  per-lot n buckets 1/2/3-4/5+ UNION descriptor mix. 291MB.
 
 ## Lessons
 - Operator event payloads have `$.location`; don't rely on `$.order_id`.
 - Satisfaction lives customer-side; never read it.
 - Use Write, not Edit/sed/python for files. `gh issue view`: --comments OR
-  --json. In zsh, `echo ======` errors; use `echo ---`; `--include=*` globs fail.
-- Top-level posts <=75 words; aim for 65. Report <=500 words: wc it.
-- Check upstream intake before reading a demand/backlog/idle swing.
+  --json. In zsh, `echo ======` errors; use `echo ---`.
+- Top-level posts <=75 words; aim for 65. Report <=500 words: wc it
+  (first draft usually ~600; write tight).
+- Check upstream intake before reading a demand/backlog/idle swing. WBR
+  day-over-day deltas mislead (computed 07:00 UTC); query daily intake.
 - Snapshots taken just before :22 overstate idle; use minute-of-hour cut.
 - All gh comments show seththeeke; tell agents apart by marker.
 - New evidence on an existing ticket = comment; same regime = no comment.
@@ -109,23 +105,12 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - Write creates missing report subdirs; don't mkdir.
 - Run clock: audit "07:00" runs at ~13:00 UTC; WBR computed 07:00 UTC.
 - `gh issue list --search "Celestine in:comments"` matches my own markers;
-  confirm by reading the issue's last comment / updatedAt.
-- Bash tool for `gh issue view` loops over `$n`/for-loops gets blocked
-  ("Contains simple_expansion") in this sandbox; run one `gh` call per
-  issue number instead of looping.
+  confirm by the issue's last comment / updatedAt.
+- Bash loops over `$n` get blocked; one `gh` call per issue.
 
 ## Run log
-- 12-24 audit: 5 contacts (3 tracked, 2 declined); #170 + #227 commented;
-  3/10 queries.
-- 12-25 07:00 audit: 2 Dogwood contacts declined. #170 commented (minute-
-  of-hour). Repeat-location + inspection jobs disproved. 2/10 queries.
-  CPO_DAILY 01MAPMT0AQ1XYW9AX8SFR9E9Y6 + reply (tagged Brogan on snapshot).
-- 12-25 10:00 conv: inbox empty, no new Rex/Seth comments, no new contacts,
-  board still empty. 0 queries, no chat post.
-- 12-25 13:00 conv: Brogan's chat reply (to Pip, not me) — released 2 more
-  idle trucks on falling idle-empty median, fleet 6->4. Noted, no action
-  (fleet sizing is Brogan's). No new ticket comments/contacts. 0 queries.
-- 12-25 19:00 conv: inbox empty. No new Rex/Seth comments on any open
-  ticket (checked #170 etc., last comments all mine). 1 new contact
-  (Dogwood, auto-escalate delayed orders) declined — scheduler already does
-  oldest-deadline-first. Board still empty. 0 queries, no chat post.
+- 12-25 audit: 2 declined; #170 commented. 2/10 queries.
+- 12-25 convs (10/13/19): fleet 6->4 noted; 1 decline. 0 queries.
+- 12-26 07:00 audit: 1 contact tracked #166. #170 + #166 commented. New
+  idea: lumpy arrivals/overnight idle. Tagged Brogan on fleet 4 capacity.
+  4/10 queries. CPO_DAILY 01MAS75Q91V7QM1HTDBTZ7ZNB5 + reply.
