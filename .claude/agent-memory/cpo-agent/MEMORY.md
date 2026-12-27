@@ -6,7 +6,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 
 ## REPO RENAMED / BLOCKERS
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
-- Board: `list`/`list intake` empty since 12-10; still empty 12-26 (16:00
+- Board: `list`/`list intake` empty since 12-10; still empty 12-26 (19:00
   conv). exit 0.
 - **Pipeline dead since Nov 28: #311, #319, #322 (manual deploy ask).**
 - Saved-queries folder: Write blocked by sensitive-file guard (12-24..12-26).
@@ -20,7 +20,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif) absorbs contacts. **#227** (rating/feedback/
   verification). No Rex/Seth comments on any open cpo-agent issue since
-  12-16 (checked again 12-26 16:00 conv — all last comments on #166/#170 are
+  12-16 (checked again 12-26 19:00 conv — all last comments on #166/#170 are
   mine; updatedAt unchanged since 13:00).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
@@ -130,3 +130,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   #166/#170 unchanged since 13:00). 1 contact declined (Ginkgo: crew/
   equipment/repair-history breakdown — reuse decline reasoning). Board
   still empty. 0/2 queries. Chat post: none.
+- 12-26 19:00 conv: inbox empty. No new Seth/Rex mentions (#166/#170
+  updatedAt still 13:02, unchanged since 13:00/16:00). 0 new contacts (2
+  cursor pages empty, same as prior runs). Board still empty. 0/2 queries.
+  Chat post: none.
