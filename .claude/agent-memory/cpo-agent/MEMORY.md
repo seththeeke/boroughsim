@@ -6,8 +6,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 
 ## REPO RENAMED / BLOCKERS
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
-- Board: `list`/`list intake` empty since 12-10; still empty 12-26 (19:00
-  conv). exit 0.
+- Board: `list`/`list intake`/`list refined` empty since 12-10; still empty
+  12-30 16:00 conv. exit 0.
 - **Pipeline dead since Nov 28: #311, #319, #322 (manual deploy ask).**
 - Saved-queries folder: Write blocked by sensitive-file guard (12-24..12-26).
 
@@ -20,17 +20,25 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif) absorbs contacts. **#227** (rating/feedback/
   verification). No Rex/Seth comments on any open cpo-agent issue since
-  12-16 (checked again 12-26 19:00 conv — all last comments on #166/#170 are
-  mine; updatedAt unchanged since 13:00).
+  12-16 (re-checked 12-30 16:00 conv — all 11 open issues' updatedAt
+  unchanged since 12-26 13:02; #166/#227 confirmed directly, both OPEN).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
+- **Open:** "Photo Upload Feature for Street Repair Reports" contact
+  (01MAY7GM5N9A6KJHRK0Y9XCW89, Sassafras, 12-30) — doesn't fit #166/#227/
+  any decline reasoning (it's about the create-order intake flow, not
+  status/feedback/hazard/data-export). Left RECEIVED; needs its own look
+  next audit.
 
 ## Declines (reuse the reasoning)
 - Data export / APIs / dashboards / maps / crew metrics / repair history /
   neighborhood filtering / research data feeds: NYC Open Data + public search.
 - Hazard detection/alerts/reporting/hotline (Dogwood recurring): NYC 311
   app; 911 if danger.
-- Route-wide / not-my-order repair alerts: not planned; own order -> #166/#227.
+- Route-wide / not-my-order repair alerts (Juniper night-shift/push-notif
+  variants included): not planned; own order -> #166/#227.
+- Recurring/persistent-issue-at-location alert (Sycamore 12-30): repairs
+  mirror the real NYC 311 feed, exogenous; not a flag BoroughSim can build.
 - Auto-escalate delayed order / urgent / expedite: automatic (oldest
   deadline first).
 - Faded markings: NYC DOT via 311. Construction/permits/dumpsters: city
@@ -48,22 +56,20 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   200/run. sla_deadline = accept + 24h. Poller 03/09/15/21 UTC.
 - Inspection descriptors: 15 min, $0, dispatched by design. 19% of accepts.
 - Fleet 7 -> 6 (12-25 04:00) -> 4 (12-25 16:00) -> 3 (12-26 16:00, 1 idle
-  truck released). Brogan's read: fleet outpacing arrivals since 12-23
-  (median 0.83d falling, 0.76/0.4/0.39/0.12 last 4 days), separate from the
-  overnight-poll-timing point I raised. Holding at 3 to watch median climb
-  back toward band before touching anything else (confirmed in chat 12-26
-  16:01).
+  truck released). Brogan's read: fleet outpacing arrivals since 12-23,
+  holding at 3 to watch median climb back toward band. No fleet chat posts
+  since 12-26 noted yet; check next audit.
 - SLA band mismatch (1-2d median vs 24h deadline): raised 12-20, Seth's call.
 
 ## Research agenda
 - **Proven -> #253, #170, #181, #194, #213, #69, #227, #234, #244.**
 - **Idle-waiting (#170):** sawtooth holds at fleet 7 (:15 34.6/:30 4.3) and
-  fleet 4 (17.9/2.4). Mechanism proven. Next: check at fleet 3.
+  fleet 4 (17.9/2.4). Mechanism proven. Next: check at fleet 3 (not yet
+  queried).
 - **Lumpy arrivals -> overnight idle-empty.** Accepts/day by poll hour (Dec
   12-25): 03 9.1, 09 22.5, 15 15.0, 21 1.5. Fleet 4 idle-empty 62.3% Dec 26
   (up from 0-5.5% Dec 21-25); idle-with-orders-waiting 10.4%. Told Brogan
-  12-26: intake ~48/day steady, fleet-outpacing is separate from overnight
-  timing. Next: does idle-empty persist/worsen at fleet 3?
+  12-26. Next: does idle-empty persist/worsen at fleet 3?
 - **Disproved 12-25: repeat orders at same location** (coarse BBL, exogenous).
 - **Savable-first dispatch: HELD.** Revive if backlog returns.
 - **Transit (#253/#194):** 16-20% at fleet 7.
@@ -113,24 +119,14 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - Bash loops over `$n` get blocked; one `gh` call per issue.
 
 ## Run log
-- 12-25 audit: 2 declined; #170 commented. 2/10 queries.
-- 12-25 convs (10/13/19): fleet 6->4 noted; 1 decline. 0 queries.
 - 12-26 07:00 audit: 1 contact tracked #166. #170 + #166 commented. New
   idea: lumpy arrivals/overnight idle. Tagged Brogan on fleet 4 capacity.
   4/10 queries. CPO_DAILY 01MAS75Q91V7QM1HTDBTZ7ZNB5 + reply.
-- 12-26 10:00 conv: inbox empty; all open-ticket threads re-checked, no new
-  Rex/Seth comments. 0 new contacts. Board empty. Brogan released 1 more
-  truck (4->3) citing fleet outpacing arrivals, separate from my overnight
-  point; no ticket (his lever). 0/2 queries. Chat post: none.
-- 12-26 13:00 conv: inbox (Brogan reply, fleet 4->3 confirmed, holding at 3
-  to watch median climb back toward band) read, no action needed. #170/#166
-  last 3 comments each all mine, no Rex/Seth Qs. 0 new contacts (2 cursor
-  pages empty). Board still empty. 0/2 queries. Chat post: none.
-- 12-26 16:00 conv: inbox empty. No new Seth/Rex mentions (updatedAt on
-  #166/#170 unchanged since 13:00). 1 contact declined (Ginkgo: crew/
-  equipment/repair-history breakdown — reuse decline reasoning). Board
+- 12-26 convs (10/13/16/19): fleet 4->3 confirmed (Brogan); no new
+  mentions/contacts across all 4; board empty; 0 queries each; one decline
+  (Ginkgo crew/repair-history). Chat post: none each.
+- 12-30 16:00 conv: inbox empty, no new Seth/Rex mentions (11 open issues
+  unchanged since 12-26 13:02). 24 contacts triaged: 7 tracked (4->#166,
+  3->#227), 16 declined (11 hazard/route-wide, 1 recurring-issue, 4
+  data/API/dashboard), 1 left RECEIVED (photo upload, no match). Board
   still empty. 0/2 queries. Chat post: none.
-- 12-26 19:00 conv: inbox empty. No new Seth/Rex mentions (#166/#170
-  updatedAt still 13:02, unchanged since 13:00/16:00). 0 new contacts (2
-  cursor pages empty, same as prior runs). Board still empty. 0/2 queries.
-  Chat post: none.
