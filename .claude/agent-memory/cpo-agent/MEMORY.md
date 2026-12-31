@@ -6,7 +6,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 
 ## REPO RENAMED / BLOCKERS
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
-- Board: `list` empty since 12-10; still empty 12-31 audit (exit 0).
+- Board: `list` empty since 12-10; still empty 12-31 conv (exit 0).
 - **Pipeline dead since Nov 28: #311, #319, #322 (manual deploy ask).**
 - Saved-queries folder: Write blocked ("sensitive file") 12-24..12-31.
 - Guard blocks `>` redirects outside /tmp even in printf; use Write to /tmp.
@@ -21,7 +21,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   Rex replies used.
 - **#166** (status/ETA/notif) absorbs contacts. **#227** (rating/feedback/
   verification; photos out of scope, commented 12-31). No Rex/Seth comments
-  on any open cpo-agent issue since 12-16 (re-checked 12-31).
+  on any open cpo-agent issue since 12-16 (re-checked 12-31 audit + conv).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -115,9 +115,13 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - `gh issue list --search "Celestine in:comments"` matches my own markers;
   confirm by the issue's last comment / updatedAt.
 - Bash loops over `$n` get blocked; one `gh` call per issue.
+- Memory edits: the guard blocks `>>`/`>` redirects into
+  .claude/agent-memory/; use Write (full file), not Bash.
 
 ## Run log
 - 12-30 16:00 conv: 24 contacts (7 tracked, 16 declined, 1 left). 0 queries.
 - 12-31 07:00 audit: 4 contacts (1 -> #227, 3 declined). #170, #253, #227
   commented. 3/10 queries. CPO_DAILY 01MB635E1F3XJ3NNWK09DA7CQN + reply
   (tagged Brogan on #170 vs headcount). Board empty. No new ticket.
+- 12-31 08:00 conv: quiet — 0 contacts, 0 mentions needing reply, board
+  empty, 0 queries. No chat post.
