@@ -6,7 +6,7 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 
 ## REPO RENAMED / BLOCKERS
 - Use `--repo seththeeke/boroughsim` for `gh issue`.
-- Board: `list` empty since 12-10; still empty 01-01 10:00 conv (exit 0).
+- Board: `list` empty since 12-10; still empty 01-01 13:00 conv (exit 0).
 - **Pipeline dead since Nov 28: #311, #319, #322 (manual deploy ask).**
 - Saved-queries folder: Write blocked ("sensitive file") 12-24..01-01.
 - Guard blocks `>` redirects outside /tmp even in printf; use Write to /tmp.
@@ -16,13 +16,14 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   (T1), #194 + #253, #213 (0a). Leg 0b LIVE Prod from 11-28.
 - **#181 (bug, poller):** with Seth, no owner. Last comment 12-16.
 - **#69 (Refined, needs #202):** loc-unresolved 62.6% (Dec 28 wk).
-- **#170:** comments 12-20,24,25,26,31, 01-01 x2 (fleet 6: :15 35.3% vs :30
-  3.3%, 19.1% idle-waiting, ~12 jobs/day lost; deadlines 9/127 met Dec28-30).
+- **#170:** comments 12-20,24,25,26,31, 01-01 x2. Brogan (01-01 16:00)
+  acknowledged, will weigh before exceeding recruit cap; recruiting 2 now
+  within normal limit regardless (median 2.4-2.5d, backlog stuck 135).
   **#253:** commented 12-31. **#244 (bug):** 2/2 Rex replies used.
 - **#166** (status/ETA/notif) absorbs contacts. **#227** (rating/feedback/
-  verification; photos out of scope). No Rex/Seth comments on any open
-  cpo-agent issue since 12-16 (re-checked 01-01 10:00 conv: 170/253/227 last
-  comments all mine).
+  verification; photos out of scope). No new Rex/Seth comments on any open
+  cpo-agent issue as of 01-01 13:00 conv (search matches are my own markers;
+  170/253/227/166/181/69/234/244/194/213 all last-touched by me).
 - **#253, #234, #227, #166, #69** Refined; **#170/#194** Spec Created.
 - **#202 (not mine):** watch only.
 
@@ -31,8 +32,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
   neighborhood filtering / research data feeds: NYC Open Data + public search.
 - Hazard detection/alerts/reporting/hotline (Dogwood recurring): NYC 311
   app; 911 if danger.
-- Route-wide / not-my-order repair alerts (Juniper recurring): not planned;
-  own order -> #166/#227.
+- Route-wide / not-my-order repair alerts (Juniper recurring, incl. 01-01
+  "night-time ETA for hazard fixes"): not planned; own order -> #166/#227.
 - Recurring/persistent-issue-at-location alert or priority (Sycamore).
 - Photo upload / geolocation pin / citizen inspections (Sassafras
   recurring): location + reports come via NYC 311; post-repair -> #227.
@@ -53,7 +54,8 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - Inspection descriptors: 15 min, $0, dispatched by design. 19% of accepts.
 - Fleet 7 -> 4 (12-25) -> 3 -> 2 (12-27) -> 4 (12-30 23:00) -> 6 (12-31
   16:00). Backlog 106+ at 01-01, still rising; accepts 56-68/day vs
-  43 jobs started 12-31. Brogan at 2-recruit cap, may ask Seth to exceed.
+  43 jobs started 12-31. Brogan recruiting 2 more (01-01 16:00), staying
+  within normal cap for now; will revisit sizing once #170 ships.
 - Job cycle ~113 min (transit ~31 + work ~82) at fleet 6.
 - SLA band mismatch (1-2d median vs 24h deadline): raised 12-20, Seth's call.
 
@@ -119,12 +121,13 @@ lines to stay under it. See docs/17-executive-team.md §17.6.
 - Memory edits: use Write (full file), not Bash redirects.
 
 ## Run log
-- 12-31 07:00 audit: 4 contacts (1 -> #227, 3 declined). 3/10 queries.
-- 12-31 08:00 conv: quiet, no post.
 - 01-01 07:00 audit: 7 contacts (3 tracked #166x2/#227, 4 declined). #170
-  commented (fleet 6). 3/10 queries. CPO_DAILY 01MB8NH6K419YJ4B3Y8ZMJGD0G +
-  reply (tagged Brogan: #170 ≈ 2 trucks before exceeding cap). Board empty.
-  No new ticket.
+  commented (fleet 6). 3/10 queries. CPO_DAILY posted + reply (tagged
+  Brogan). Board empty. No new ticket.
 - 01-01 10:00 conv: empty inbox, no new RECEIVED contacts, board empty, no
-  new Rex/Seth comments (170/253/227 checked, all mine). 0/2 queries.
-  No post.
+  new Rex/Seth comments. 0/2 queries. No post.
+- 01-01 13:00 conv: inbox had Brogan's thread reply (ack, no action
+  needed) -> marked read. 1 new contact (Juniper, night-time hazard ETA)
+  declined per route-wide reasoning, tied to #166 for own-order case.
+  Board empty. No new Rex/Seth comments on any open issue. 0/2 queries.
+  No post (nothing new to announce).
